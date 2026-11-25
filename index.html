@@ -2113,7 +2113,7 @@ function renderAlerts() {
   const filtered = filterVal ? _tickerItems.filter(q => q.market === filterVal) : _tickerItems;
 
   if (!filtered.length) {
-    body.innerHTML = `<div class="alerts-empty">No flags in ${filterVal} in the last 7 days.<br>The community is holding the line. 💪</div>`;
+    body.innerHTML = `<div class="alerts-empty">No flags in ${esc(filterVal)} in the last 7 days.<br>The community is holding the line. 💪</div>`;
     return;
   }
 
@@ -2132,7 +2132,7 @@ function renderAlerts() {
     const quotedTotal = (q.avg_labor || 0) + (q.avg_kit || 0) + (q.avg_addons || 0);
     const rateRows = [
       q.avg_prod_offer ? `<div class="alert-rate-row"><span class="alert-rate-label">Production offered</span><span class="alert-rate-val" style="color:var(--red)">$${q.avg_prod_offer.toLocaleString()}/day</span></div>` : '',
-      (q.avg_labor && hasBreakdown)  ? `<div class="alert-rate-row"><span class="alert-rate-label">Labor${q.day_type ? ` (${q.day_type}hr)` : ''}</span><span class="alert-rate-val" style="color:var(--gold)">$${q.avg_labor.toLocaleString()}/day</span></div>` : '',
+      (q.avg_labor && hasBreakdown)  ? `<div class="alert-rate-row"><span class="alert-rate-label">Labor${q.day_type ? ` (${esc(q.day_type)}hr)` : ''}</span><span class="alert-rate-val" style="color:var(--gold)">$${q.avg_labor.toLocaleString()}/day</span></div>` : '',
       q.avg_kit        ? `<div class="alert-rate-row"><span class="alert-rate-label">Kit</span><span class="alert-rate-val" style="color:var(--gold)">$${q.avg_kit.toLocaleString()}/day</span></div>` : '',
       q.avg_addons     ? `<div class="alert-rate-row"><span class="alert-rate-label">Add-ons</span><span class="alert-rate-val" style="color:var(--gold)">$${q.avg_addons.toLocaleString()}</span></div>` : '',
       quotedTotal > 0  ? `<div class="alert-rate-row" style="border-top:1px solid var(--border);margin-top:4px;padding-top:4px"><span class="alert-rate-label" style="font-weight:700;color:var(--text)">${hasBreakdown ? 'Total quoted' : 'Quoted (all-in)'}</span><span class="alert-rate-val" style="color:var(--gold);font-weight:700">$${quotedTotal.toLocaleString()}/day</span></div>` : '',
@@ -2144,8 +2144,8 @@ function renderAlerts() {
       <div class="alert-card">
         <div class="alert-card-hdr">
           <div style="flex:1;min-width:0">
-            <div class="alert-prod">${q.production || 'Unnamed Production'}</div>
-            <div class="alert-market">${q.market}</div>
+            <div class="alert-prod">${esc(q.production || "Unnamed Production")}</div>
+            <div class="alert-market">${esc(q.market)}</div>
             ${q.location     ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">📍 ${esc(q.location)}</div>` : ''}
             ${dateStr        ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">📅 ${dateStr}</div>` : ''}
             ${q.project_type ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">🎞️ ${esc(q.project_type)}</div>` : ''}
@@ -2181,18 +2181,18 @@ function showTickPopover(el, idx) {
 
   const gap = [
     q.avg_prod_offer ? `<div class="tp-row"><span class="tp-label">Production offered</span><span class="tp-val red">$${q.avg_prod_offer.toLocaleString()}/day</span></div>` : '',
-    (q.avg_labor && q.avg_kit)  ? `<div class="tp-row"><span class="tp-label">Labor${q.day_type ? ` (${q.day_type}hr)` : ''}</span><span class="tp-val" style="color:var(--gold)">$${q.avg_labor.toLocaleString()}/day</span></div>` : '',
+    (q.avg_labor && q.avg_kit)  ? `<div class="tp-row"><span class="tp-label">Labor${q.day_type ? ` (${esc(q.day_type)}hr)` : ''}</span><span class="tp-val" style="color:var(--gold)">$${q.avg_labor.toLocaleString()}/day</span></div>` : '',
     (q.avg_labor && q.avg_kit)  ? `<div class="tp-row"><span class="tp-label">Kit</span><span class="tp-val" style="color:var(--gold)">$${q.avg_kit.toLocaleString()}/day</span></div>` : '',
     (q.avg_labor && q.avg_kit)  ? `<div class="tp-row"><span class="tp-label">Quoted total</span><span class="tp-val" style="color:var(--gold)">$${(q.avg_labor + q.avg_kit).toLocaleString()}/day</span></div>` : '',
     (q.avg_labor && !q.avg_kit) ? `<div class="tp-row"><span class="tp-label">Your quote (all-in)</span><span class="tp-val" style="color:var(--gold)">$${q.avg_labor.toLocaleString()}/day</span></div>` : '',
-    (!q.avg_labor && q.avg_offered) ? `<div class="tp-row"><span class="tp-label">Mixer quoted${q.day_type ? ` (${q.day_type}hr)` : ''}</span><span class="tp-val" style="color:var(--gold)">$${q.avg_offered.toLocaleString()}/day</span></div>` : '',
+    (!q.avg_labor && q.avg_offered) ? `<div class="tp-row"><span class="tp-label">Mixer quoted${q.day_type ? ` (${esc(q.day_type)}hr)` : ''}</span><span class="tp-val" style="color:var(--gold)">$${q.avg_offered.toLocaleString()}/day</span></div>` : '',
     q.avg_rec        ? `<div class="tp-row"><span class="tp-label">Market rate</span><span class="tp-val green">$${q.avg_rec.toLocaleString()}/day</span></div>` : '',
   ].join('');
 
   const pop = document.getElementById('tickPopover');
   pop.innerHTML = `
-    <div class="tp-prod">🚩 ${q.production || 'Unnamed Production'}</div>
-    <div class="tp-market">${q.market} &nbsp;·&nbsp; ${q.count}× flagged</div>
+    <div class="tp-prod">🚩 ${esc(q.production || "Unnamed Production")}</div>
+    <div class="tp-market">${esc(q.market)} &nbsp;·&nbsp; ${q.count}× flagged</div>
     ${q.location   ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">📍 ${esc(q.location)}</div>` : ''}
     ${q.shoot_date ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">📅 ${new Date(q.shoot_date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div>` : ''}
     ${gap}
@@ -2357,11 +2357,11 @@ async function loadTicker() {
 
     const tickerItems = items.slice(0, 10);
     const build = tickerItems.map((q, i) => {
-      const prod    = q.production ? ` &nbsp;·&nbsp; <strong>${q.production}</strong>` : '';
-      const loc     = q.location   ? ` &nbsp;·&nbsp; 📍 ${q.location}` : '';
+      const prod    = q.production ? ` &nbsp;·&nbsp; <strong>${esc(q.production)}</strong>` : '';
+      const loc     = q.location   ? ` &nbsp;·&nbsp; 📍 ${esc(q.location)}` : '';
       const gap     = q.avg_offered ? ` &nbsp;·&nbsp; quoted <strong>$${q.avg_offered.toLocaleString()}</strong> — went quiet` : ' &nbsp;·&nbsp; went quiet';
       const crewStr = q.crew_type === 'oot' ? ' &nbsp;·&nbsp; ✈️ OOT' : q.crew_type === 'local' ? ' &nbsp;·&nbsp; 🏠 local' : '';
-      return `<span class="tick-item" data-idx="${i}">🚩 ${q.market}${prod}${loc} &nbsp;·&nbsp; <strong>${q.count}× flagged</strong>${gap}${crewStr}</span>`;
+      return `<span class="tick-item" data-idx="${i}">🚩 ${esc(q.market)}${prod}${loc} &nbsp;·&nbsp; <strong>${q.count}× flagged</strong>${gap}${crewStr}</span>`;
     }).join('');
 
     const inner = document.getElementById('tickerInner');
