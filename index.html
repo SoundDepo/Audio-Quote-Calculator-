@@ -908,6 +908,11 @@ header .hdr-right .btn-shortcuts { display: none !important; }
 .hp-stat-line b { color: var(--text); font-weight: 600; }
 .hp-disclaimer { font-size: 11px; color: var(--muted); line-height: 1.5; padding: 2px 2px 0; }
 .alert-unconfirmed { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
+/* Report flag keeps its red so Hot Potato is easy to find */
+header .hdr-right .btn-potato { color: #e05c5c; }
+header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #f07070; }
+@media (prefers-color-scheme: light) { header .hdr-right .btn-potato { color: #c83434; } }
 </style>
 </head>
 <body>
