@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d0d12">
 <title>Location Audio Quote Calculator</title>
 <meta name="description" content="Free quote calculator for location audio freelancers. Know your market rate. Hold the line.">
@@ -44,7 +44,7 @@ header { grid-area: hdr; position: sticky; top: 0; z-index: 100; background: var
 /* ── Quote Panel ── */
 .quote-panel { grid-area: quote; padding: 20px; background: var(--bg); }
 @media (min-width: 861px) {
-  .quote-panel { position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; align-self: start; }
+  .quote-panel { position: sticky; top: 62px; height: calc(100vh - 62px); overflow-y: auto; align-self: start; }
 }
 
 /* ── Sections ── */
@@ -98,7 +98,7 @@ header { grid-area: hdr; position: sticky; top: 0; z-index: 100; background: var
 .field input.locked { opacity: 0.55; cursor: not-allowed; pointer-events: none; background: rgba(255,255,255,0.02); color: var(--muted); border-color: rgba(255,255,255,0.06); }
 
 /* ── Buttons ── */
-.btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 6px; border: none; font-family: var(--font); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; outline: none; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 6px; border: none; font-family: var(--font); font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; outline: none; white-space: nowrap; touch-action: manipulation; }
 .btn-primary { background: var(--accent); color: #fff; }
 .btn-primary:hover { background: #6fa3ff; }
 .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
@@ -245,13 +245,13 @@ footer { grid-area: foot; position: sticky; bottom: 0; z-index: 100; background:
 .sk-hint kbd { font-family: var(--mono); font-size: 10px; background: var(--surface2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; color: var(--muted); }
 
 /* ── Toast ── */
-.toast { position: fixed; bottom: 54px; left: 50%; transform: translateX(-50%) translateY(6px); background: var(--green); color: #fff; padding: 7px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; opacity: 0; transition: all 0.2s; pointer-events: none; z-index: 500; }
+.toast { position: fixed; bottom: 54px; left: 50%; transform: translateX(-50%) translateY(6px); background: var(--green); color: #fff; padding: 7px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; opacity: 0; transition: opacity 0.2s, transform 0.2s; pointer-events: none; z-index: 500; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* ── Responsive ── */
 @media (max-width: 860px) {
   body { font-size: 15px; }
-  .app { overflow-x: hidden; max-width: 100vw; }
+  .app { overflow-x: clip; max-width: 100vw; }
   .form-panel, .quote-panel, .section-body { overflow-x: hidden; }
   .pkg-banner-hint { white-space: normal; word-break: break-word; }
   .rate-row       { grid-template-columns: 1fr 72px; }
@@ -336,6 +336,44 @@ footer { grid-area: foot; position: sticky; bottom: 0; z-index: 100; background:
   .ticker-view-all { padding: 0 10px; font-size: 14px; }
 }
 
+/* ── Foldables (iPhone Duo unfolded, small tablets): side-by-side form + live quote ── */
+@media (min-width: 600px) and (max-width: 860px) {
+  .app {
+    grid-template-columns: minmax(300px, 46%) 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "hdr hdr" "ticker ticker" "form quote" "foot foot";
+  }
+  .form-panel { border-right: 1px solid var(--border); border-bottom: none; }
+  .quote-panel { position: sticky; top: calc(68px + env(safe-area-inset-top)); height: calc(100svh - 68px - env(safe-area-inset-top)); overflow-y: auto; align-self: start; }
+  /* Form column is narrow here, so stack paired fields (Shoot Date / Days) full-width */
+  .field-row { grid-template-columns: 1fr; }
+}
+
+/* ── Safe areas (notch / Dynamic Island / home indicator) ── */
+header { padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 8px; }
+/* iPhone Duo outer screen: status pill sits top-right and reports a right inset. Keep header buttons + ticker arrow clear of it */
+/* Applies at every width: unfolded landscape is desktop-width but still has the pill. Insets are 0 in normal browsers */
+header { padding-right: max(20px, env(safe-area-inset-right)); padding-left: max(20px, env(safe-area-inset-left)); }
+@media (max-width: 860px) { header { padding-right: max(12px, env(safe-area-inset-right)); padding-left: max(12px, env(safe-area-inset-left)); } }
+.app .ticker-bar { padding-right: env(safe-area-inset-right); }
+
+/* Touch devices (phone / Duo app): no keyboard, so hide keyboard-shortcut hints */
+@media (hover: none) and (pointer: coarse) {
+  footer, .btn-shortcuts, .btn kbd, .sk-hint { display: none !important; }
+  .app { grid-template-areas: "hdr hdr" "ticker ticker" "form quote"; grid-template-rows: auto auto 1fr; }
+  .form-panel, .quote-panel { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+}
+@media (hover: none) and (pointer: coarse) and (max-width: 599px) {
+  .app { grid-template-areas: "hdr" "tag" "ticker" "form" "quote"; grid-template-rows: auto; }
+}
+
+/* ── Date fields: iOS centers the date text; left-align to match other fields ── */
+input[type="date"] { white-space: nowrap; text-align: left; -webkit-appearance: none; appearance: none; display: flex; align-items: center; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+/* Side-by-side fields (Shoot Date / Days): line inputs up on the bottom edge even when one label is taller */
+.field-row { align-items: end; }
+footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
+
 @media (max-width: 480px) {
   .field-row { grid-template-columns: 1fr; }
   .rate-range-grid { grid-template-columns: 1fr 1fr; }
@@ -373,6 +411,12 @@ footer { grid-area: foot; position: sticky; bottom: 0; z-index: 100; background:
 /* ── Hot Potato ── */
 .btn-potato { background: rgba(224,92,92,0.1); color: var(--red); border: 1px solid rgba(224,92,92,0.25); }
 .btn-potato:hover { background: rgba(224,92,92,0.2); }
+.btn-send { font-weight: 600; }
+.potato-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid var(--border); background: rgba(224,92,92,0.04); }
+.potato-strip-text { font-size: 12px; color: var(--muted); }
+.potato-strip .btn-potato span { display: inline; }
+.compose-send-alt { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.compose-send-alt:hover { background: var(--surface2); color: var(--text); }
 .hp-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 400; padding: 20px; }
 .hp-overlay.visible { display: flex; }
 .hp-modal { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 420px; padding: 28px; box-shadow: 0 24px 80px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto; }
@@ -393,7 +437,7 @@ footer { grid-area: foot; position: sticky; bottom: 0; z-index: 100; background:
 .step-btn { background: none; border: none; color: var(--muted); font-size: 16px; font-weight: 400; padding: 0 10px; cursor: pointer; line-height: 1; flex-shrink: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; display: flex; align-items: center; }
 .step-btn:active { background: var(--surface2); color: var(--text); }
 .step-val { flex: 1; text-align: center; font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--gold); display: flex; align-items: center; justify-content: center; }
-.hp-toggle-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; transition: all 0.15s; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.hp-toggle-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; transition: background-color 0.15s, color 0.15s, border-color 0.15s; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .hp-toggle-btn.active { border-color: var(--red); color: var(--text); background: var(--surface); }
 .hp-rec { font-size: 11px; color: var(--muted); background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-bottom: 18px; display: flex; justify-content: space-between; }
 .hp-rec span { font-family: var(--mono); color: var(--green); }
@@ -446,7 +490,7 @@ footer { grid-area: foot; position: sticky; bottom: 0; z-index: 100; background:
 
 /* ── Print ── */
 @media print {
-  header .hdr-right, .form-panel, footer, .market-overlay, .shortcuts-overlay, .toast, .quote-actions { display: none !important; }
+  header .hdr-right, .form-panel, footer, .market-overlay, .shortcuts-overlay, .toast, .quote-actions, .potato-strip { display: none !important; }
   body { background: #fff; color: #000; }
   .app { display: block; }
   .quote-panel { padding: 0; }
@@ -745,10 +789,9 @@ footer { grid-area: foot; position: sticky; bottom: 0; z-index: 100; background:
     <div class="quote-card-hdr">
       <div class="quote-card-title">Quote Preview</div>
       <div class="quote-actions">
+        <button class="btn btn-primary btn-send" onclick="emailQuote()">✉ Send Quote <kbd>⌘E</kbd></button>
         <button class="btn btn-ghost" onclick="copyQuote()">📋 Copy <kbd>⌘⇧C</kbd></button>
-        <button class="btn btn-ghost" onclick="emailQuote()">✉ Email <kbd>⌘E</kbd></button>
         <button class="btn btn-ghost" onclick="openPDF()">🖨 Print / PDF <kbd>⌘P</kbd></button>
-        <button class="btn btn-potato" id="potatoBtn" onclick="openHP()" style="display:none">🚩 No Callback?</button>
       </div>
     </div>
     <div class="quote-body" id="quoteLive">
@@ -757,6 +800,10 @@ footer { grid-area: foot; position: sticky; bottom: 0; z-index: 100; background:
         <p>Fill in the form above.<br>Your quote builds live as you type.<br><br>
         <span style="font-size:12px">Tap <button onclick="openMarket()" style="background:none;border:none;padding:0;cursor:pointer;font-size:12px;font-weight:700;color:var(--green);font-family:var(--font)">📊 Market Rates</button> to see<br>what's fair in your city.</span></p>
       </div>
+    </div>
+    <div class="potato-strip" id="potatoBtn" style="display:none">
+      <span class="potato-strip-text">Sent this quote and the production went quiet?</span>
+      <button class="btn btn-potato" onclick="openHP()">🚩 No Callback?</button>
     </div>
   </div>
 </div>
@@ -956,7 +1003,7 @@ footer { grid-area: foot; position: sticky; bottom: 0; z-index: 100; background:
     <div class="compose-topbar">
       <div>
         <div class="compose-topbar-title">✉ Send Quote</div>
-        <div class="compose-topbar-sub">Opens in your mail app. ready to send</div>
+        <div class="compose-topbar-sub" id="composeSub">Opens in your mail app. ready to send</div>
       </div>
       <button class="compose-close" onclick="closeCompose()">✕</button>
     </div>
@@ -975,12 +1022,13 @@ footer { grid-area: foot; position: sticky; bottom: 0; z-index: 100; background:
     <div class="compose-body-wrap">
       <div class="compose-intro-label">Your intro message. edit freely</div>
       <textarea class="compose-intro" id="composeIntro" rows="5"></textarea>
-      <div class="compose-notice">A clean receipt-style quote is included below. You can edit your intro message before opening your email app.</div>
+      <div class="compose-notice" id="composeNotice">A clean receipt-style quote is included below. You can edit your intro message before opening your email app.</div>
       <div id="composeQuotePreview"></div>
     </div>
 
     <div class="compose-footer">
-      <button class="compose-send" onclick="sharePDF()">📤 Share PDF</button>
+      <button class="compose-send" id="composeSendBtn" onclick="sendCompose()">✉ Open in Mail</button>
+      <button class="compose-send compose-send-alt" onclick="sharePDF()">📤 Share PDF</button>
     </div>
   </div>
 </div>
@@ -1029,134 +1077,14 @@ footer { grid-area: foot; position: sticky; bottom: 0; z-index: 100; background:
 
 <div class="toast" id="toast"></div>
 
+<script src="quote-engine.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const fmtK = n => n >= 1000 ? '$' + (n/1000).toFixed(n%1000===0?0:1) + 'k' : '$' + n;
 
-// ── Market Data ──
-const MARKETS = [
-  {
-    id: 'los-angeles', name: 'Los Angeles, CA', tier: 1, tierLabel: 'Major Market',
-    floor: 1200, std: 1600, top: 2500,
-    laborFloor: 750, laborStd: 950, kitFloor: 450, kitStd: 650,
-    union: 'IATSE Local 695. Union scale $2,200 to $3,000+ per day (labor + kit)',
-    notes: 'Largest production market in the US. Streaming, studio, and commercial money is real. Community surveys place $1,600 per day as a solid working rate. Non union commercial labor is commonly reported at $1,100 to $1,200. Indie productions typically operate on tighter budgets.',
-    tips: ['Non union commercial labor commonly reported at $1,100 to $1,200. Narrative and doc typically starts at $950', 'Kit rental is reported as a separate line item on union and studio work in this market', 'Boom op is typically a separate hire and billed separately on scripted productions', 'Experienced mixers in this market report getting OT terms confirmed in writing before call time']
-  },
-  {
-    id: 'new-york', name: 'New York City, NY', tier: 1, tierLabel: 'Major Market',
-    floor: 1250, std: 1600, top: 2400,
-    laborFloor: 750, laborStd: 950, kitFloor: 500, kitStd: 650,
-    union: 'IATSE Local 52. Union scale $2,000 to $2,800+ per day (labor + kit)',
-    notes: 'One of the highest rate markets in the country. Non union commercial labor is commonly reported at $900 to $950 per 10hr. Non union commercial work pushes $1,150 per 10hr. Timecode is typically billed as a separate line item in this market.',
-    tips: ['Non union commercial labor commonly reported starting at $1,150. Job type affects rate', 'Timecode boxes and slates are typically billed as separate line items in this market', 'Kit rental is reported as a separate line item on union and studio jobs', 'Out of town productions in this market are reported to have strong budgets']
-  },
-  {
-    id: 'atlanta', name: 'Atlanta, GA', tier: 2, tierLabel: 'Growth Market',
-    floor: 900, std: 1200, top: 1800,
-    laborFloor: 550, laborStd: 750, kitFloor: 350, kitStd: 450,
-    union: 'IATSE Local 479. active on major studio and streaming productions',
-    notes: 'Georgia tax incentives bring major studio production. Marvel, Netflix, HBO. Productions with a GA tax credit typically have full budgets. Community surveys reflect this in the reported rates for studio and streaming work.',
-    tips: ['Studio and streaming productions in ATL are reported to carry budgets comparable to LA', 'GA tax credit productions have met budget thresholds to qualify. Rates reflect that', 'Reality TV is a significant part of this market. Experienced mixers confirm rates upfront', 'Local knowledge of ATL locations and logistics is a factor experienced mixers report pricing in']
-  },
-  {
-    id: 'chicago', name: 'Chicago, IL', tier: 2, tierLabel: 'Established Market',
-    floor: 1100, std: 1500, top: 1900,
-    laborFloor: 650, laborStd: 900, kitFloor: 450, kitStd: 600,
-    union: 'IATSE Local 476',
-    notes: 'Strong commercial and narrative market with an established rate culture. Community surveys report $900 labor / $600 kit as the standard for established mixers in this market.',
-    tips: ['$900/$600 is the community reported standard for established Chicago mixers', 'Commercial jobs in this market are reported to support $1,000+ labor on spots', 'Timecode is typically billed as a separate line item in this market', 'Streaming productions shooting in IL are reported to pay at or near LA rates']
-  },
-  {
-    id: 'new-orleans', name: 'New Orleans, LA', tier: 2, tierLabel: 'Incentive Market',
-    floor: 850, std: 1100, top: 1600,
-    laborFloor: 525, laborStd: 675, kitFloor: 325, kitStd: 425,
-    union: 'IATSE Local 478',
-    notes: 'Louisiana tax incentives drive major studio production year-round. Local knowledge of permits, locations, contacts, and climate conditions is a distinct advantage that experienced mixers report factoring into their rates.',
-    tips: ['Productions that flew a producer from LA are reported to carry budgets comparable to LA', 'Local NOLA location and logistics knowledge is a differentiator experienced mixers report pricing in', 'Heat, humidity, and location access are real operational factors in this market', 'Local crew expertise is reported as a meaningful advantage over out of town crews']
-  },
-  {
-    id: 'san-francisco', name: 'San Francisco / Bay Area', tier: 2, tierLabel: 'Tech Market',
-    floor: 1100, std: 1500, top: 2200,
-    laborFloor: 675, laborStd: 925, kitFloor: 425, kitStd: 575,
-    union: 'IATSE Local 16',
-    notes: 'One of the highest costs of living in the country. Tech company video budgets are typically a small fraction of their operating budgets. Community surveys in this market reflect rates comparable to LA.',
-    tips: ['Tech clients in this market are reported to have strong production budgets', 'Startup funding rounds typically include budget for professional video production', 'SF cost of living is among the highest in the country. Community surveys reflect rates comparable to LA', 'Corporate and branded content is the dominant work type and is reported to pay well']
-  },
-  {
-    id: 'austin', name: 'Austin, TX', tier: 2, tierLabel: 'Growing Market',
-    floor: 850, std: 1100, top: 1600,
-    laborFloor: 525, laborStd: 675, kitFloor: 325, kitStd: 425,
-    union: 'Mostly non union. Some IATSE work on larger productions',
-    notes: 'Austin\'s cost of living has risen significantly. SXSW, F1, and tech brands bring strong production budgets. Music industry work typically operates on tighter budgets. Community surveys reflect the difference by job type.',
-    tips: ['SXSW and F1 season sees peak demand. Community surveys show higher rates during this period', 'Tech and branded content clients in Austin are reported to have strong production budgets', 'Music industry work is reported to carry tighter budgets than commercial or tech work in this market', 'Austin cost of living increases are reflected in community reported rates over recent years']
-  },
-  {
-    id: 'dallas', name: 'Dallas / Fort Worth, TX', tier: 3, tierLabel: 'Regional Market',
-    floor: 1350, std: 1650, top: 2000,
-    laborFloor: 800, laborStd: 1050, kitFloor: 550, kitStd: 600,
-    union: 'Mostly non union market',
-    notes: 'Strong corporate and commercial market. DFW is home to some of the largest corporate HQs in the country with real video production budgets. Itemized audio quotes are less common here. Presenting one clearly communicates professional value.',
-    tips: ['Corporate HQ clients in this market are reported to have real production budgets', 'An itemized quote showing labor + kit clearly communicates what professional audio services include', 'Commercial work is reported to pay better than corporate event video in this market', 'Out of town studio productions typically reflect their home market rates']
-  },
-  {
-    id: 'miami', name: 'Miami / South Florida', tier: 3, tierLabel: 'Regional Market',
-    floor: 850, std: 1100, top: 1600,
-    laborFloor: 525, laborStd: 675, kitFloor: 325, kitStd: 425,
-    union: 'IATSE Local 500',
-    notes: 'Miami is a gateway market for Latin American and international productions. These productions often carry solid budgets and are accustomed to professional rates. Music video work typically operates at lower budgets. Community surveys reflect the difference.',
-    tips: ['International productions coming through Miami are reported to carry strong budgets', 'Spanish-language production is a significant and growing part of this market', 'Music video work is reported to carry tighter budgets than commercial or narrative work here', 'Reality TV is a significant work type in Miami. Experienced mixers report confirming rates upfront']
-  },
-  {
-    id: 'seattle', name: 'Seattle, WA', tier: 3, tierLabel: 'Regional Market',
-    floor: 950, std: 1250, top: 1800,
-    laborFloor: 575, laborStd: 775, kitFloor: 375, kitStd: 475,
-    union: 'IATSE Local 488',
-    notes: 'Seattle has a high cost of living and a strong tech economy. Amazon, Microsoft, and outdoor brands are the primary clients. Streaming productions, especially Amazon, are reported to pay at or above LA rates.',
-    tips: ['Amazon and streaming productions in this market are reported to pay LA scale', 'Tech clients in Seattle are reported to have strong production budgets', 'Outdoor and adventure work involves real logistical challenges. Experienced mixers report pricing these in', 'Community surveys in this market reflect rates above what indie productions typically offer']
-  },
-  {
-    id: 'nashville', name: 'Nashville, TN', tier: 3, tierLabel: 'Regional Market',
-    floor: 900, std: 1400, top: 1800,
-    laborFloor: 800, laborStd: 850, kitFloor: 500, kitStd: 550,
-    union: 'Mostly non union market',
-    notes: 'Nashville is growing fast and community surveys reflect that growth. Music industry work typically carries tighter budgets. Branded content, corporate, and TV production are reported to pay better and are a growing part of the market.',
-    tips: ['Music industry work is reported to carry tighter budgets than branded or corporate work here', 'Branded content and corporate clients in Nashville are reported to pay significantly better', 'Nashville\'s growth has increased demand for experienced professional crew', 'Community surveys show branded and TV work paying well above music industry rates in this market']
-  },
-  {
-    id: 'boston', name: 'Boston, MA', tier: 3, tierLabel: 'Regional Market',
-    floor: 950, std: 1250, top: 1800,
-    laborFloor: 575, laborStd: 775, kitFloor: 375, kitStd: 475,
-    union: 'IATSE Local 481',
-    notes: 'Boston has a strong academic, medical, and commercial production ecosystem. Pharma and biotech clients are reported to have substantial video budgets. New England productions frequently draw from the Boston crew base.',
-    tips: ['Pharma and biotech clients are reported to have strong budgets and high production standards', 'Academic work is reported to carry more modest budgets than pharma or commercial work', 'New England weather is genuinely unpredictable. Experienced mixers report kill fees as standard', 'Boston serves as a regional crew hub. Local availability is a reported factor in rate discussions']
-  },
-  {
-    id: 'philadelphia', name: 'Philadelphia, PA', tier: 3, tierLabel: 'Regional Market',
-    floor: 850, std: 1100, top: 1600,
-    laborFloor: 525, laborStd: 675, kitFloor: 325, kitStd: 425,
-    union: 'IATSE Local 52 (covers NY, NJ, CT, and eastern PA)',
-    notes: 'Productions choose Philly over NYC primarily to save on location costs. Community surveys reflect that crew rates remain consistent with the broader regional market. Pharma and medical clients are a strong and financially strong segment here.',
-    tips: ['Productions saving on Philly location costs are reported to carry full crew budgets', 'Location cost savings are reported as separate from crew rate expectations in this market', 'Pharma and medical production is a strong and reliable work segment in Philadelphia', 'Proximity to NYC is reflected in community reported rates for this market']
-  },
-  {
-    id: 'denver', name: 'Denver / Colorado', tier: 3, tierLabel: 'Regional Market',
-    floor: 800, std: 1050, top: 1500,
-    laborFloor: 500, laborStd: 650, kitFloor: 300, kitStd: 400,
-    union: 'Mostly non union market',
-    notes: 'Outdoor brands, ski industry, adventure sports, and a growing tech scene. Colorado productions often involve remote locations and challenging conditions. Community surveys reflect these operational factors in reported rates.',
-    tips: ['Outdoor and adventure brands are reported to pay well for on location expertise', 'Altitude, terrain, extreme weather, and remote access are operational factors experienced mixers report pricing in', 'Denver\'s tech scene is growing. Corporate and branded content is reported to pay well', 'Travel time to mountain locations is typically factored into rates by experienced mixers in this market']
-  },
-  {
-    id: 'hawaii', name: 'Hawaii', tier: 2, tierLabel: 'Premium Location Market',
-    floor: 1200, std: 1600, top: 2400,
-    laborFloor: 750, laborStd: 950, kitFloor: 450, kitStd: 650,
-    union: 'IATSE Local 665',
-    notes: 'Productions shooting in Hawaii typically carry strong budgets. Local knowledge of locations, permits, vendors, and logistics is a distinct advantage. Community surveys reflect this in Hawaii\'s reported rates.',
-    tips: ['A location premium is commonly reported by experienced mixers working in Hawaii', 'Gear transport costs from the mainland are a real factor. Experienced mixers report this is reflected in rates', 'Local permits access, vendor relationships, and climate knowledge are reported differentiators in this market', 'Community surveys for Hawaii reflect budgets consistent with a premium location market']
-  },
-];
+// ── Market Data (lives in quote-engine.js) ──
+const MARKETS = QuoteEngine.MARKETS;
 
 // ── Populate city selects ──
 function onCityChange() {
@@ -1167,11 +1095,7 @@ function onCityChange() {
 }
 
 function populateCitySelects() {
-  const tiers = [
-    { label: 'Tier 1. Major Markets', ids: ['los-angeles','new-york'] },
-    { label: 'Tier 2. Growth & Specialty Markets', ids: ['atlanta','san-francisco','new-orleans','austin','hawaii'] },
-    { label: 'Tier 3. Regional Markets', ids: ['chicago','seattle','miami','boston','dallas','philadelphia','nashville','denver'] },
-  ];
+  const tiers = QuoteEngine.MARKET_TIERS;
 
   [['yourCity', '— Select your market —'], ['marketCitySelect', '— Choose a city —']].forEach(([selId, placeholder]) => {
     const sel = $(selId);
@@ -1297,11 +1221,30 @@ if (localStorage.getItem('aq_version') !== STORAGE_VERSION) {
   localStorage.setItem('aq_version', STORAGE_VERSION);
 }
 const RATE_KEYS = ['rateLabor','rateKit','rateRecorder','rateWireless','rateHop','rateIFB','rateTCBox','rateSlate','ratePlant','rateBoomOp','rateUtility','rateExpendables','rateParking','rateRideshare'];
-const RATE_DEFS = { rateLabor:900, rateKit:650, rateRecorder:250, rateWireless:85, rateHop:100, rateIFB:35, rateTCBox:50, rateSlate:75, ratePlant:75, rateBoomOp:750, rateUtility:700, rateExpendables:50, rateParking:0, rateRideshare:0 };
+const RATE_DEFS = QuoteEngine.RATE_DEFS;
+
+// Saves are batched: the UI updates instantly, storage is written 400ms after typing stops
+// (and immediately if the app is backgrounded or closed).
+const _pendingSaves = {};
+let _saveTimer = null;
+function queueSave(key, keys) {
+  _pendingSaves[key] = keys;
+  clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(flushSaves, 400);
+}
+function flushSaves() {
+  clearTimeout(_saveTimer);
+  for (const key of Object.keys(_pendingSaves)) {
+    const obj = {}; _pendingSaves[key].forEach(k => obj[k] = $(k).value);
+    try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+    delete _pendingSaves[key];
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushSaves(); });
+window.addEventListener('pagehide', flushSaves);
 
 function saveRates() {
-  const obj = {}; RATE_KEYS.forEach(k => obj[k] = $(k).value);
-  localStorage.setItem('aq_rates', JSON.stringify(obj));
+  queueSave('aq_rates', RATE_KEYS);
   updateDayRateTotal();
   flashDot('ratesDot');
 }
@@ -1318,8 +1261,7 @@ function updateDayRateTotal() {
 
 const PROFILE_KEYS = ['yourName','yourCompany','yourPhone','yourEmail','yourWebsite','yourCity','yourCityCustom','yourStreet','yourUnit','yourZip'];
 function saveProfile() {
-  const obj = {}; PROFILE_KEYS.forEach(k => obj[k] = $(k).value);
-  localStorage.setItem('aq_profile', JSON.stringify(obj));
+  queueSave('aq_profile', PROFILE_KEYS);
   flashDot('profileDot');
 }
 function loadProfile() {
@@ -1391,51 +1333,17 @@ function getVals() {
   };
 }
 
-// ── Calc ──
+// ── Calc (math lives in quote-engine.js) ──
 function calcLines(v) {
-  const dayRate = v.rateLabor + v.rateKit;
-  const lines = [];
-  lines.push({ name: 'Sound Mixer. Labor (10hr day)', sub: 'Your expertise and time on set', qty: v.days, unitRate: v.rateLabor, total: v.rateLabor * v.days, kind: 'labor' });
-  lines.push({ name: 'Sound Package. Kit Rental', sub: 'Recorder/Mixer · Wireless Boom · 2× Lav', qty: v.days, unitRate: v.rateKit, total: v.rateKit * v.days, kind: 'kit' });
-  if (v.qtyRecorder > 0) lines.push({ name: `Recorder/Mixer ×${v.qtyRecorder}`, qty: v.qtyRecorder, days: v.days, unitRate: v.rateRecorder, total: v.qtyRecorder * v.rateRecorder * v.days, kind: 'extra' });
-  if (v.qtyWireless > 0) lines.push({ name: `Wireless Channel ×${v.qtyWireless}`, qty: v.qtyWireless, days: v.days, unitRate: v.rateWireless, total: v.qtyWireless * v.rateWireless * v.days, kind: 'extra' });
-  if (v.qtyTCBox > 0)    lines.push({ name: `Timecode Box ×${v.qtyTCBox}`, qty: v.qtyTCBox, days: v.days, unitRate: v.rateTCBox, total: v.qtyTCBox * v.rateTCBox * v.days, kind: 'extra' });
-  if (v.qtyHop > 0)      lines.push({ name: `Audio Hop / Scratch Track ×${v.qtyHop}`, sub: 'IFB hop TX to camera', qty: v.qtyHop, days: v.days, unitRate: v.rateHop, total: v.qtyHop * v.rateHop * v.days, kind: 'extra' });
-  if (v.qtyIFB > 0)      lines.push({ name: `IFB Headset. Video Village ×${v.qtyIFB}`, qty: v.qtyIFB, days: v.days, unitRate: v.rateIFB, total: v.qtyIFB * v.rateIFB * v.days, kind: 'extra' });
-  if (v.qtySlate > 0)    lines.push({ name: `TC Slate ×${v.qtySlate}`, qty: v.qtySlate, days: v.days, unitRate: v.rateSlate, total: v.qtySlate * v.rateSlate * v.days, kind: 'extra' });
-  if (v.qtyPlant > 0)   lines.push({ name: `Plant Mic (Stand) ×${v.qtyPlant}`, qty: v.qtyPlant, days: v.days, unitRate: v.ratePlant, total: v.qtyPlant * v.ratePlant * v.days, kind: 'extra' });
-  if (v.qtyBoomOp > 0)  lines.push({ name: `Boom Operator ×${v.qtyBoomOp}`, qty: v.qtyBoomOp, days: v.days, unitRate: v.rateBoomOp, total: v.qtyBoomOp * v.rateBoomOp * v.days, kind: 'extra' });
-  if (v.qtyUtility > 0)     lines.push({ name: `Utility / A2 ×${v.qtyUtility}`, qty: v.qtyUtility, days: v.days, unitRate: v.rateUtility, total: v.qtyUtility * v.rateUtility * v.days, kind: 'extra' });
-  if (v.qtyExpendables > 0) lines.push({ name: `Expendables ×${v.qtyExpendables}`, qty: v.qtyExpendables, days: v.days, unitRate: v.rateExpendables, total: v.qtyExpendables * v.rateExpendables * v.days, kind: 'extra' });
-  const transTotal = Math.round(v.transMiles * 0.725 * 100) / 100;
-  if ($('transTotal')) $('transTotal').textContent = transTotal > 0 ? fmt(transTotal) : '$0';
-  if (transTotal > 0)       lines.push({ name: `Transportation (${v.transMiles} mi)`, qty: 1, days: 1, unitRate: transTotal, total: transTotal, kind: 'extra' });
-  if (v.rateParking > 0)    lines.push({ name: 'Parking', qty: 1, days: 1, unitRate: v.rateParking, total: v.rateParking, kind: 'extra' });
-  if (v.rateRideshare > 0)  lines.push({ name: 'Rideshare', qty: 1, days: 1, unitRate: v.rateRideshare, total: v.rateRideshare, kind: 'extra' });
-  v.customItems.forEach(item => lines.push({ name: item.name, qty: 1, days: 1, unitRate: item.amount, total: item.amount, kind: 'extra' }));
-
-  return { lines, grandTotal: lines.reduce((s, l) => s + l.total, 0), dayRate };
+  const c = QuoteEngine.calcLines(v);
+  const tt = $('transTotal');
+  if (tt) tt.textContent = c.transTotal > 0 ? fmt(c.transTotal) : '$0';
+  return c;
 }
-
-function buildGear(v, c) {
-  const items = [];
-  items.push({ label: `${v.recorders}× Recorder / Mixer`, extra: c.extraRecorders > 0 });
-  if (v.booms > 0)    items.push({ label: `${v.booms}× Wireless Boom Mic`, extra: v.booms > 1 });
-  if (v.lavs > 0)     items.push({ label: `${v.lavs}× Wireless Lav (talent)`, extra: v.lavs > 2 });
-  if (v.qtyHop > 0)     items.push({ label: `${v.qtyHop}× Audio Hop TX (scratch to cam)`, extra: true });
-  if (v.qtyIFB > 0)     items.push({ label: `${v.qtyIFB}× IFB Headset (video village)`, extra: true });
-  if (v.qtyPlant > 0)   items.push({ label: `${v.qtyPlant}× Plant Mic (Stand)`, extra: true });
-  if (v.qtyBoomOp > 0)  items.push({ label: `${v.qtyBoomOp}× Boom Operator`, extra: true });
-  if (v.qtyUtility > 0)     items.push({ label: `${v.qtyUtility}× Utility / A2`, extra: true });
-  if (v.qtyExpendables > 0) items.push({ label: `${v.qtyExpendables}× Expendables`, extra: true });
-  if (transTotal > 0)       items.push({ label: `Transportation (${v.transMiles} mi)`, extra: true });
-  if (v.rateParking > 0)    items.push({ label: `Parking`, extra: true });
-  if (v.rateRideshare > 0)  items.push({ label: `Rideshare`, extra: true });
-  v.customItems.forEach(item => items.push({ label: item.name, extra: true }));
-  return items;
-}
+function buildGear(v, c) { return QuoteEngine.buildGear(v, c); }
 
 // ── Render ──
+let _lastQuoteHTML = '';
 function renderQuote(v, calc) {
   const { lines, grandTotal, dayRate } = calc;
   const dateStr   = v.shootDate    ? new Date(v.shootDate    + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '—';
@@ -1505,7 +1413,7 @@ function renderQuote(v, calc) {
     All rates are per 10-hour day. Kit rental is non-negotiable. Production/Client is responsible for any lost or damaged equipment rented during the terms of the shoot. Production agrees to pay 100% of the replacement or repair cost of any lost or damaged equipment.
   </div>`;
 
-  $('quoteLive').innerHTML = h;
+  if (h !== _lastQuoteHTML) { $('quoteLive').innerHTML = h; _lastQuoteHTML = h; }
 
   const potatoBtn = document.getElementById('potatoBtn');
   if (potatoBtn) potatoBtn.style.display = (calc.grandTotal > 0 && v.yourCity) ? '' : 'none';
@@ -1537,12 +1445,20 @@ function getCustomItems() {
   })).filter(item => item.name && item.amount > 0);
 }
 
+// Inputs fire recalc() on every keystroke; batch them into one render per frame.
+let _recalcQueued = false;
 function recalc() {
+  if (_recalcQueued) return;
+  _recalcQueued = true;
+  requestAnimationFrame(recalcNow);
+}
+function recalcNow() {
+  _recalcQueued = false;
   const v = getVals();
   renderQuote(v, calcLines(v));
 }
 function recalcFocus() {
-  recalc();
+  recalcNow();
   document.querySelector('.quote-panel').scrollIntoView({ behavior: 'smooth' });
   showToast('Quote updated');
 }
@@ -1946,10 +1862,47 @@ function generatePDFBlob() {
   return doc.output('blob');
 }
 
+// ── iOS app: hand PDFs to the native share sheet (Print, Files, AirDrop, Mail) ──
+// The app's web view blocks window.open and downloads, so those paths do nothing there.
+function isNativeApp() {
+  return !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()
+    && Capacitor.Plugins && Capacitor.Plugins.Filesystem && Capacitor.Plugins.Share);
+}
+function pdfFilename() {
+  const v = getVals();
+  const slug = (v.projectName || 'Quote').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'Quote';
+  const datePart = v.shootDate || new Date().toISOString().split('T')[0];
+  return `Location-Audio-Quote-${slug}-${datePart}.pdf`;
+}
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1]);
+    r.onerror = reject;
+    r.readAsDataURL(blob);
+  });
+}
+async function nativeSharePDF(blob, title) {
+  const { Filesystem, Share } = Capacitor.Plugins;
+  try {
+    const data = await blobToBase64(blob);
+    const { uri } = await Filesystem.writeFile({ path: pdfFilename(), data, directory: 'CACHE' });
+    await Share.share({ title, url: uri, dialogTitle: title });
+  } catch (e) {
+    if (!/cancel/i.test(e && e.message || '')) showToast('Could not open PDF. try again');
+  }
+}
+
 function openPDF() {
   let blob;
   try { blob = generatePDFBlob(); } catch(e) { showToast('PDF error. Try again'); return; }
   if (!blob) return;
+  if (isNativeApp()) {
+    const v = getVals();
+    nativeSharePDF(blob, `Location Audio Quote. ${v.projectName || 'Quote'}`);
+    trackQuoteAction();
+    return;
+  }
   const url = URL.createObjectURL(blob);
   window.open(url, '_blank');
   setTimeout(() => URL.revokeObjectURL(url), 5000);
@@ -1967,6 +1920,7 @@ async function sharePDF() {
   const file = new File([blob], filename, { type: 'application/pdf' });
   const subject = ($('composeSubject') && $('composeSubject').value.trim()) || `Location Audio Quote. ${v.projectName || 'Quote'}`;
   const intro   = ($('composeIntro')   && $('composeIntro').value.trim())   || '';
+  if (isNativeApp()) { await nativeSharePDF(blob, subject); return; }
   if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file], title: subject, text: intro }); return; }
     catch(e) { if (e.name === 'AbortError') return; }
@@ -1999,28 +1953,79 @@ function emailQuote() {
   $('composeTo').value = v.clientEmail || '';
   $('composeSubject').value = `Location Audio Quote. ${project}`;
 
-  const firstName = name.split(' ')[0];
-  const intro = [
-    `Hi, ${name} here with ${v.yourCompany ? v.yourCompany + ' ' : ''}Location Sound Mixer based in ${city}.`,
-    ``,
-    `Please see my quote${date ? ' for ' + date : ''} attached. My package covers recorder, boom, wireless lavs, and timecode. Everything is professional grade and ready to go.`,
-    ``,
-    `Happy to adjust the setup for your specific needs. Looking forward to it`,
-    ``,
-    `— ${firstName}`,
-  ].join('\n').trim();
+  const intro = buildIntro(v, city, date);
 
   $('composeIntro').value = intro;
   $('composeQuotePreview').innerHTML = buildReceiptHTML(v, calc);
+  // In the iOS app with Mail set up, Send opens Mail with the PDF attached. Otherwise the quote goes in the email body.
+  const attach = canAttachMail();
+  $('composeSendBtn').textContent = attach ? '✉ Send with PDF' : '✉ Open in Mail';
+  $('composeSub').textContent = attach ? 'Opens Mail with your PDF quote attached' : 'Opens in your mail app. ready to send';
+  $('composeNotice').textContent = attach
+    ? 'Your PDF quote is attached automatically. Edit your intro message, then tap Send with PDF.'
+    : 'A clean receipt-style quote is added below your message. Use Share PDF to send it as a PDF file instead.';
   $('composeOverlay').classList.add('visible');
+}
+
+// "a recorder/mixer, wireless boom, and 2 wireless lavs" from the actual gear on the quote
+function listJoin(items) {
+  if (items.length <= 1) return items.join('');
+  if (items.length === 2) return items.join(' and ');
+  return items.slice(0, -1).join(', ') + ', and ' + items[items.length - 1];
+}
+function buildIntro(v, city, date) {
+  const n = (count, one, many) => count === 1 ? `${one}` : `${count} ${many}`;
+  const pkg = ['a recorder/mixer'];
+  if (v.booms > 0) pkg.push(v.booms === 1 ? 'a wireless boom' : `${v.booms} wireless booms`);
+  if (v.lavs > 0)  pkg.push(v.lavs === 1 ? 'a wireless lav' : `${v.lavs} wireless lavs`);
+  const extras = [];
+  if (v.qtyBoomOp > 0)  extras.push(n(v.qtyBoomOp, 'a boom operator', 'boom operators'));
+  if (v.qtyUtility > 0) extras.push(n(v.qtyUtility, 'a utility/A2', 'utilities/A2s'));
+  if (v.qtyWireless > 0) extras.push(n(v.qtyWireless, 'an extra wireless channel', 'extra wireless channels'));
+  if (v.qtyTCBox > 0 || v.qtySlate > 0) extras.push('timecode');
+  if (v.qtyHop > 0)     extras.push(n(v.qtyHop, 'a camera hop', 'camera hops'));
+  if (v.qtyIFB > 0)     extras.push(n(v.qtyIFB, 'an IFB headset', 'IFB headsets'));
+  if (v.qtyPlant > 0)   extras.push(n(v.qtyPlant, 'a plant mic', 'plant mics'));
+  const who = v.yourName
+    ? `Hi, ${v.yourName} here${v.yourCompany ? ' with ' + v.yourCompany : ''}, location sound mixer based in ${city}.`
+    : `Hi, ${v.yourCompany ? v.yourCompany + " here. I'm a" : "I'm a"} location sound mixer based in ${city}.`;
+  return [
+    who,
+    ``,
+    `Here's my quote${date ? ' for ' + date : ''}. My package includes ${listJoin(pkg)}${extras.length ? ', plus ' + listJoin(extras) : ''}. Everything is professional grade and ready to go.`,
+    ``,
+    `Happy to adjust the setup for your specific needs. Looking forward to it.`,
+    ...(v.yourName ? [``, `— ${v.yourName.split(' ')[0]}`] : []),
+  ].join('\n').trim();
 }
 
 function closeCompose() { $('composeOverlay').classList.remove('visible'); }
 
-function sendCompose() {
+let _mailReady = false;
+function canAttachMail() { return isNativeApp() && !!(Capacitor.Plugins.EmailComposer) && _mailReady; }
+if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.EmailComposer) {
+  Capacitor.Plugins.EmailComposer.hasAccount().then(r => { _mailReady = !!(r && r.hasAccount); }).catch(() => {});
+}
+
+async function sendCompose() {
   const to      = $('composeTo').value.trim();
   const subject = $('composeSubject').value.trim();
   const intro   = $('composeIntro').value.trim();
+  if (canAttachMail()) {
+    let blob;
+    try { blob = generatePDFBlob(); } catch(e) { showToast('PDF error. try again'); return; }
+    if (!blob) return;
+    try {
+      const data = await blobToBase64(blob);
+      await Capacitor.Plugins.EmailComposer.open({
+        to: to ? to.split(/[,;\s]+/).filter(Boolean) : [],
+        subject, body: intro,
+        attachments: [{ type: 'base64', path: data, name: pdfFilename() }],
+      });
+      closeCompose();
+    } catch(e) { showToast('Could not open Mail. try Share PDF'); }
+    return;
+  }
   const receipt = buildReceiptText();
   const body    = intro + '\n\n' + '─'.repeat(46) + '\n\n' + receipt;
   window.open(`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
@@ -2046,6 +2051,7 @@ function resetForm() {
   $('qtyRecorder').value='0'; $('qtyWireless').value='0'; $('qtyHop').value='0';
   $('qtyIFB').value='0'; $('qtyTCBox').value='0'; $('qtySlate').value='0';
   $('qtyPlant').value='0'; $('qtyBoomOp').value='0'; $('qtyUtility').value='0'; $('qtyExpendables').value='0'; $('rateParking').value=''; $('rateRideshare').value=''; document.getElementById('customItemsList').innerHTML=''; $('transMiles').value=''; if($('transTotal')) $('transTotal').textContent='$0'; $('yourEIN').value=''; $('quoteNotes').value='';
+  _lastQuoteHTML = '';
   $('quoteLive').innerHTML = `<div class="empty-state"><div class="icon">🎙</div><p>Fill in the form above.<br>Your quote builds live as you type.</p></div>`;
   showToast('Form reset');
 }
@@ -2573,10 +2579,17 @@ const _ticker = {
   speed: window.innerWidth <= 860 ? 1.0 : 0.6,
 };
 
+// Width of one copy of the ticker content. Measuring forces layout, so cache it
+// and only re-measure when content or window size changes.
+let _tickW = 0;
 function tickerOneWidth() {
-  const inner = document.getElementById('tickerInner');
-  return inner ? inner.scrollWidth / 3 : 0;
+  if (!_tickW) {
+    const inner = document.getElementById('tickerInner');
+    _tickW = inner ? inner.scrollWidth / 3 : 0;
+  }
+  return _tickW;
 }
+window.addEventListener('resize', () => { _tickW = 0; });
 
 function tickerWrap(p) {
   const w = tickerOneWidth();
@@ -2587,17 +2600,23 @@ function tickerWrap(p) {
 }
 
 function tickerReset() {
+  _tickW = 0;
   _ticker.pos = -tickerOneWidth();
 }
 
 (function tickerLoop() {
   const inner = document.getElementById('tickerInner');
-  if (inner && !_ticker.dragging && !_ticker.hovering && !_ticker.paused) {
+  if (inner && !_ticker.offscreen && !_ticker.dragging && !_ticker.hovering && !_ticker.paused) {
     _ticker.pos = tickerWrap(_ticker.pos - _ticker.speed);
-    inner.style.transform = `translateX(${_ticker.pos}px)`;
+    inner.style.transform = `translate3d(${_ticker.pos}px,0,0)`;
   }
   requestAnimationFrame(tickerLoop);
 })();
+// Stop animating while the ticker is scrolled out of view
+if ('IntersectionObserver' in window && document.getElementById('tickerBar')) {
+  new IntersectionObserver(([e]) => { _ticker.offscreen = !e.isIntersecting; })
+    .observe(document.getElementById('tickerBar'));
+}
 
 (function() {
   const bar = document.getElementById('tickerBar');
@@ -2620,7 +2639,7 @@ function tickerReset() {
     const w = tickerOneWidth();
     _ticker.pos = raw > 0 ? raw - w : raw < -(w*2) ? raw + w : raw;
     const inner = document.getElementById('tickerInner');
-    if (inner) inner.style.transform = `translateX(${_ticker.pos}px)`;
+    if (inner) inner.style.transform = `translate3d(${_ticker.pos}px,0,0)`;
   }, { passive: true });
 
   bar.addEventListener('touchend', () => {
@@ -2647,8 +2666,8 @@ loadTicker();
 $('shootDate').value = new Date().toISOString().split('T')[0];
 const _exp = new Date(); _exp.setDate(_exp.getDate() + 30);
 $('quoteExpiry').value = _exp.toISOString().split('T')[0];
-recalc();
+recalcNow();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.umd.min.js" defer></script>
 </body>
 </html>
