@@ -864,6 +864,13 @@ header .hdr-right .btn-shortcuts { display: none !important; }
   .receipt { background: #ffffff !important; }
   .receipt-foot button { color: var(--accent); }
 }
+
+/* ════════ Receipt card removed: total bar carries the total + market dot ════════ */
+.receipt { display: none !important; }
+.tb-sub { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-dot { width: 8px; height: 8px; border-radius: 4px; flex-shrink: 0; background: var(--muted); }
+.tb-dot.band-ok { background: #3dba7a; } .tb-dot.band-low { background: #e0a84f; }
+.tb-dot.band-bad { background: #e05c5c; } .tb-dot.band-high { background: #6fa3ff; }
 </style>
 </head>
 <body>
@@ -2117,7 +2124,14 @@ function renderReceipt(v, calc) {
   $('rcLabel').textContent = `Total · ${days} ${dayWord}`;
   animateMoney($('rcTotal'), calc.grandTotal);
   animateMoney($('tbTotal'), calc.grandTotal);
-  $('tbSub').textContent = days > 1 ? `${days} days · ${fmt0(calc.grandTotal / days)} / day` : '1 day';
+  { // bottom bar: days, per-day, and a quiet market dot
+    const cmpTb = QuoteEngine.compareToMarket(calc.dayRate, v.yourCity);
+    const bandCls = cmpTb ? BAND[cmpTb.band][0] : '';
+    const bandTxt = cmpTb ? BAND[cmpTb.band][1](cmpTb.market.split(',')[0]) : '';
+    const sub = days > 1 ? `${days} days · ${fmt0(calc.grandTotal / days)} / day` : `1 day · ${fmt0(calc.dayRate)} day rate`;
+    $('tbSub').innerHTML = (cmpTb ? `<span class="tb-dot ${bandCls}" title="${esc(bandTxt)}"></span>` : '') + esc(sub);
+    $('tbSub').setAttribute('aria-label', sub + (bandTxt ? ', ' + bandTxt : ''));
+  }
 
   let h = '';
   const keys = new Set();
