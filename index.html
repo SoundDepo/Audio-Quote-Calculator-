@@ -829,6 +829,19 @@ body.agent-on .agent-entry { display: inline-flex !important; }
   .agent-orb-wrap { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, var(--surface) 30%); }
   .link-btn { color: var(--accent); }
 }
+
+/* ════════ Header: one quiet row of matching icon buttons ════════ */
+header .hdr-right { gap: 4px !important; }
+header .hdr-right .btn { width: 40px; height: 40px; min-height: 40px !important; padding: 0 !important; border-radius: 20px; justify-content: center;
+  background: transparent; border: none; color: var(--muted); }
+header .hdr-right .btn span, header .hdr-right .btn kbd { display: none !important; }
+header .hdr-right .btn .ico { width: 20px; height: 20px; }
+header .hdr-right .btn:hover { background: var(--surface2); color: var(--text); }
+header .hdr-right .btn-agent { background: rgba(47,111,224,0.16); color: #8db6fb; margin-right: 4px; }
+header .hdr-right .btn-agent:hover { background: rgba(47,111,224,0.26); color: #b3cefc; }
+header .hdr-right .btn-shortcuts { display: none !important; }
+@media (max-width: 599px) { header .hdr-right .btn { width: 42px; height: 42px; } body.agent-on header .hdr-right .btn-agent { display: none !important; } }
+@media (prefers-color-scheme: light) { header .hdr-right .btn-agent { background: rgba(10,95,216,0.1); color: #0a5fd8; } }
 </style>
 </head>
 <body>
@@ -844,11 +857,11 @@ body.agent-on .agent-entry { display: inline-flex !important; }
     <div class="hdr-sub">Know your worth. Hold the line. <span class="hdr-dot">·</span> by <a href="https://sounddepo.github.io" target="_blank" rel="noopener">SoundDepo</a></div>
   </div>
   <div class="hdr-right">
-    <button class="btn btn-agent agent-entry" onclick="openAgent()" aria-label="Talk to the quote assistant"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg> <span>Assistant</span></button>
-    <button class="btn btn-recent" onclick="openRecent()" aria-label="Recent quotes"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> <span>Recent</span></button>
-    <button class="btn btn-market" onclick="openMarket()" aria-label="Market rates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg> <span>Market Rates</span></button>
-    <button class="btn btn-potato" onclick="openHP()" aria-label="Report a no-callback"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg> <span>Report</span></button>
-    <button class="btn btn-ghost btn-reset" onclick="resetForm()" aria-label="Reset form"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg> <kbd>⌘⌫</kbd></button>
+    <button class="btn btn-agent agent-entry" onclick="openAgent()" aria-label="Talk to the quote assistant" title="Assistant"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg> <span>Assistant</span></button>
+    <button class="btn btn-recent" onclick="openRecent()" aria-label="Recent quotes" title="Recent quotes"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> <span>Recent</span></button>
+    <button class="btn btn-market" onclick="openMarket()" aria-label="Market rates" title="Market rates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg> <span>Market Rates</span></button>
+    <button class="btn btn-potato" onclick="openHP()" aria-label="Report a no-callback" title="Report a no-callback"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg> <span>Report</span></button>
+    <button class="btn btn-ghost btn-reset" onclick="resetForm()" aria-label="Reset form" title="Reset form (⌘⌫)"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg> <kbd>⌘⌫</kbd></button>
     <button class="btn btn-ghost btn-shortcuts" onclick="toggleShortcuts()">⌨ <kbd>?</kbd></button>
   </div>
 </header>
