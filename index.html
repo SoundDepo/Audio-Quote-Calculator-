@@ -577,6 +577,32 @@ footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(s
 }
 .total-bar { display: none; }
 @media (max-width: 599px) { .total-bar { display: flex; } }
+
+/* ════════ Redesign Phase 2: thumb-friendly controls ════════ */
+.gear-row { grid-template-columns: 1fr auto !important; gap: 12px; padding-top: 10px; padding-bottom: 2px; }
+.gear-row-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gear-row-label { font-size: 15px; }
+.gear-row-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gear-row-sub .gear-price { width: 84px; }
+.gear-row-sub .rate-input { min-height: 34px !important; padding: 4px 10px 4px 22px !important; font-size: 15px !important; }
+.gear-row > select.qty-input { display: none; }
+.stepper { display: inline-flex; align-items: center; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; height: 40px; flex-shrink: 0; }
+.st-btn { width: 42px; height: 100%; border: none; background: none; color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+.st-btn[data-step="1"] { color: #7aa9fa; }
+.st-btn:active { background: var(--surface3); }
+.st-btn:disabled { color: #3a3a46; cursor: default; background: none; }
+.st-val { width: 30px; text-align: center; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.stepper.has-value { border-color: rgba(122,169,250,0.45); }
+.stepper.has-value .st-val { color: var(--text); }
+.stepper-days { height: auto; align-self: stretch; }
+.field .stepper-days input { border: none !important; background: transparent !important; text-align: center; width: 100%; min-width: 0; padding: 0 4px !important; font-variant-numeric: tabular-nums; font-weight: 600; }
+.stepper-days { display: flex; width: 100%; }
+@media (max-width: 599px) {
+  .gear-row-label { font-size: 16px; }
+  .stepper { height: 44px; }
+  .st-btn { width: 46px; }
+  .stepper-days { min-height: 50px; }
+}
 </style>
 </head>
 <body>
@@ -639,15 +665,15 @@ footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(s
       <form autocomplete="off" onsubmit="return false">
       <div class="field">
         <label>Client Name</label>
-        <input type="text" id="clientName" placeholder="e.g. Horizon Films" autocomplete="off" oninput="recalc()" onchange="recalc()">
+        <input type="text" id="clientName" enterkeyhint="next" placeholder="e.g. Horizon Films" autocomplete="off" oninput="recalc()" onchange="recalc()">
       </div>
       <div class="field">
         <label>Client Email</label>
-        <input type="email" id="clientEmail" placeholder="producer@studio.com" autocomplete="off" oninput="recalc()" onchange="recalc()">
+        <input type="email" id="clientEmail" enterkeyhint="next" placeholder="producer@studio.com" autocomplete="off" oninput="recalc()" onchange="recalc()">
       </div>
       <div class="field">
         <label>Project / Production Name</label>
-        <input type="text" id="projectName" placeholder="e.g. Nike Spring Campaign" autocomplete="off" oninput="recalc()" onchange="recalc()">
+        <input type="text" id="projectName" enterkeyhint="next" placeholder="e.g. Nike Spring Campaign" autocomplete="off" oninput="recalc()" onchange="recalc()">
       </div>
       <div class="field-row">
         <div class="field">
@@ -656,12 +682,12 @@ footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(s
         </div>
         <div class="field">
           <label>Days <span style="font-size:10px;color:var(--muted)">(rates multiply per day)</span></label>
-          <input type="text" inputmode="numeric" id="shootDays" value="1" autocomplete="off" oninput="recalc()" onchange="recalc()">
+          <div class="stepper stepper-days" data-for="shootDays"><button type="button" class="st-btn" data-step="-1" aria-label="Fewer days">−</button><input type="text" inputmode="numeric" id="shootDays" value="1" autocomplete="off" oninput="recalc()" onchange="recalc()" aria-label="Shoot days"><button type="button" class="st-btn" data-step="1" aria-label="More days">+</button></div>
         </div>
       </div>
       <div class="field">
         <label>Shoot Location</label>
-        <input type="text" id="shootLocation" placeholder="e.g. Brooklyn, NY · Studio 7" autocomplete="off" oninput="recalc()" onchange="recalc()">
+        <input type="text" id="shootLocation" enterkeyhint="next" placeholder="e.g. Brooklyn, NY · Studio 7" autocomplete="off" oninput="recalc()" onchange="recalc()">
       </div>
       <div class="field">
         <label>Quote Valid Until</label>
@@ -694,53 +720,73 @@ footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(s
       </div>
       <div class="gear-subhead">Add crew &amp; gear</div>
       <div class="gear-row">
-        <div class="gear-row-label">Boom Operator<span class="gear-rate" data-rate="rateBoomOp"></span></div>
-        <label class="gear-price"><span>$</span><input aria-label="Price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateBoomOp" value="750" oninput="saveRates();recalc()"></label>
+        <div class="gear-row-main">
+          <div class="gear-row-label">Boom Operator</div>
+          <div class="gear-row-sub"><label class="gear-price"><span>$</span><input aria-label="Boom Operator price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateBoomOp" value="750" oninput="saveRates();recalc()"></label><span class="gear-rate" data-rate="rateBoomOp"></span></div>
+        </div>
         <select class="qty-input" id="qtyBoomOp" onchange="recalc()" aria-label="Boom Operator quantity"></select>
       </div>
       <div class="gear-row">
-        <div class="gear-row-label">Utility / A2<span class="gear-rate" data-rate="rateUtility"></span></div>
-        <label class="gear-price"><span>$</span><input aria-label="Price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateUtility" value="700" oninput="saveRates();recalc()"></label>
+        <div class="gear-row-main">
+          <div class="gear-row-label">Utility / A2</div>
+          <div class="gear-row-sub"><label class="gear-price"><span>$</span><input aria-label="Utility / A2 price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateUtility" value="700" oninput="saveRates();recalc()"></label><span class="gear-rate" data-rate="rateUtility"></span></div>
+        </div>
         <select class="qty-input" id="qtyUtility" onchange="recalc()" aria-label="Utility / A2 quantity"></select>
       </div>
       <div class="gear-row">
-        <div class="gear-row-label">Extra Wireless Channel<span class="gear-rate" data-rate="rateWireless"></span></div>
-        <label class="gear-price"><span>$</span><input aria-label="Price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateWireless" value="85" oninput="saveRates();recalc()"></label>
+        <div class="gear-row-main">
+          <div class="gear-row-label">Extra Wireless Channel</div>
+          <div class="gear-row-sub"><label class="gear-price"><span>$</span><input aria-label="Extra Wireless Channel price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateWireless" value="85" oninput="saveRates();recalc()"></label><span class="gear-rate" data-rate="rateWireless"></span></div>
+        </div>
         <select class="qty-input" id="qtyWireless" onchange="recalc()" aria-label="Extra Wireless Channel quantity"></select>
       </div>
       <div class="gear-row">
-        <div class="gear-row-label">IFB Headset<span class="gear-rate" data-rate="rateIFB"></span></div>
-        <label class="gear-price"><span>$</span><input aria-label="Price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateIFB" value="35" oninput="saveRates();recalc()"></label>
+        <div class="gear-row-main">
+          <div class="gear-row-label">IFB Headset</div>
+          <div class="gear-row-sub"><label class="gear-price"><span>$</span><input aria-label="IFB Headset price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateIFB" value="35" oninput="saveRates();recalc()"></label><span class="gear-rate" data-rate="rateIFB"></span></div>
+        </div>
         <select class="qty-input" id="qtyIFB" onchange="recalc()" aria-label="IFB Headset quantity"></select>
       </div>
       <div class="gear-row">
-        <div class="gear-row-label">Audio Hop (per camera)<span class="gear-rate" data-rate="rateHop"></span></div>
-        <label class="gear-price"><span>$</span><input aria-label="Price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateHop" value="100" oninput="saveRates();recalc()"></label>
+        <div class="gear-row-main">
+          <div class="gear-row-label">Audio Hop (per camera)</div>
+          <div class="gear-row-sub"><label class="gear-price"><span>$</span><input aria-label="Audio Hop (per camera) price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateHop" value="100" oninput="saveRates();recalc()"></label><span class="gear-rate" data-rate="rateHop"></span></div>
+        </div>
         <select class="qty-input" id="qtyHop" onchange="recalc()" aria-label="Audio Hop (per camera) quantity"></select>
       </div>
       <div class="gear-row">
-        <div class="gear-row-label">Timecode Box<span class="gear-rate" data-rate="rateTCBox"></span></div>
-        <label class="gear-price"><span>$</span><input aria-label="Price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateTCBox" value="50" oninput="saveRates();recalc()"></label>
+        <div class="gear-row-main">
+          <div class="gear-row-label">Timecode Box</div>
+          <div class="gear-row-sub"><label class="gear-price"><span>$</span><input aria-label="Timecode Box price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateTCBox" value="50" oninput="saveRates();recalc()"></label><span class="gear-rate" data-rate="rateTCBox"></span></div>
+        </div>
         <select class="qty-input" id="qtyTCBox" onchange="recalc()" aria-label="Timecode Box quantity"></select>
       </div>
       <div class="gear-row">
-        <div class="gear-row-label">TC Slate<span class="gear-rate" data-rate="rateSlate"></span></div>
-        <label class="gear-price"><span>$</span><input aria-label="Price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateSlate" value="75" oninput="saveRates();recalc()"></label>
+        <div class="gear-row-main">
+          <div class="gear-row-label">TC Slate</div>
+          <div class="gear-row-sub"><label class="gear-price"><span>$</span><input aria-label="TC Slate price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateSlate" value="75" oninput="saveRates();recalc()"></label><span class="gear-rate" data-rate="rateSlate"></span></div>
+        </div>
         <select class="qty-input" id="qtySlate" onchange="recalc()" aria-label="TC Slate quantity"></select>
       </div>
       <div class="gear-row">
-        <div class="gear-row-label">Extra Recorder/Mixer<span class="gear-rate" data-rate="rateRecorder"></span></div>
-        <label class="gear-price"><span>$</span><input aria-label="Price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateRecorder" value="250" oninput="saveRates();recalc()"></label>
+        <div class="gear-row-main">
+          <div class="gear-row-label">Extra Recorder/Mixer</div>
+          <div class="gear-row-sub"><label class="gear-price"><span>$</span><input aria-label="Extra Recorder/Mixer price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateRecorder" value="250" oninput="saveRates();recalc()"></label><span class="gear-rate" data-rate="rateRecorder"></span></div>
+        </div>
         <select class="qty-input" id="qtyRecorder" onchange="recalc()" aria-label="Extra Recorder/Mixer quantity"></select>
       </div>
       <div class="gear-row">
-        <div class="gear-row-label">Plant Mic (Stand)<span class="gear-rate" data-rate="ratePlant"></span></div>
-        <label class="gear-price"><span>$</span><input aria-label="Price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="ratePlant" value="75" oninput="saveRates();recalc()"></label>
+        <div class="gear-row-main">
+          <div class="gear-row-label">Plant Mic (Stand)</div>
+          <div class="gear-row-sub"><label class="gear-price"><span>$</span><input aria-label="Plant Mic (Stand) price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="ratePlant" value="75" oninput="saveRates();recalc()"></label><span class="gear-rate" data-rate="ratePlant"></span></div>
+        </div>
         <select class="qty-input" id="qtyPlant" onchange="recalc()" aria-label="Plant Mic (Stand) quantity"></select>
       </div>
       <div class="gear-row">
-        <div class="gear-row-label">Expendables<span class="gear-rate" data-rate="rateExpendables"></span></div>
-        <label class="gear-price"><span>$</span><input aria-label="Price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateExpendables" value="50" oninput="saveRates();recalc()"></label>
+        <div class="gear-row-main">
+          <div class="gear-row-label">Expendables</div>
+          <div class="gear-row-sub"><label class="gear-price"><span>$</span><input aria-label="Expendables price per day" class="rate-input gear-price-input" type="text" inputmode="numeric" id="rateExpendables" value="50" oninput="saveRates();recalc()"></label><span class="gear-rate" data-rate="rateExpendables"></span></div>
+        </div>
         <select class="qty-input" id="qtyExpendables" onchange="recalc()" aria-label="Expendables quantity"></select>
       </div>
       <div class="gear-subhead">Travel &amp; extras</div>
@@ -1560,6 +1606,68 @@ function recalcNow() {
   const v = getVals();
   renderQuote(v, calcLines(v));
 }
+
+// ── Steppers (Phase 2). The hidden <select> / input stays the source of truth. ──
+function tapHaptic() {
+  try { if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics) Capacitor.Plugins.Haptics.impact({ style: 'LIGHT' }); } catch (e) {}
+}
+function stepField(el, delta) {
+  if (el.tagName === 'SELECT') {
+    const max = el.options.length - 1;
+    const next = Math.min(max, Math.max(0, el.selectedIndex + delta));
+    if (next === el.selectedIndex) return false;
+    el.selectedIndex = next;
+  } else {
+    const cur = Math.max(1, parseInt(el.value, 10) || 1);
+    const next = Math.min(365, Math.max(1, cur + delta));
+    if (next === cur && String(el.value) === String(cur)) return false;
+    el.value = next;
+  }
+  tapHaptic();
+  recalc();
+  return true;
+}
+function bindStepButton(btn, target) {
+  const delta = parseInt(btn.dataset.step, 10);
+  let holdT = null, repT = null;
+  const stop = () => { clearTimeout(holdT); clearInterval(repT); holdT = repT = null; };
+  btn.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    stepField(target(), delta);
+    holdT = setTimeout(() => { repT = setInterval(() => { if (!stepField(target(), delta)) stop(); }, 90); }, 420);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => btn.addEventListener(t, stop));
+  btn.addEventListener('click', e => { if (e.detail === 0) stepField(target(), delta); }); // keyboard
+}
+function buildSteppers() {
+  document.querySelectorAll('.gear-row > select.qty-input').forEach(sel => {
+    const name = sel.getAttribute('aria-label').replace(/ quantity$/, '');
+    const st = document.createElement('div');
+    st.className = 'stepper'; st.dataset.for = sel.id;
+    st.innerHTML = `<button type="button" class="st-btn" data-step="-1" aria-label="Fewer: ${esc(name)}">−</button>`
+      + `<output class="st-val" aria-live="polite" aria-label="${esc(name)}">0</output>`
+      + `<button type="button" class="st-btn" data-step="1" aria-label="More: ${esc(name)}">+</button>`;
+    sel.after(st);
+  });
+  document.querySelectorAll('.stepper').forEach(st => {
+    st.querySelectorAll('.st-btn').forEach(b => bindStepButton(b, () => $(st.dataset.for)));
+  });
+}
+function syncSteppers() {
+  document.querySelectorAll('.stepper').forEach(st => {
+    const el = $(st.dataset.for); if (!el) return;
+    const [minus, plus] = st.querySelectorAll('.st-btn');
+    if (el.tagName === 'SELECT') {
+      const i = el.selectedIndex;
+      st.querySelector('.st-val').textContent = i;
+      st.classList.toggle('has-value', i > 0);
+      minus.disabled = i <= 0; plus.disabled = i >= el.options.length - 1;
+    } else {
+      minus.disabled = (parseInt(el.value, 10) || 1) <= 1;
+    }
+  });
+}
+
 // ── Live receipt + total bar (phones) ──
 const BAND = {
   'below-floor':       ['band-bad',  m => `Below ${m} floor`],
@@ -1595,6 +1703,7 @@ function renderReceipt(v, calc) {
     badge.hidden = true;
     foot.innerHTML = `Day rate ${fmt0(calc.dayRate)} · <button type="button" onclick="openProfileSettings()">set your market</button> to compare`;
   }
+  syncSteppers();
   // Show each add-on's current rate next to it in Crew & Gear
   document.querySelectorAll('.gear-rate[data-rate]').forEach(el => {
     const r = v[el.dataset.rate], base = RATE_DEFS[el.dataset.rate];
@@ -2815,6 +2924,7 @@ $('qtyIFB').innerHTML = qtyOptsIFB;
 document.querySelectorAll('.rate-input').forEach(el => {
   el.addEventListener('focus', function() { const len = this.value.length; this.setSelectionRange(len, len); });
 });
+buildSteppers();
 populateCitySelects();
 loadRates();
 loadProfile();
