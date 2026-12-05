@@ -3679,14 +3679,15 @@ function maybeOnboard() {
 }
 
 // ════════ Quote assistant (free, on-device) ════════
-const AGENT_PASSCODE = 'sounddepo';            // change here to change the passcode
+const AGENT_OPEN = true;                       // false = require the passcode below again
+const AGENT_PASSCODE = 'sounddepo';
 const AGENT_FIELDS = ['shootDays','yourCity','yourCityCustom','shootLocation','clientName','clientEmail','projectName','shootDate',
   'rateLabor','rateKit','rateRecorder','rateWireless','rateHop','rateIFB','rateTCBox','rateSlate','ratePlant','rateBoomOp','rateUtility','rateExpendables',
   'qtyRecorder','qtyWireless','qtyHop','qtyIFB','qtyTCBox','qtySlate','qtyPlant','qtyBoomOp','qtyUtility','qtyExpendables',
   'transMiles','rateParking','rateRideshare','quoteNotes'];
 const agent = { undo: [], pending: null, sendAfter: false, usedVoice: false, greeted: false };
 
-function agentUnlocked() { try { return localStorage.getItem('sd_agent') === '1'; } catch (e) { return false; } }
+function agentUnlocked() { if (AGENT_OPEN) return true; try { return localStorage.getItem('sd_agent') === '1'; } catch (e) { return false; } }
 function agentRefreshEntry() { document.body.classList.toggle('agent-on', agentUnlocked()); }
 agentRefreshEntry();
 
