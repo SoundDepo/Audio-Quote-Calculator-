@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b10" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f9f9fb" media="(prefers-color-scheme: light)">
-<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0b10">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="brand/glyph.svg">
 <link rel="apple-touch-icon" href="brand/AppIcon-1024.png">
 <title>Location Audio Quote Calculator</title>
@@ -672,7 +671,7 @@ body.sheet-open { overflow: hidden; }
   header .btn-market .ico, header .btn-potato .ico { width: 20px; height: 20px; }
   .hdr-logo { font-size: 17px; letter-spacing: -0.2px; }
 }
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: light) and (max-width: 0px) {
   :root {
     --bg: #f2f2f7; --surface: #ffffff; --surface2: #ffffff; --surface3: #e8e8ed; --border: #dcdce2;
     --text: #111114; --muted: #6c6c72; --accent: #0a5fd8; --accent-strong: #0a5fd8;
@@ -730,7 +729,7 @@ body.agent-on .agent-entry { display: inline-flex !important; }
 @media (max-width: 599px) { .agent-panel { height: 88svh !important; max-height: 88svh !important; }
   header .btn-agent { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 22px; justify-content: center; }
   header .btn-agent span { display: none; } header .btn-agent .ico { width: 20px; height: 20px; } }
-@media (prefers-color-scheme: light) { .tb-agent { background: rgba(10,95,216,0.1); color: #0a5fd8; } .btn-agent { color: #0a5fd8; } }
+@media (prefers-color-scheme: light) and (max-width: 0px) { .tb-agent { background: rgba(10,95,216,0.1); color: #0a5fd8; } .btn-agent { color: #0a5fd8; } }
 
 /* ════════ Taste pass ════════ */
 /* Wordmark: gold mic tile */
@@ -825,7 +824,7 @@ body.agent-on .agent-entry { display: inline-flex !important; }
 .launch.done { display: none; }
 @keyframes sd-launch-img { 0% { transform: scale(1); } 35% { transform: scale(0.92); } 100% { transform: scale(1.6); opacity: 0; } }
 @keyframes sd-launch-out { to { opacity: 0; } }
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: light) and (max-width: 0px) {
   .agent-orb-wrap { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, var(--surface) 30%); }
   .link-btn { color: var(--accent); }
 }
@@ -841,7 +840,7 @@ header .hdr-right .btn-agent { background: rgba(47,111,224,0.16); color: #8db6fb
 header .hdr-right .btn-agent:hover { background: rgba(47,111,224,0.26); color: #b3cefc; }
 header .hdr-right .btn-shortcuts { display: none !important; }
 @media (max-width: 599px) { header .hdr-right .btn { width: 42px; height: 42px; } body.agent-on header .hdr-right .btn-agent { display: none !important; } }
-@media (prefers-color-scheme: light) { header .hdr-right .btn-agent { background: rgba(10,95,216,0.1); color: #0a5fd8; } }
+@media (prefers-color-scheme: light) and (max-width: 0px) { header .hdr-right .btn-agent { background: rgba(10,95,216,0.1); color: #0a5fd8; } }
 
 /* ════════ Receipt card: quieter, matches the other cards ════════ */
 @media (max-width: 599px) {
@@ -860,7 +859,7 @@ header .hdr-right .btn-shortcuts { display: none !important; }
   .receipt-badge.band-bad::before  { background: #e05c5c; }
   .receipt-badge.band-high::before { background: #6fa3ff; }
 }
-@media (max-width: 599px) and (prefers-color-scheme: light) {
+@media (max-width: 599px) and (prefers-color-scheme: light) and (max-width: 0px) {
   .receipt { background: #ffffff !important; }
   .receipt-foot button { color: var(--accent); }
 }
@@ -912,7 +911,7 @@ header .hdr-right .btn-shortcuts { display: none !important; }
 /* Report flag keeps its red so Hot Potato is easy to find */
 header .hdr-right .btn-potato { color: #e05c5c; }
 header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #f07070; }
-@media (prefers-color-scheme: light) { header .hdr-right .btn-potato { color: #c83434; } }
+@media (prefers-color-scheme: light) and (max-width: 0px) { header .hdr-right .btn-potato { color: #c83434; } }
 
 /* ════════ QuickBooks ════════ */
 .qbo-link[hidden], .qbo-row[hidden] { display: none !important; }
@@ -923,7 +922,7 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 .qbo-row-label { font-weight: 600; }
 .qbo-row-status { color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 599px) { .compose-footer .compose-link { align-self: center; } }
-@media (prefers-color-scheme: light) { .qbo-link { color: #1f7a12; } }
+@media (prefers-color-scheme: light) and (max-width: 0px) { .qbo-link { color: #1f7a12; } }
 </style>
 </head>
 <body>
@@ -3525,11 +3524,11 @@ document.querySelectorAll('.rate-input').forEach(el => {
 
 // ── Phase 4: status bar follows light/dark; iOS Larger Text scales the app ──
 (function () {
-  const mq = window.matchMedia && matchMedia('(prefers-color-scheme: light)');
+  const mq = window.matchMedia && matchMedia('(prefers-color-scheme: light) and (max-width: 0px)');
   const applyBar = () => {
     try {
       const SB = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.StatusBar;
-      if (SB) SB.setStyle({ style: mq && mq.matches ? 'LIGHT' : 'DARK' });
+      if (SB) SB.setStyle({ style: 'DARK' }); // app is dark only
     } catch (e) {}
   };
   applyBar();
