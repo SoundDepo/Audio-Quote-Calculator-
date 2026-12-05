@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0b0b10" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f9f9fb" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/svg+xml" href="brand/glyph.svg">
+<link rel="apple-touch-icon" href="brand/AppIcon-1024.png">
 <title>Location Audio Quote Calculator</title>
 <meta name="description" content="Free quote calculator for location audio freelancers. Know your market rate. Hold the line.">
 <style>
@@ -729,6 +731,104 @@ body.agent-on .agent-entry { display: inline-flex !important; }
   header .btn-agent { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 22px; justify-content: center; }
   header .btn-agent span { display: none; } header .btn-agent .ico { width: 20px; height: 20px; } }
 @media (prefers-color-scheme: light) { .tb-agent { background: rgba(10,95,216,0.1); color: #0a5fd8; } .btn-agent { color: #0a5fd8; } }
+
+/* ════════ Taste pass ════════ */
+/* Wordmark: gold mic tile */
+.logo-emoji { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(180deg, #ffd866, #e9b32f); color: #0b0b10 !important; align-items: center; justify-content: center; margin-right: 9px; box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset; }
+.logo-emoji .ico { width: 18px; height: 18px; stroke-width: 2.2; }
+.logo-name { letter-spacing: -0.3px; }
+.btn-recent { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.btn-recent:hover { color: var(--text); background: var(--surface2); }
+@media (max-width: 599px) {
+  header .btn-recent { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 22px; justify-content: center; }
+  header .btn-recent span { display: none; } header .btn-recent .ico { width: 20px; height: 20px; }
+  .hdr-right { gap: 6px !important; }
+}
+.link-btn { background: none; border: none; padding: 0; font: inherit; color: #7aa9fa; cursor: pointer; }
+
+/* Rounded figures for money */
+.receipt-total, .tb-total, .q-total .amt, .agent-msg .agent-total, .st-val, .recent-total {
+  font-family: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.receipt-total { letter-spacing: -1.6px; }
+.tb-total { letter-spacing: -0.8px; }
+.q-total .amt { letter-spacing: -0.5px; }
+
+/* Listening orb */
+.agent-body { position: relative; }
+.agent-orb-wrap { position: absolute; left: 0; right: 0; bottom: 120px; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(180deg, rgba(16,16,22,0) 0%, var(--surface) 30%); z-index: 3; padding: 20px; }
+.agent-orb-wrap[hidden] { display: none; }
+.agent-orb { position: relative; width: 156px; height: 156px; border: none; background: none; padding: 0; cursor: pointer; --e: 0; }
+.orb-glow { position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle, rgba(79,142,247,0.35) 0%, rgba(79,142,247,0) 65%); transform: scale(calc(0.85 + var(--e) * 0.35)); }
+.orb-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(122,169,250,0.45); transform: scale(calc(1 + var(--e) * 0.18)); opacity: calc(0.5 + var(--e) * 0.5); }
+.orb-core { position: absolute; inset: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8db6fb 0%, #2f6fe0 55%, #1b3f8f 100%); box-shadow: 0 10px 40px rgba(47,111,224,0.45); transform: scale(calc(0.96 + var(--e) * 0.1)); }
+.orb-bars { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.orb-bars i { display: block; width: 7px; height: 14px; border-radius: 4px; background: rgba(255,255,255,0.92); transition: height 0.08s linear; }
+.agent-live { max-width: 100%; text-align: center; font-size: 19px; font-weight: 600; color: var(--text); line-height: 1.35; min-height: 26px; }
+.agent-live-hint { font-size: 13px; color: var(--muted); }
+
+/* Receipt prints out in the Send sheet */
+#composeQuotePreview.printing { animation: sd-print 1.1s cubic-bezier(0.25, 0.9, 0.3, 1) both; transform-origin: top center; }
+@keyframes sd-print {
+  0%   { clip-path: inset(0 0 100% 0); transform: translateY(-14px); }
+  25%  { clip-path: inset(0 0 72% 0);  transform: translateY(-9px); }
+  50%  { clip-path: inset(0 0 40% 0);  transform: translateY(-5px); }
+  75%  { clip-path: inset(0 0 12% 0);  transform: translateY(-2px); }
+  100% { clip-path: inset(0 0 0 0);    transform: none; }
+}
+
+/* Recent quotes */
+.recent-panel { height: 80vh; max-height: 80vh; }
+.recent-list { flex: 1; overflow-y: auto; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 10px; }
+.recent-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.recent-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.recent-title { font-size: 16px; font-weight: 600; }
+.recent-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.recent-total { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.recent-actions { display: flex; gap: 8px; }
+.recent-actions button { height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; cursor: pointer; }
+.recent-actions .ra-open { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; font-weight: 600; }
+.recent-actions .ra-del { margin-left: auto; color: var(--muted); }
+.recent-empty { text-align: center; color: var(--muted); padding: 50px 20px; font-size: 15px; line-height: 1.5; }
+@media (max-width: 599px) { .recent-panel { height: 88svh !important; max-height: 88svh !important; } }
+
+/* Onboarding */
+.onboard { position: fixed; inset: 0; z-index: 600; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); animation: sd-pop-in 0.35s var(--ease-ios) both; }
+.onboard[hidden] { display: none; }
+.onboard.sd-closing { animation: sd-pop-out 0.25s ease-in both; }
+.onboard-card { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 22px; }
+.onboard-step { display: flex; flex-direction: column; gap: 12px; animation: sd-line-in 0.3s var(--ease-ios) both; }
+.onboard-step[hidden] { display: none; }
+.onboard-glyph { width: 150px; height: 150px; align-self: center; margin-bottom: 4px; }
+.onboard h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.6px; color: var(--text); }
+.onboard p { font-size: 16px; color: var(--muted); line-height: 1.5; }
+.onboard select, .onboard input { width: 100%; height: 52px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-family: var(--font); font-size: 17px; padding: 0 14px; outline: none; }
+.onboard select:focus, .onboard input:focus { border-color: var(--accent); }
+.ob-std { font-size: 15px; color: var(--text); background: var(--surface2); border-radius: 14px; padding: 14px; line-height: 1.5; }
+.ob-std:empty { display: none; }
+.ob-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; }
+.ob-row label { font-size: 15px; color: var(--muted); }
+.ob-money { position: relative; }
+.ob-money span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 17px; }
+.ob-money input { padding-left: 28px; font-variant-numeric: tabular-nums; }
+.onboard-dots { display: flex; justify-content: center; gap: 8px; }
+.onboard-dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--border); transition: width 0.25s var(--ease-ios), background 0.25s; }
+.onboard-dots i.on { width: 22px; background: var(--accent-strong); }
+.onboard-actions { display: flex; gap: 10px; }
+.ob-skip { flex: 1; height: 54px; border-radius: 16px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-family: var(--font); font-size: 17px; cursor: pointer; }
+.ob-next { flex: 2; height: 54px; border-radius: 16px; border: none; background: var(--accent-strong); color: #fff; font-family: var(--font); font-size: 17px; font-weight: 600; cursor: pointer; }
+
+/* Launch animation */
+.launch { position: fixed; inset: 0; z-index: 700; background: #0b0b10; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.launch img { width: 235px; height: 235px; }
+.launch.go { animation: sd-launch-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both; }
+.launch.go img { animation: sd-launch-img 0.7s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.launch.done { display: none; }
+@keyframes sd-launch-img { 0% { transform: scale(1); } 35% { transform: scale(0.92); } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes sd-launch-out { to { opacity: 0; } }
+@media (prefers-color-scheme: light) {
+  .agent-orb-wrap { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, var(--surface) 30%); }
+  .link-btn { color: var(--accent); }
+}
 </style>
 </head>
 <body>
@@ -745,6 +845,7 @@ body.agent-on .agent-entry { display: inline-flex !important; }
   </div>
   <div class="hdr-right">
     <button class="btn btn-agent agent-entry" onclick="openAgent()" aria-label="Talk to the quote assistant"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg> <span>Assistant</span></button>
+    <button class="btn btn-recent" onclick="openRecent()" aria-label="Recent quotes"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> <span>Recent</span></button>
     <button class="btn btn-market" onclick="openMarket()" aria-label="Market rates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg> <span>Market Rates</span></button>
     <button class="btn btn-potato" onclick="openHP()" aria-label="Report a no-callback"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg> <span>Report</span></button>
     <button class="btn btn-ghost btn-reset" onclick="resetForm()" aria-label="Reset form"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg> <kbd>⌘⌫</kbd></button>
@@ -946,7 +1047,7 @@ body.agent-on .agent-entry { display: inline-flex !important; }
     </div>
   </div>
 
-  <div class="settings-divider">Your settings <span>saved on this device</span></div>
+  <div class="settings-divider">Your settings <span>saved on this device · <button type="button" class="link-btn" onclick="openOnboard(true)">Show intro</button></span></div>
 
   <!-- Your Profile -->
   <div class="section">
@@ -1358,6 +1459,14 @@ body.agent-on .agent-entry { display: inline-flex !important; }
     </div>
     <div class="agent-body" id="agentBody">
       <div class="agent-log" id="agentLog" aria-live="polite"></div>
+      <div class="agent-orb-wrap" id="agentOrb" hidden>
+        <button type="button" class="agent-orb" onclick="agentStopMic(false)" aria-label="Stop listening">
+          <span class="orb-glow"></span><span class="orb-ring"></span><span class="orb-core"></span>
+          <span class="orb-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="agent-live" id="agentLive">Listening…</div>
+        <div class="agent-live-hint">Pause when you're done, or tap the orb.</div>
+      </div>
       <div class="agent-chips" id="agentChips"></div>
       <form class="agent-input" onsubmit="agentSubmit(event)">
         <button type="button" class="agent-mic" id="agentMic" aria-label="Tap to talk" onclick="agentToggleMic()"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></button>
@@ -1367,6 +1476,53 @@ body.agent-on .agent-entry { display: inline-flex !important; }
     </div>
   </div>
 </div>
+
+<!-- Recent quotes -->
+<div class="compose-overlay recent-overlay" id="recentOverlay" onclick="if(event.target===this)closeRecent()">
+  <div class="compose-modal recent-panel" role="dialog" aria-label="Recent quotes">
+    <div class="compose-topbar">
+      <div>
+        <div class="compose-topbar-title">Recent Quotes</div>
+        <div class="compose-topbar-sub">Saved on this device each time you send, preview or copy</div>
+      </div>
+      <button class="compose-close" onclick="closeRecent()" aria-label="Close">✕</button>
+    </div>
+    <div class="recent-list" id="recentList"></div>
+  </div>
+</div>
+
+<!-- First-launch intro -->
+<div class="onboard" id="onboard" hidden role="dialog" aria-label="Welcome">
+  <div class="onboard-card">
+    <div class="onboard-step" data-step="0">
+      <img src="brand/glyph.svg" alt="" class="onboard-glyph">
+      <h2>Quote like a pro.</h2>
+      <p>Build a clean, market-backed quote in under a minute, then send it as a polished PDF.</p>
+    </div>
+    <div class="onboard-step" data-step="1" hidden>
+      <h2>Where do you work?</h2>
+      <p>We'll show what mixers in your market report charging.</p>
+      <select id="obMarket" aria-label="Your market" onchange="obMarketChange()"></select>
+      <div class="ob-std" id="obStd"></div>
+    </div>
+    <div class="onboard-step" data-step="2" hidden>
+      <h2>Your day rate</h2>
+      <p>Labor plus kit. You can change these any time.</p>
+      <div class="ob-row"><label for="obLabor">Labor</label><div class="ob-money"><span>$</span><input id="obLabor" inputmode="numeric"></div></div>
+      <div class="ob-row"><label for="obKit">Kit</label><div class="ob-money"><span>$</span><input id="obKit" inputmode="numeric"></div></div>
+      <div class="ob-row"><label for="obName">Your name</label><input id="obName" placeholder="Optional" autocomplete="name"></div>
+      <div class="ob-row"><label for="obCompany">Company</label><input id="obCompany" placeholder="Optional" autocomplete="organization"></div>
+    </div>
+    <div class="onboard-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="onboard-actions">
+      <button type="button" class="ob-skip" id="obBack" onclick="obNav(-1)">Skip</button>
+      <button type="button" class="ob-next" id="obNext" onclick="obNav(1)">Get started</button>
+    </div>
+  </div>
+</div>
+
+<!-- Launch animation (continues from the native splash) -->
+<div class="launch" id="launch" aria-hidden="true"><img src="brand/glyph.svg" alt=""></div>
 
 <!-- Total bar (phones) -->
 <div class="total-bar" id="totalBar">
@@ -1830,7 +1986,7 @@ function syncSteppers() {
 
 // ── Sheets + motion (Phase 3) ──
 const REDUCED_MOTION = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SHEETS = { agentOverlay: '.agent-panel', composeOverlay: '.compose-modal', marketOverlay: '.market-panel', alertsOverlay: '.alerts-panel', hpOverlay: '.hp-modal' };
+const SHEETS = { recentOverlay: '.recent-panel', agentOverlay: '.agent-panel', composeOverlay: '.compose-modal', marketOverlay: '.market-panel', alertsOverlay: '.alerts-panel', hpOverlay: '.hp-modal' };
 function animateClose(id) {
   const o = $(id);
   if (!o || !o.classList.contains('visible') || o.classList.contains('sd-closing')) return;
@@ -1886,7 +2042,7 @@ function setupSheet(id) {
     dragging = armed = false;
     sh.classList.remove('sheet-dragging');
     if (dy > Math.min(160, sh.offsetHeight * 0.25) || vel > 0.6) {
-      ({ agentOverlay: closeAgent, composeOverlay: closeCompose, marketOverlay: closeMarket, alertsOverlay: closeAlerts, hpOverlay: closeHP })[id]();
+      ({ recentOverlay: closeRecent, agentOverlay: closeAgent, composeOverlay: closeCompose, marketOverlay: closeMarket, alertsOverlay: closeAlerts, hpOverlay: closeHP })[id]();
     } else {
       sh.classList.add('sheet-snap'); sh.style.transform = ''; sh.style.removeProperty('--drag-y');
       setTimeout(() => sh.classList.remove('sheet-snap'), 320);
@@ -2436,6 +2592,7 @@ async function nativePreviewPDF(blob, title) {
 }
 
 function openPDF() {
+  saveRecent();
   let blob;
   try { blob = generatePDFBlob(); } catch(e) { showToast('PDF error. Try again'); return; }
   if (!blob) return;
@@ -2474,6 +2631,7 @@ async function sharePDF() {
 }
 
 function copyQuote() {
+  saveRecent();
   const text = buildPlainText();
   navigator.clipboard.writeText(text).then(() => showToast('Quote copied!')).catch(() => {
     const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Quote copied!');
@@ -2499,6 +2657,8 @@ function emailQuote() {
 
   $('composeIntro').value = intro;
   $('composeQuotePreview').innerHTML = buildReceiptHTML(v, calc);
+  printReceipt();
+  saveRecent();
   // In the iOS app with Mail set up, Send opens Mail with the PDF attached. Otherwise the quote goes in the email body.
   const attach = canAttachMail();
   $('composeSendBtn').textContent = attach ? '✉ Send with PDF' : '✉ Open in Mail';
@@ -2615,7 +2775,7 @@ const MOD = /Mac|iPhone|iPod|iPad/.test(navigator.platform) ? 'metaKey' : 'ctrlK
 document.addEventListener('keydown', e => {
   const typing = ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName);
   if (e.key==='?' && !typing)         { e.preventDefault(); toggleShortcuts(); return; }
-  if (e.key==='Escape')               { $('shortcutsOverlay').classList.remove('visible'); closeMarket(); closeCompose(); closeAlerts(); closeAgent(); return; }
+  if (e.key==='Escape')               { $('shortcutsOverlay').classList.remove('visible'); closeMarket(); closeCompose(); closeAlerts(); closeAgent(); closeRecent(); return; }
   if (!e[MOD]) return;
   if (e.key==='Enter')                { e.preventDefault(); if ($('hpOverlay').classList.contains('visible')) { submitHP(); } else { recalcFocus(); } return; }
   if (e.key==='C' && e.shiftKey)      { e.preventDefault(); copyQuote(); return; }
@@ -3228,6 +3388,157 @@ document.querySelectorAll('.rate-input').forEach(el => {
 })();
 
 
+// ════════ Taste pass ════════
+// ── Receipt "prints" in the Send sheet ──
+function printReceipt() {
+  const el = $('composeQuotePreview');
+  if (!el || REDUCED_MOTION) return;
+  el.classList.remove('printing'); void el.offsetWidth; el.classList.add('printing');
+  [180, 420, 680, 950].forEach(ms => setTimeout(tapHaptic, ms));
+}
+
+// ── Recent quotes ──
+const RECENT_KEY = 'sd_recent';
+function loadRecent() { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch (e) { return []; } }
+function saveRecent() {
+  const v = getVals(), c = calcLines(v);
+  if (!(c.grandTotal > 0)) return;
+  const id = quoteNumber(v);
+  const list = loadRecent().filter(q => q.id !== id);
+  list.unshift({ id, at: Date.now(), total: c.grandTotal, days: v.days, project: v.projectName, client: v.clientName,
+    date: v.shootDate, market: v.yourCity, fields: agentSnapshot() });
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 40))); } catch (e) {}
+}
+function niceDate(iso) { return iso ? new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
+function renderRecent() {
+  const list = loadRecent(), box = $('recentList');
+  if (!list.length) { box.innerHTML = '<div class="recent-empty">No quotes yet.<br>Each time you send, preview or copy a quote, it’s saved here so you can reopen or reuse it.</div>'; return; }
+  box.innerHTML = list.map((q, i) => {
+    const mk = QuoteEngine.marketById(q.market);
+    const sub = [q.client, niceDate(q.date), `${q.days} day${q.days > 1 ? 's' : ''}`, mk ? mk.name.split(',')[0] : ''].filter(Boolean).join(' · ');
+    return `<div class="recent-item">
+      <div class="recent-top"><div><div class="recent-title">${esc(q.project || 'Untitled quote')}</div><div class="recent-sub">${esc(sub)}</div></div>
+      <div class="recent-total">${fmt0(q.total)}</div></div>
+      <div class="recent-actions">
+        <button type="button" class="ra-open" onclick="recentOpen(${i}, false)">Open</button>
+        <button type="button" onclick="recentOpen(${i}, true)">Duplicate</button>
+        <button type="button" class="ra-del" onclick="recentDelete(${i})" aria-label="Delete">Delete</button>
+      </div></div>`;
+  }).join('');
+}
+function openRecent() { renderRecent(); $('recentOverlay').classList.add('visible'); }
+function closeRecent() { animateClose('recentOverlay'); }
+function recentOpen(i, duplicate) {
+  const q = loadRecent()[i]; if (!q) return;
+  if (typeof agent !== 'undefined') agent.undo.push(agentSnapshot());
+  agentRestore(q.fields);
+  if (duplicate) {
+    const today = new Date(); $('shootDate').value = today.toISOString().split('T')[0];
+    const exp = new Date(); exp.setDate(exp.getDate() + 30); $('quoteExpiry').value = exp.toISOString().split('T')[0];
+    recalcNow();
+  }
+  closeRecent(); successHaptic();
+  showToast(duplicate ? 'Duplicated with today’s date' : 'Quote reopened');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function recentDelete(i) {
+  const list = loadRecent(); list.splice(i, 1);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (e) {}
+  renderRecent();
+}
+
+// ── Listening orb: reacts to your words as they arrive ──
+let _orbE = 0, _orbRaf = null;
+function orbBump(text) {
+  _orbE = Math.min(1, _orbE + 0.55);
+  if (text) $('agentLive').textContent = text;
+}
+function orbLoop() {
+  const orb = document.querySelector('.agent-orb'); if (!orb) return;
+  const t = performance.now() / 1000;
+  _orbE *= 0.93;
+  const e = Math.min(1, _orbE + 0.12 + Math.sin(t * 2.2) * 0.06);
+  orb.style.setProperty('--e', e.toFixed(3));
+  orb.querySelectorAll('.orb-bars i').forEach((b, i) => {
+    const wave = 0.35 + 0.65 * Math.abs(Math.sin(t * (5 + i * 1.3) + i));
+    b.style.height = (10 + e * 46 * wave).toFixed(1) + 'px';
+  });
+  _orbRaf = requestAnimationFrame(orbLoop);
+}
+function orbShow(on) {
+  $('agentOrb').hidden = !on;
+  cancelAnimationFrame(_orbRaf);
+  if (on) { _orbE = 0.4; $('agentLive').textContent = 'Listening…'; if (!REDUCED_MOTION) _orbRaf = requestAnimationFrame(orbLoop); }
+}
+
+// ── Launch animation (once per app open) ──
+(function () {
+  const l = $('launch'); if (!l) return;
+  let seen = false; try { seen = sessionStorage.getItem('sd_launched') === '1'; sessionStorage.setItem('sd_launched', '1'); } catch (e) {}
+  if (seen || REDUCED_MOTION) { l.classList.add('done'); return; }
+  const go = () => { l.classList.add('go'); setTimeout(() => l.classList.add('done'), 800); };
+  if (document.readyState === 'complete') setTimeout(go, 200); else window.addEventListener('load', () => setTimeout(go, 200));
+  setTimeout(() => l.classList.add('done'), 3000); // never block the app
+})();
+
+// ── First-launch intro ──
+let _obStep = 0;
+function obPopulate() {
+  const sel = $('obMarket');
+  if (sel.options.length) return;
+  sel.innerHTML = '<option value="">Choose your market</option>' + QuoteEngine.MARKET_TIERS.map(t =>
+    `<optgroup label="${esc(t.label)}">` + t.ids.map(id => { const m = QuoteEngine.marketById(id); return m ? `<option value="${m.id}">${esc(m.name)}</option>` : ''; }).join('') + '</optgroup>'
+  ).join('') + '<option value="other">Somewhere else</option>';
+}
+function obMarketChange() {
+  const m = QuoteEngine.marketById($('obMarket').value);
+  $('obStd').innerHTML = m ? `Community standard in <b>${esc(m.name)}</b>: labor <b>${fmt0(m.laborStd)}</b> + kit <b>${fmt0(m.kitStd)}</b> = <b>${fmt0(m.std)}</b> a day.` : '';
+  if (m) { $('obLabor').value = m.laborStd; $('obKit').value = m.kitStd; }
+}
+function obRender() {
+  document.querySelectorAll('.onboard-step').forEach(s => { s.hidden = +s.dataset.step !== _obStep; });
+  document.querySelectorAll('.onboard-dots i').forEach((d, i) => d.classList.toggle('on', i === _obStep));
+  $('obBack').textContent = _obStep === 0 ? 'Skip' : 'Back';
+  $('obNext').textContent = _obStep === 0 ? 'Get started' : _obStep === 2 ? 'Start quoting' : 'Next';
+}
+function openOnboard(force) {
+  obPopulate();
+  $('obMarket').value = $('yourCity').value || '';
+  $('obLabor').value = $('rateLabor').value; $('obKit').value = $('rateKit').value;
+  $('obName').value = $('yourName').value; $('obCompany').value = $('yourCompany').value;
+  obMarketChange();
+  if (!$('obMarket').value) { $('obLabor').value = $('rateLabor').value; $('obKit').value = $('rateKit').value; }
+  _obStep = 0; obRender();
+  $('onboard').hidden = false;
+}
+function closeOnboard() {
+  try { localStorage.setItem('sd_onboarded', '1'); } catch (e) {}
+  const o = $('onboard');
+  if (REDUCED_MOTION) { o.hidden = true; return; }
+  o.classList.add('sd-closing'); setTimeout(() => { o.hidden = true; o.classList.remove('sd-closing'); }, 250);
+}
+function obNav(d) {
+  if (d < 0 && _obStep === 0) { closeOnboard(); return; }
+  if (d > 0 && _obStep === 2) {
+    const mk = $('obMarket').value;
+    if (mk) { $('yourCity').value = mk; $('yourCityCustom').style.display = mk === 'other' ? 'block' : 'none'; }
+    if ($('obLabor').value) $('rateLabor').value = parseFloat($('obLabor').value) || $('rateLabor').value;
+    if ($('obKit').value) $('rateKit').value = parseFloat($('obKit').value) || $('rateKit').value;
+    if ($('obName').value.trim()) $('yourName').value = $('obName').value.trim();
+    if ($('obCompany').value.trim()) $('yourCompany').value = $('obCompany').value.trim();
+    saveRates(); saveProfile(); recalcNow(); successHaptic();
+    closeOnboard();
+    setTimeout(() => showToast('You’re set. Tap + to add crew and gear.', 3200), 300);
+    return;
+  }
+  _obStep = Math.max(0, Math.min(2, _obStep + d)); tapHaptic(); obRender();
+}
+function maybeOnboard() {
+  let done = false, hasData = false;
+  try { done = localStorage.getItem('sd_onboarded') === '1'; hasData = !!(localStorage.getItem('aq_profile') || localStorage.getItem('aq_rates')); } catch (e) {}
+  if (!done && !hasData) setTimeout(() => openOnboard(false), 900);
+}
+
 // ════════ Quote assistant (free, on-device) ════════
 const AGENT_PASSCODE = 'sounddepo';            // change here to change the passcode
 const AGENT_FIELDS = ['shootDays','yourCity','yourCityCustom','shootLocation','clientName','clientEmail','projectName','shootDate',
@@ -3502,7 +3813,8 @@ function agentMicUI(on) {
   _listening = on;
   $('agentMic').classList.toggle('listening', on);
   $('agentMic').setAttribute('aria-label', on ? 'Stop listening' : 'Tap to talk');
-  $('agentSub').textContent = on ? 'Listening… pause when you’re done.' : "Say or type the job. I'll build the quote.";
+  $('agentSub').textContent = on ? 'Listening…' : "Say or type the job. I'll build the quote.";
+  orbShow(on);
 }
 function agentArmSilence() {
   clearTimeout(_silenceT);
@@ -3520,7 +3832,7 @@ async function agentStartMic() {
         if (asked.speechRecognition !== 'granted') { agentSay('Microphone access is off. Turn it on in Settings → SoundDepo, or just type.'); return; }
       }
       await SR.removeAllListeners();
-      SR.addListener('partialResults', d => { if (d.matches && d.matches[0]) { _speechText = d.matches[0]; $('agentText').value = _speechText; agentArmSilence(); } });
+      SR.addListener('partialResults', d => { if (d.matches && d.matches[0]) { _speechText = d.matches[0]; $('agentText').value = _speechText; orbBump(_speechText); agentArmSilence(); } });
       agentMicUI(true); tapHaptic();
       SR.start({ language: 'en-US', partialResults: true, popup: false }).catch(() => {});
       clearTimeout(_silenceT); _silenceT = setTimeout(() => { if (_listening && !_speechText) agentStopMic(true); }, 8000);
@@ -3530,7 +3842,7 @@ async function agentStartMic() {
   const WSR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!WSR) { agentSay('Voice works in the SoundDepo app. Here, tap the mic on your keyboard to dictate, or type.'); return; }
   _rec = new WSR(); _rec.lang = 'en-US'; _rec.interimResults = true; _rec.continuous = true;
-  _rec.onresult = ev => { _speechText = Array.from(ev.results).map(x => x[0].transcript).join(' '); $('agentText').value = _speechText; agentArmSilence(); };
+  _rec.onresult = ev => { _speechText = Array.from(ev.results).map(x => x[0].transcript).join(' '); $('agentText').value = _speechText; orbBump(_speechText); agentArmSilence(); };
   _rec.onerror = () => agentStopMic(true);
   _rec.onend = () => { if (_listening) agentStopMic(false); };
   agentMicUI(true); _rec.start();
@@ -3557,6 +3869,7 @@ $('shootDate').value = new Date().toISOString().split('T')[0];
 const _exp = new Date(); _exp.setDate(_exp.getDate() + 30);
 $('quoteExpiry').value = _exp.toISOString().split('T')[0];
 recalcNow();
+maybeOnboard();
 </script>
 <script src="vendor/jspdf.umd.min.js" defer></script>
 </body>
