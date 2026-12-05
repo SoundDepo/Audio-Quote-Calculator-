@@ -603,6 +603,54 @@ footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(s
   .st-btn { width: 46px; }
   .stepper-days { min-height: 50px; }
 }
+
+/* ════════ Redesign Phase 3: sheets + motion ════════ */
+:root { --ease-ios: cubic-bezier(0.32, 0.72, 0, 1); }
+.compose-overlay.visible, .market-overlay.visible, .alerts-overlay.visible, .hp-overlay.visible, .shortcuts-overlay.visible { animation: sd-fade-in 0.22s ease-out both; }
+.sd-closing { animation: sd-fade-out 0.24s ease-in both !important; }
+.market-overlay.visible .market-panel, .alerts-overlay.visible .alerts-panel { animation: sd-slide-in-right 0.34s var(--ease-ios) both; }
+.market-overlay.sd-closing .market-panel, .alerts-overlay.sd-closing .alerts-panel { animation: sd-slide-out-right 0.24s ease-in both; }
+.compose-overlay.visible .compose-modal, .hp-overlay.visible .hp-modal { animation: sd-pop-in 0.28s var(--ease-ios) both; }
+.compose-overlay.sd-closing .compose-modal, .hp-overlay.sd-closing .hp-modal { animation: sd-pop-out 0.2s ease-in both; }
+@keyframes sd-fade-in  { from { background-color: rgba(0,0,0,0); } }
+@keyframes sd-fade-out { to   { background-color: rgba(0,0,0,0); } }
+@keyframes sd-slide-in-right  { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes sd-slide-out-right { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes sd-pop-in  { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes sd-pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.97) translateY(6px); } }
+@keyframes sd-sheet-up   { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sd-sheet-down { from { transform: translateY(var(--drag-y, 0px)); } to { transform: translateY(100%); } }
+@keyframes sd-line-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes sd-badge-pop { 0% { transform: scale(0.9); } 60% { transform: scale(1.06); } 100% { transform: none; } }
+.sheet-grabber { display: none; }
+body.sheet-open { overflow: hidden; }
+.btn:active, .compose-send:active, .apply-btn-wrap .btn:active { transform: scale(0.97); }
+.st-btn:active { transform: scale(0.92); }
+.rc-line.rc-in { animation: sd-line-in 0.28s var(--ease-ios) both; }
+.receipt-badge.pop { animation: sd-badge-pop 0.36s var(--ease-ios); }
+
+@media (max-width: 599px) {
+  /* Bottom sheets */
+  .compose-overlay, .market-overlay, .alerts-overlay, .hp-overlay { align-items: flex-end !important; justify-content: center !important; padding: 0 !important; }
+  .compose-modal, .market-panel, .alerts-panel, .hp-modal {
+    width: 100% !important; max-width: 100% !important; border-radius: 22px 22px 0 0 !important; border: none !important;
+    box-shadow: 0 -12px 40px rgba(0,0,0,0.5); position: relative; padding-bottom: env(safe-area-inset-bottom); will-change: transform; }
+  .market-panel, .alerts-panel { height: 94svh !important; }
+  .compose-modal { max-height: 94svh !important; }
+  .hp-modal { max-height: 92svh !important; padding: 26px 20px calc(20px + env(safe-area-inset-bottom)) !important; }
+  .compose-overlay.visible .compose-modal, .market-overlay.visible .market-panel,
+  .alerts-overlay.visible .alerts-panel, .hp-overlay.visible .hp-modal { animation: sd-sheet-up 0.42s var(--ease-ios) both; }
+  .compose-overlay.sd-closing .compose-modal, .market-overlay.sd-closing .market-panel,
+  .alerts-overlay.sd-closing .alerts-panel, .hp-overlay.sd-closing .hp-modal { animation: sd-sheet-down 0.26s ease-in both; }
+  .sheet-grabber { display: block; position: absolute; top: 7px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: #4a4a56; z-index: 5; pointer-events: none; }
+  .market-panel-hdr, .alerts-panel-hdr, .compose-topbar { padding-top: 22px !important; border-radius: 22px 22px 0 0; }
+  .sheet-dragging { animation: none !important; transition: none !important; }
+  .sheet-snap { transition: transform 0.3s var(--ease-ios) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
@@ -1360,7 +1408,7 @@ function openMarket() {
   if (city) { $('marketCitySelect').value = city; renderMarketCard(); }
   $('marketOverlay').classList.add('visible');
 }
-function closeMarket() { $('marketOverlay').classList.remove('visible'); }
+function closeMarket() { animateClose('marketOverlay'); }
 
 // ── localStorage ──
 const STORAGE_VERSION = 'v8';
@@ -1668,6 +1716,91 @@ function syncSteppers() {
   });
 }
 
+
+// ── Sheets + motion (Phase 3) ──
+const REDUCED_MOTION = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SHEETS = { composeOverlay: '.compose-modal', marketOverlay: '.market-panel', alertsOverlay: '.alerts-panel', hpOverlay: '.hp-modal' };
+function animateClose(id) {
+  const o = $(id);
+  if (!o || !o.classList.contains('visible') || o.classList.contains('sd-closing')) return;
+  const finish = () => {
+    o.classList.remove('visible', 'sd-closing');
+    const sh = SHEETS[id] && o.querySelector(SHEETS[id]);
+    if (sh) { sh.style.transform = ''; sh.style.removeProperty('--drag-y'); sh.classList.remove('sheet-dragging', 'sheet-snap'); }
+  };
+  if (REDUCED_MOTION) return finish();
+  o.classList.add('sd-closing');
+  setTimeout(finish, 250);
+}
+function successHaptic() {
+  try { if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics) Capacitor.Plugins.Haptics.notification({ type: 'SUCCESS' }); } catch (e) {}
+}
+// Lock page scroll while any sheet is open
+function syncSheetOpen() {
+  document.body.classList.toggle('sheet-open', Object.keys(SHEETS).some(id => $(id) && $(id).classList.contains('visible')));
+}
+// Grabber + swipe-down-to-dismiss on phones
+function setupSheet(id) {
+  const o = $(id), sh = o && o.querySelector(SHEETS[id]);
+  if (!sh) return;
+  new MutationObserver(syncSheetOpen).observe(o, { attributes: true, attributeFilter: ['class'] });
+  const g = document.createElement('div'); g.className = 'sheet-grabber'; g.setAttribute('aria-hidden', 'true');
+  sh.prepend(g);
+  let startY = 0, dy = 0, lastY = 0, lastT = 0, vel = 0, dragging = false, armed = false;
+  const scrolledAncestor = el => { for (; el && el !== o; el = el.parentElement) if (el.scrollTop > 0) return true; return false; };
+  sh.addEventListener('touchstart', e => {
+    if (!matchMedia('(max-width: 599px)').matches) return;
+    const t = e.touches[0];
+    const nearTop = t.clientY - sh.getBoundingClientRect().top < 72;
+    armed = nearTop || !scrolledAncestor(e.target);
+    if (e.target.closest('input, textarea, select')) armed = nearTop;
+    startY = lastY = t.clientY; lastT = e.timeStamp; dy = 0; vel = 0; dragging = false;
+  }, { passive: true });
+  sh.addEventListener('touchmove', e => {
+    if (!armed) return;
+    const y = e.touches[0].clientY; dy = y - startY;
+    if (!dragging) {
+      if (dy > 8) { dragging = true; sh.classList.add('sheet-dragging'); sh.classList.remove('sheet-snap'); }
+      else if (dy < -4) { armed = false; return; }
+      else return;
+    }
+    vel = (y - lastY) / Math.max(1, e.timeStamp - lastT); lastY = y; lastT = e.timeStamp;
+    const d = Math.max(0, dy);
+    sh.style.transform = `translateY(${d}px)`;
+    sh.style.setProperty('--drag-y', d + 'px');
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  const end = () => {
+    if (!dragging) { armed = false; return; }
+    dragging = armed = false;
+    sh.classList.remove('sheet-dragging');
+    if (dy > Math.min(160, sh.offsetHeight * 0.25) || vel > 0.6) {
+      ({ composeOverlay: closeCompose, marketOverlay: closeMarket, alertsOverlay: closeAlerts, hpOverlay: closeHP })[id]();
+    } else {
+      sh.classList.add('sheet-snap'); sh.style.transform = ''; sh.style.removeProperty('--drag-y');
+      setTimeout(() => sh.classList.remove('sheet-snap'), 320);
+    }
+  };
+  sh.addEventListener('touchend', end); sh.addEventListener('touchcancel', end);
+}
+Object.keys(SHEETS).forEach(setupSheet);
+
+// Totals glide to their new value instead of jumping
+function animateMoney(el, to) {
+  const from = typeof el._val === 'number' ? el._val : to;
+  el._val = to;
+  cancelAnimationFrame(el._raf);
+  if (REDUCED_MOTION || from === to || document.hidden) { el.textContent = fmt0(to); return; }
+  const t0 = performance.now(), dur = 380;
+  const tick = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt0(from + (to - from) * e);
+    if (k < 1) el._raf = requestAnimationFrame(tick);
+  };
+  el._raf = requestAnimationFrame(tick);
+}
+let _rcPrevKeys = null;
+
 // ── Live receipt + total bar (phones) ──
 const BAND = {
   'below-floor':       ['band-bad',  m => `Below ${m} floor`],
@@ -1679,25 +1812,32 @@ const fmt0 = n => '$' + Math.round(n).toLocaleString('en-US');
 function renderReceipt(v, calc) {
   const days = v.days, dayWord = days === 1 ? 'day' : 'days';
   $('rcLabel').textContent = `Total · ${days} ${dayWord}`;
-  $('rcTotal').textContent = fmt0(calc.grandTotal);
-  $('tbTotal').textContent = fmt0(calc.grandTotal);
+  animateMoney($('rcTotal'), calc.grandTotal);
+  animateMoney($('tbTotal'), calc.grandTotal);
   $('tbSub').textContent = days > 1 ? `${days} days · ${fmt0(calc.grandTotal / days)} / day` : '1 day';
 
   let h = '';
+  const keys = new Set();
   for (const l of calc.lines) {
+    const key = l.key === 'custom' ? 'custom:' + l.name : (l.key || l.kind);
+    keys.add(key);
+    const isNew = _rcPrevKeys && !_rcPrevKeys.has(key);
     const name = l.kind === 'labor' ? 'Mixer labor' : l.kind === 'kit' ? 'Sound package' : l.name;
     const detail = (l.kind === 'labor' || l.kind === 'kit') ? `${l.qty} × ${fmt0(l.unitRate)}`
                  : (l.days > 1 ? `${l.days} days` : '');
-    h += `<div class="rc-line"><span>${esc(name)}${detail ? ` <em>${detail}</em>` : ''}</span><span>${fmt0(l.total)}</span></div>`;
+    h += `<div class="rc-line${isNew ? ' rc-in' : ''}"><span>${esc(name)}${detail ? ` <em>${detail}</em>` : ''}</span><span>${fmt0(l.total)}</span></div>`;
   }
   $('rcLines').innerHTML = h;
+  _rcPrevKeys = keys;
 
   const badge = $('rcBadge'), foot = $('rcFoot');
   const cmp = QuoteEngine.compareToMarket(calc.dayRate, v.yourCity);
   if (cmp) {
     const short = cmp.market.split(',')[0];
     const [cls, label] = BAND[cmp.band];
-    badge.className = 'receipt-badge ' + cls; badge.textContent = label(short); badge.hidden = false;
+    const txt = label(short), changed = badge.textContent !== txt;
+    badge.className = 'receipt-badge ' + cls; badge.textContent = txt; badge.hidden = false;
+    if (changed && !REDUCED_MOTION) { void badge.offsetWidth; badge.classList.add('pop'); }
     foot.textContent = `Day rate ${fmt0(calc.dayRate)} · community standard ${fmt0(cmp.standard)}`;
   } else {
     badge.hidden = true;
@@ -2154,6 +2294,7 @@ async function nativeSharePDF(blob, title) {
     const data = await blobToBase64(blob);
     const { uri } = await Filesystem.writeFile({ path: pdfFilename(), data, directory: 'CACHE' });
     await Share.share({ title, url: uri, dialogTitle: title });
+    successHaptic();
   } catch (e) {
     if (!/cancel/i.test(e && e.message || '')) showToast('Could not open PDF. try again');
   }
@@ -2265,7 +2406,7 @@ function buildIntro(v, city, date) {
   ].join('\n').trim();
 }
 
-function closeCompose() { $('composeOverlay').classList.remove('visible'); }
+function closeCompose() { animateClose('composeOverlay'); }
 
 let _mailReady = false;
 function canAttachMail() { return isNativeApp() && !!(Capacitor.Plugins.EmailComposer) && _mailReady; }
@@ -2288,6 +2429,7 @@ async function sendCompose() {
         subject, body: intro,
         attachments: [{ type: 'base64', path: data, name: pdfFilename() }],
       });
+      successHaptic();
       closeCompose();
     } catch(e) { showToast('Could not open Mail. try Share PDF'); }
     return;
@@ -2372,7 +2514,7 @@ function openAlerts() {
 }
 function closeAlerts() {
   _ticker.paused = false;
-  document.getElementById('alertsOverlay').classList.remove('visible');
+  animateClose('alertsOverlay');
 }
 
 function renderAlerts() {
@@ -2776,7 +2918,7 @@ function hpCityCustomChange() {
 }
 
 function closeHP() {
-  document.getElementById('hpOverlay').classList.remove('visible');
+  animateClose('hpOverlay');
 }
 
 const _badWords = ['cock','pussy','cunt','penis','vagina','bastard','whore','slut','fag','nigger','nigga','retard','twat','wanker','prick'];
