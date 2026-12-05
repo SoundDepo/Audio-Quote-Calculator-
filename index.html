@@ -871,6 +871,18 @@ header .hdr-right .btn-shortcuts { display: none !important; }
 .tb-dot { width: 8px; height: 8px; border-radius: 4px; flex-shrink: 0; background: var(--muted); }
 .tb-dot.band-ok { background: #3dba7a; } .tb-dot.band-low { background: #e0a84f; }
 .tb-dot.band-bad { background: #e05c5c; } .tb-dot.band-high { background: #6fa3ff; }
+
+/* ════════ One place to see, one place to send ════════ */
+.compose-footer { justify-content: space-between; }
+.compose-link { background: none; border: none; padding: 8px 4px; font-family: var(--font); font-size: 14px; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.compose-link:hover { color: var(--text); }
+@media (max-width: 599px) {
+  .tb-preview { display: none !important; }
+  .quote-actions .btn-send { display: none !important; }
+  .compose-footer { flex-direction: column-reverse; align-items: stretch; gap: 6px; }
+  .compose-footer .compose-send { justify-content: center; height: 52px; font-size: 17px; border-radius: 14px; }
+  .compose-link { align-self: center; }
+}
 </style>
 </head>
 <body>
@@ -1431,7 +1443,7 @@ header .hdr-right .btn-shortcuts { display: none !important; }
 
     <div class="compose-footer">
       <button class="compose-send" id="composeSendBtn" onclick="sendCompose()">✉ Open in Mail</button>
-      <button class="compose-send compose-send-alt" onclick="sharePDF()">📤 Share PDF</button>
+      <button class="compose-link" onclick="sharePDF()">Send another way</button>
     </div>
   </div>
 </div>
