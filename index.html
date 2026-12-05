@@ -3739,7 +3739,7 @@ async function qboConnect() {
   if (B) {
     try { await B.removeAllListeners(); } catch (e) {}
     B.addListener('browserFinished', () => qboRefresh().then(() => { if (_qbo.connected) { successHaptic(); showToast('QuickBooks connected', 2600); } }));
-    await B.open({ url: r.authUrl, presentationStyle: 'popover' });
+    await B.open({ url: r.authUrl, presentationStyle: 'fullscreen' });
   } else {
     window.open(r.authUrl, '_blank', 'noopener');
     const back = () => { window.removeEventListener('focus', back); setTimeout(() => qboRefresh().then(() => { if (_qbo.connected) showToast('QuickBooks connected', 2600); }), 600); };
@@ -3785,6 +3785,15 @@ function toggleQboBeta() {
   let on = false; try { on = localStorage.getItem('sd_qbo_beta') === '1'; localStorage.setItem('sd_qbo_beta', on ? '0' : '1'); } catch (e) {}
   showToast(on ? 'QuickBooks testing off' : 'QuickBooks testing on', 2200); tapHaptic(); qboRefresh();
 }
+// Coming back to the app (from the sign-in window or Safari) re-checks the connection
+let _qboWasHidden = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { _qboWasHidden = true; return; }
+  if (_qboWasHidden && _qbo.available && !_qbo.connected) {
+    _qboWasHidden = false;
+    qboRefresh().then(() => { if (_qbo.connected) { successHaptic(); showToast('QuickBooks connected', 2600); } });
+  }
+});
 function qboOpenUrl(url) {
   const B = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Browser;
   if (B) B.open({ url }); else window.open(url, '_blank', 'noopener');
