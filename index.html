@@ -893,6 +893,10 @@ header .hdr-right .btn-shortcuts { display: none !important; }
   .quote-actions .btn-ghost .btn-label { display: none; }
   .quote-actions .btn-ghost .ico { width: 20px; height: 20px; }
 }
+
+/* Shoot Date / Days row: matching heights */
+.stepper-days { min-height: 37px; }
+@media (max-width: 860px) { .stepper-days { min-height: 50px; } }
 </style>
 </head>
 <body>
@@ -973,7 +977,7 @@ header .hdr-right .btn-shortcuts { display: none !important; }
           <input type="date" id="shootDate" oninput="recalc()" onchange="recalc()">
         </div>
         <div class="field">
-          <label>Days <span style="font-size:10px;color:var(--muted)">(rates multiply per day)</span></label>
+          <label>Days</label>
           <div class="stepper stepper-days" data-for="shootDays"><button type="button" class="st-btn" data-step="-1" aria-label="Fewer days">−</button><input type="text" inputmode="numeric" id="shootDays" value="1" autocomplete="off" oninput="recalc()" onchange="recalc()" aria-label="Shoot days"><button type="button" class="st-btn" data-step="1" aria-label="More days">+</button></div>
         </div>
       </div>
