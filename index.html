@@ -897,6 +897,17 @@ header .hdr-right .btn-shortcuts { display: none !important; }
 /* Shoot Date / Days row: matching heights */
 .stepper-days { min-height: 37px; }
 @media (max-width: 860px) { .stepper-days { min-height: 50px; } }
+
+/* ════════ Hot Potato: stats + disclaimer ════════ */
+.hp-stats { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.hp-stat { background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+.hp-stat-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.hp-stat-market { font-weight: 600; font-size: 14px; }
+.hp-stat-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.hp-stat-line { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.hp-stat-line b { color: var(--text); font-weight: 600; }
+.hp-disclaimer { font-size: 11px; color: var(--muted); line-height: 1.5; padding: 2px 2px 0; }
+.alert-unconfirmed { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -1276,7 +1287,7 @@ header .hdr-right .btn-shortcuts { display: none !important; }
     <div id="hpForm">
       <div class="hp-emoji">🚩</div>
       <div class="hp-title">Pass the Hot Potato</div>
-      <div class="hp-sub">Quoted them and went quiet? If you haven't heard back within the hour, odds are they're still shopping. Flag it. Your name stays out of it. The production doesn't.</div>
+      <div class="hp-sub">Quoted them and went quiet? If you haven't heard back within the hour, odds are they're still shopping. Flag it. Your name stays out of it, and the production's name only shows once another mixer reports it too.</div>
       <div class="hp-field" id="hpCityWrap">
         <label>Your market / city</label>
         <select id="hpCity" onchange="hpCityChange()" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:14px;padding:8px 10px;outline:none;width:100%;transition:border-color 0.15s">
@@ -2893,7 +2904,7 @@ function closeAlerts() {
 function renderAlerts() {
   const body = document.getElementById('alertsBody');
   if (!_tickerItems.length) {
-    body.innerHTML = '<div class="alerts-empty">No flags reported in the last 7 days.<br>The community is holding the line. 💪</div>';
+    body.innerHTML = renderMarketStats('') + '<div class="alerts-empty">No reports in the last 7 days.<br>The community is holding the line.</div>';
     return;
   }
 
@@ -2901,11 +2912,11 @@ function renderAlerts() {
   const filtered = filterVal ? _tickerItems.filter(q => q.market === filterVal) : _tickerItems;
 
   if (!filtered.length) {
-    body.innerHTML = `<div class="alerts-empty">No flags in ${esc(filterVal)} in the last 7 days.<br>The community is holding the line. 💪</div>`;
+    body.innerHTML = renderMarketStats(filterVal) + `<div class="alerts-empty">No reports in ${esc(filterVal)} in the last 7 days.<br>The community is holding the line.</div>`;
     return;
   }
 
-  body.innerHTML = filtered.map(q => {
+  body.innerHTML = renderMarketStats(filterVal) + filtered.map(q => {
     const chips = [
       q.avg_cameras ? `📷 ${q.avg_cameras} cam${q.avg_cameras !== 1 ? 's' : ''}` : null,
       q.avg_lavs    ? `🎙 ${q.avg_lavs} lav${q.avg_lavs !== 1 ? 's' : ''}`        : null,
@@ -2932,14 +2943,14 @@ function renderAlerts() {
       <div class="alert-card">
         <div class="alert-card-hdr">
           <div style="flex:1;min-width:0">
-            <div class="alert-prod">${esc(q.production || "Unnamed Production")}</div>
+            <div class="alert-prod">${q.production ? esc(q.production) : `${esc(q.project_type || 'Production')} <span class="alert-unconfirmed">name hidden until 2 mixers report it</span>`}</div>
             <div class="alert-market">${esc(q.market)}</div>
             ${q.location     ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">📍 ${esc(q.location)}</div>` : ''}
             ${dateStr        ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">📅 ${dateStr}</div>` : ''}
             ${q.project_type ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">🎞️ ${esc(q.project_type)}</div>` : ''}
             ${q.deal_type    ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">🤝 ${esc(q.deal_type)}</div>` : ''}
           </div>
-          <div class="alert-badge" style="align-self:flex-start">🚩 ${q.count}× flagged</div>
+          <div class="alert-badge" style="align-self:flex-start">${q.count} report${q.count > 1 ? 's' : ''}${q.production ? ` · ${q.confirmations} mixers` : ''}</div>
         </div>
         <div class="alert-card-body">
           ${rateRows}
@@ -2979,8 +2990,8 @@ function showTickPopover(el, idx) {
 
   const pop = document.getElementById('tickPopover');
   pop.innerHTML = `
-    <div class="tp-prod">🚩 ${esc(q.production || "Unnamed Production")}</div>
-    <div class="tp-market">${esc(q.market)} &nbsp;·&nbsp; ${q.count}× flagged</div>
+    <div class="tp-prod">🚩 ${q.production ? esc(q.production) : esc(q.project_type || 'Production') + ' · name hidden'}</div>
+    <div class="tp-market">${esc(q.market)} &nbsp;·&nbsp; ${q.count} report${q.count > 1 ? 's' : ''} · no callback after quote</div>
     ${q.location   ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">📍 ${esc(q.location)}</div>` : ''}
     ${q.shoot_date ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">📅 ${new Date(q.shoot_date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div>` : ''}
     ${gap}
@@ -3063,7 +3074,7 @@ function maybeTrackQuote(market, dailyRate, days) {
 
 async function fetchHPCount() {
   try {
-    const res = await sbFetch('hot_potato?select=id', { headers: { 'Prefer': 'count=exact', 'Range-Unit': 'items', 'Range': '0-0' } });
+    const res = await sbFetch('hot_potato_public?select=id', { headers: { 'Prefer': 'count=exact', 'Range-Unit': 'items', 'Range': '0-0' } });
     const range = res.headers.get('Content-Range');
     if (!range) return null;
     const total = parseInt(range.split('/')[1], 10);
@@ -3076,17 +3087,22 @@ async function fetchHPCount() {
 
 async function loadTicker() {
   try {
-    const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const res = await sbFetch(`hot_potato?select=market,production_offer,quoted_labor,quoted_kit,quoted_addons,offered_rate,day_type,recommended_rate,production_name,location,shoot_date,cameras,lavs,ifbs,boom_op,a2,crew_type,project_type,deal_type,notes,created_at&created_at=gte.${cutoff}&order=created_at.desc&limit=200`);
-    const data = res.ok ? await res.json() : [];
+    // Public view: names/location/notes only appear once 2+ mixers report the same production
+    const cutoff30 = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const cutoff7  = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const res = await sbFetch(`hot_potato_public?select=market,production_offer,quoted_labor,quoted_kit,quoted_addons,offered_rate,day_type,recommended_rate,production_name,location,shoot_date,cameras,lavs,ifbs,boom_op,a2,crew_type,project_type,deal_type,notes,confirmations,created_at&created_at=gte.${cutoff30}&order=created_at.desc&limit=500`);
+    const all = res.ok ? await res.json() : [];
+    _hpStats = buildMarketStats(all);
+    const data = all.filter(r => r.created_at >= cutoff7);
 
     let items;
     if (data.length >= 1) {
       const byKey = {};
       for (const row of data) {
         if (!row.market) continue;
-        const key = (row.production_name || '') + '|' + row.market;
-        if (!byKey[key]) byKey[key] = { market: row.market, production: row.production_name || null, location: row.location || null, shoot_date: row.shoot_date || null, count: 0, prod_offers: [], quoted_labors: [], quoted_kits: [], quoted_addons: [], offered: [], rec: [], cameras: [], lavs: [], ifbs: [], boom_op: false, a2: false, crew_types: [], day_types: [], project_types: [], deal_types: [], notes_list: [], latest_at: row.created_at };
+        // Confirmed productions group by name; unconfirmed ones group by market + project type, without a name
+        const key = row.production_name ? row.production_name.toLowerCase().trim() + '|' + row.market : '~' + row.market + '|' + (row.project_type || '');
+        if (!byKey[key]) byKey[key] = { market: row.market, production: row.production_name || null, confirmations: row.confirmations || 0, location: row.location || null, shoot_date: row.shoot_date || null, count: 0, prod_offers: [], quoted_labors: [], quoted_kits: [], quoted_addons: [], offered: [], rec: [], cameras: [], lavs: [], ifbs: [], boom_op: false, a2: false, crew_types: [], day_types: [], project_types: [], deal_types: [], notes_list: [], latest_at: row.created_at };
         byKey[key].count++;
         if (row.created_at > byKey[key].latest_at) byKey[key].latest_at = row.created_at;
         if (row.production_offer) byKey[key].prod_offers.push(row.production_offer);
@@ -3114,6 +3130,7 @@ async function loadTicker() {
           location:    d.location,
           shoot_date:  d.shoot_date,
           count:       d.count,
+          confirmations: d.confirmations,
           latest_at:   d.latest_at,
           avg_prod_offer:  d.prod_offers.length    ? Math.round(d.prod_offers.reduce((a, b) => a + b, 0)    / d.prod_offers.length)    : null,
           avg_labor:       d.quoted_labors.length  ? Math.round(d.quoted_labors.reduce((a, b) => a + b, 0)  / d.quoted_labors.length)  : null,
@@ -3147,9 +3164,10 @@ async function loadTicker() {
     const build = tickerItems.map((q, i) => {
       const prod    = q.production ? ` &nbsp;·&nbsp; <strong>${esc(q.production)}</strong>` : '';
       const loc     = q.location   ? ` &nbsp;·&nbsp; 📍 ${esc(q.location)}` : '';
-      const gap     = q.avg_offered ? ` &nbsp;·&nbsp; quoted <strong>$${q.avg_offered.toLocaleString()}</strong> — went quiet` : ' &nbsp;·&nbsp; went quiet';
+      const what    = q.production ? '' : (q.project_type ? ` &nbsp;·&nbsp; ${esc(q.project_type)}` : '');
+      const gap     = q.avg_offered ? ` &nbsp;·&nbsp; quoted <strong>$${q.avg_offered.toLocaleString()}</strong> · no callback after quote` : ' &nbsp;·&nbsp; no callback after quote';
       const crewStr = q.crew_type === 'oot' ? ' &nbsp;·&nbsp; ✈️ OOT' : q.crew_type === 'local' ? ' &nbsp;·&nbsp; 🏠 local' : '';
-      return `<span class="tick-item" data-idx="${i}">🚩 ${esc(q.market)}${prod}${loc} &nbsp;·&nbsp; <strong>${q.count}× flagged</strong>${gap}${crewStr}</span>`;
+      return `<span class="tick-item" data-idx="${i}">🚩 ${esc(q.market)}${prod}${what}${loc} &nbsp;·&nbsp; <strong>${q.count} report${q.count > 1 ? 's' : ''}</strong>${gap}${crewStr}</span>`;
     }).join('');
 
     const inner = document.getElementById('tickerInner');
@@ -3159,6 +3177,37 @@ async function loadTicker() {
       renderAlerts();
     }
   } catch(e) {}
+}
+
+
+// ── Market stats from the last 30 days of reports (no names involved) ──
+let _hpStats = {};
+function median(xs) { if (!xs.length) return null; const a = xs.slice().sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+function buildMarketStats(rows) {
+  const by = {};
+  for (const r of rows) {
+    if (!r.market) continue;
+    const b = by[r.market] || (by[r.market] = { count: 0, offers: [] });
+    b.count++;
+    if (r.production_offer > 0) b.offers.push(r.production_offer);
+  }
+  for (const [name, b] of Object.entries(by)) {
+    const m = MARKETS.find(x => x.name === name);
+    b.std = m ? m.std : null;
+    b.medianOffer = median(b.offers);
+    b.pctBelow = (b.std && b.medianOffer) ? Math.round((1 - b.medianOffer / b.std) * 100) : null;
+  }
+  return by;
+}
+function renderMarketStats(filterVal) {
+  const entries = Object.entries(_hpStats).filter(([name]) => !filterVal || name === filterVal).sort((a, b) => b[1].count - a[1].count).slice(0, filterVal ? 1 : 4);
+  const cards = entries.map(([name, b]) => {
+    const line = b.pctBelow !== null
+      ? (b.pctBelow > 0 ? `median offer <b>${b.pctBelow}% below</b> the ${fmt0(b.std)} community standard` : `median offer at or above the ${fmt0(b.std)} standard`)
+      : (b.medianOffer ? `median offer ${fmt0(b.medianOffer)}/day` : 'no offer amounts reported');
+    return `<div class="hp-stat"><div class="hp-stat-top"><span class="hp-stat-market">${esc(name)}</span><span class="hp-stat-count">${b.count} report${b.count > 1 ? 's' : ''} · 30 days</span></div><div class="hp-stat-line">${line}</div></div>`;
+  }).join('');
+  return `<div class="hp-stats">${cards}<div class="hp-disclaimer">Reports are submitted by community members and are not verified. Production names appear only after two different mixers report the same production.</div></div>`;
 }
 
 // ── Hot Potato ──
@@ -3316,8 +3365,15 @@ async function submitHP() {
     alert('Please keep production name and location professional. This is a community tool.');
     return;
   }
+  // One device can report the same production in the same market at most 3 times
+  const hpKey = (_hpMarket + '|' + production.toLowerCase()).trim();
+  let hpCounts = {}; try { hpCounts = JSON.parse(localStorage.getItem('sd_hp_counts') || '{}'); } catch (e) {}
+  if (production && (hpCounts[hpKey] || 0) >= 3) {
+    showToast('You’ve already reported this production 3 times.', 3200); return;
+  }
+  let saved = false, limited = false;
   try {
-    await sbFetch('hot_potato', {
+    const res = await sbFetch('hot_potato', {
       method: 'POST',
       headers: { 'Prefer': 'return=minimal' },
       body: JSON.stringify({
@@ -3344,7 +3400,15 @@ async function submitHP() {
         notes:            document.getElementById('hpNotes').value.trim() || null,
       })
     });
+    saved = res.ok;
+    if (!saved) { const t = await res.text().catch(() => ''); limited = /report_limit/.test(t); }
   } catch(e) {}
+  if (!saved) {
+    showToast(limited ? 'You’ve already reported this production 3 times.' : 'Couldn’t send your report. Check your connection and try again.', 3600);
+    return;
+  }
+  if (production) { hpCounts[hpKey] = (hpCounts[hpKey] || 0) + 1; try { localStorage.setItem('sd_hp_counts', JSON.stringify(hpCounts)); } catch (e) {} }
+  successHaptic();
   document.getElementById('hpForm').style.display = 'none';
   document.getElementById('hpConfirm').style.display = '';
   await new Promise(r => setTimeout(r, 600));
