@@ -913,6 +913,17 @@ header .hdr-right .btn-shortcuts { display: none !important; }
 header .hdr-right .btn-potato { color: #e05c5c; }
 header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #f07070; }
 @media (prefers-color-scheme: light) { header .hdr-right .btn-potato { color: #c83434; } }
+
+/* ════════ QuickBooks ════════ */
+.qbo-link[hidden], .qbo-row[hidden] { display: none !important; }
+.qbo-link { color: #2ca01c; text-decoration: none; font-weight: 600; }
+.qbo-link:hover { color: #3cc12a; }
+.qbo-link:disabled { opacity: 0.6; cursor: default; }
+.qbo-row { display: flex; align-items: center; gap: 10px; padding: 4px 4px 0; font-size: 14px; }
+.qbo-row-label { font-weight: 600; }
+.qbo-row-status { color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 599px) { .compose-footer .compose-link { align-self: center; } }
+@media (prefers-color-scheme: light) { .qbo-link { color: #1f7a12; } }
 </style>
 </head>
 <body>
@@ -1132,6 +1143,7 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
   </div>
 
   <div class="settings-divider">Your settings <span>saved on this device · <button type="button" class="link-btn" onclick="openOnboard(true)">Show intro</button></span></div>
+  <div class="qbo-row" id="qboRow" hidden><span class="qbo-row-label">QuickBooks</span><span class="qbo-row-status" id="qboStatus">Not connected</span><button type="button" class="link-btn" id="qboSettingsBtn" onclick="qboSettings()">Connect</button></div>
 
   <!-- Your Profile -->
   <div class="section">
@@ -1474,6 +1486,7 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
     <div class="compose-footer">
       <button class="compose-send" id="composeSendBtn" onclick="sendCompose()">✉ Open in Mail</button>
       <button class="compose-link" onclick="sharePDF()">Send another way</button>
+      <button class="compose-link qbo-link" id="qboBtn" onclick="qboAction()" hidden>Connect QuickBooks</button>
     </div>
   </div>
 </div>
@@ -2750,6 +2763,7 @@ function emailQuote() {
   $('composeQuotePreview').innerHTML = buildReceiptHTML(v, calc);
   printReceipt();
   saveRecent();
+  qboUI();
   // In the iOS app with Mail set up, Send opens Mail with the PDF attached. Otherwise the quote goes in the email body.
   const attach = canAttachMail();
   $('composeSendBtn').textContent = attach ? '✉ Send with PDF' : '✉ Open in Mail';
@@ -3682,6 +3696,103 @@ function maybeOnboard() {
   try { done = localStorage.getItem('sd_onboarded') === '1'; hasData = !!(localStorage.getItem('aq_profile') || localStorage.getItem('aq_rates')); } catch (e) {}
   if (!done && !hasData) setTimeout(() => openOnboard(false), 900);
 }
+
+// ════════ QuickBooks: send a quote as an Estimate ════════
+function deviceKey() {
+  let k = null; try { k = localStorage.getItem('sd_device_key'); } catch (e) {}
+  if (!k) { k = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, ''); try { localStorage.setItem('sd_device_key', k); } catch (e) {} }
+  return k;
+}
+async function qboCall(action, extra = {}) {
+  const r = await fetch(SB_URL + '/functions/v1/qbo', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + SB_KEY, apikey: SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(Object.assign({ action, deviceKey: deviceKey() }, extra)),
+  });
+  const d = await r.json().catch(() => ({}));
+  return Object.assign({ httpOk: r.ok, httpStatus: r.status }, d);
+}
+const _qbo = { available: false, connected: false, company: null, lastUrl: null };
+async function qboRefresh() {
+  try {
+    const st = await qboCall('status');
+    _qbo.available = st.httpStatus !== 503 && st.httpStatus !== 404;
+    _qbo.connected = !!st.connected; _qbo.company = st.company || null;
+  } catch (e) { /* offline: keep what we had */ }
+  qboUI();
+}
+function qboUI() {
+  const b = $('qboBtn'), row = $('qboRow');
+  if (b) { b.hidden = !_qbo.available; b.disabled = false; b.textContent = _qbo.lastUrl ? 'Open in QuickBooks' : (_qbo.connected ? 'Send to QuickBooks' : 'Connect QuickBooks'); }
+  if (row) {
+    row.hidden = !_qbo.available;
+    $('qboStatus').textContent = _qbo.connected ? ('Connected' + (_qbo.company ? ' · ' + _qbo.company : '')) : 'Not connected';
+    $('qboSettingsBtn').textContent = _qbo.connected ? 'Disconnect' : 'Connect';
+  }
+}
+async function qboConnect() {
+  const r = await qboCall('connect').catch(() => ({}));
+  if (!r.authUrl) { showToast('Couldn’t reach QuickBooks. Check your connection.', 3200); return; }
+  const B = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Browser;
+  if (B) {
+    try { await B.removeAllListeners(); } catch (e) {}
+    B.addListener('browserFinished', () => qboRefresh().then(() => { if (_qbo.connected) { successHaptic(); showToast('QuickBooks connected', 2600); } }));
+    await B.open({ url: r.authUrl, presentationStyle: 'popover' });
+  } else {
+    window.open(r.authUrl, '_blank', 'noopener');
+    const back = () => { window.removeEventListener('focus', back); setTimeout(() => qboRefresh().then(() => { if (_qbo.connected) showToast('QuickBooks connected', 2600); }), 600); };
+    window.addEventListener('focus', back);
+  }
+}
+function qboQuotePayload() {
+  const v = getVals(), c = calcLines(v);
+  const plural = n => n === 1 ? '' : 's';
+  const lines = c.lines.map(l => {
+    if (l.kind === 'labor') return { item: 'Sound Mixer Labor', description: `Sound mixer, 10-hour day · ${l.qty} day${plural(l.qty)}`, qty: l.qty, rate: l.unitRate };
+    if (l.kind === 'kit')   return { item: 'Sound Package Kit Rental', description: `${l.sub || 'Sound package'} · ${l.qty} day${plural(l.qty)}`, qty: l.qty, rate: l.unitRate };
+    const base = l.name.replace(/ ×\d+$/, '').replace(/ \(\d+(\.\d+)? mi\)$/, '');
+    if ((l.days || 1) > 1 || (l.qty || 1) > 1 && l.days) {
+      return { item: base, description: `${l.name} · ${l.qty} × ${l.days} day${plural(l.days)}`, qty: l.qty * l.days, rate: l.unitRate };
+    }
+    return { item: base, description: l.name, qty: 1, rate: l.total };
+  });
+  const today = new Date().toISOString().split('T')[0];
+  const notes = [v.shootDate ? `Shoot date: ${niceDate(v.shootDate)}${v.days > 1 ? ' (' + v.days + ' days)' : ''}` : '', v.quoteNotes || ''].filter(Boolean).join('\n');
+  return { clientName: v.clientName, clientEmail: v.clientEmail, project: v.projectName, location: v.shootLocation,
+    date: today, expiry: v.quoteExpiry || null, docNumber: quoteNumber(v), notes, lines };
+}
+async function qboSend() {
+  const v = getVals();
+  if (!v.clientName) { showToast('Add the client name first.', 2600); $('composeTo') && closeCompose(); setTimeout(() => $('clientName').focus(), 300); return; }
+  const b = $('qboBtn'); if (b) { b.disabled = true; b.textContent = 'Sending to QuickBooks…'; }
+  let r;
+  try { r = await qboCall('send', { quote: qboQuotePayload() }); } catch (e) { r = { error: 'offline' }; }
+  if (r.httpOk && r.estimateId) {
+    _qbo.lastUrl = r.url; successHaptic(); saveRecent();
+    showToast(`Estimate ${r.docNumber || ''} is in QuickBooks`, 3200);
+    qboUI(); setTimeout(() => { _qbo.lastUrl = null; qboUI(); }, 15000);
+    return;
+  }
+  if (r.error === 'reconnect' || r.error === 'not_connected') {
+    _qbo.connected = false; qboUI(); showToast('Please reconnect QuickBooks.', 3000); return;
+  }
+  qboUI();
+  showToast(r.error === 'offline' ? 'No connection. Try again in a moment.' : 'QuickBooks: ' + String(r.error || 'something went wrong').slice(0, 90), 4200);
+}
+function qboOpenUrl(url) {
+  const B = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Browser;
+  if (B) B.open({ url }); else window.open(url, '_blank', 'noopener');
+}
+function qboAction() {
+  if (_qbo.lastUrl) return qboOpenUrl(_qbo.lastUrl);
+  return _qbo.connected ? qboSend() : qboConnect();
+}
+async function qboSettings() {
+  if (!_qbo.connected) return qboConnect();
+  await qboCall('disconnect').catch(() => {});
+  _qbo.connected = false; _qbo.company = null; qboUI(); showToast('QuickBooks disconnected', 2400);
+}
+qboRefresh();
 
 // ════════ Quote assistant (free, on-device) ════════
 const AGENT_OPEN = true;                       // false = require the passcode below again
