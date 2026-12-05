@@ -3716,7 +3716,9 @@ const _qbo = { available: false, connected: false, company: null, lastUrl: null 
 async function qboRefresh() {
   try {
     const st = await qboCall('status');
-    _qbo.available = st.httpStatus !== 503 && st.httpStatus !== 404;
+    // Public once Intuit production keys are live; until then only devices with the tester switch on
+    let beta = false; try { beta = localStorage.getItem('sd_qbo_beta') === '1'; } catch (e) {}
+    _qbo.available = st.httpStatus !== 503 && st.httpStatus !== 404 && (st.env === 'production' || beta);
     _qbo.connected = !!st.connected; _qbo.company = st.company || null;
   } catch (e) { /* offline: keep what we had */ }
   qboUI();
@@ -3750,7 +3752,7 @@ function qboQuotePayload() {
   const lines = c.lines.map(l => {
     if (l.kind === 'labor') return { item: 'Sound Mixer Labor', description: `Sound mixer, 10-hour day · ${l.qty} day${plural(l.qty)}`, qty: l.qty, rate: l.unitRate };
     if (l.kind === 'kit')   return { item: 'Sound Package Kit Rental', description: `${l.sub || 'Sound package'} · ${l.qty} day${plural(l.qty)}`, qty: l.qty, rate: l.unitRate };
-    const base = l.name.replace(/ ×\d+$/, '').replace(/ \(\d+(\.\d+)? mi\)$/, '');
+    const base = l.name.replace(/ ×\d+$/, '').replace(/ \(\d+(\.\d+)? mi\)$/, '').replace('. Video Village', '').replace(' / Scratch Track', '');
     if ((l.days || 1) > 1 || (l.qty || 1) > 1 && l.days) {
       return { item: base, description: `${l.name} · ${l.qty} × ${l.days} day${plural(l.days)}`, qty: l.qty * l.days, rate: l.unitRate };
     }
@@ -3778,6 +3780,10 @@ async function qboSend() {
   }
   qboUI();
   showToast(r.error === 'offline' ? 'No connection. Try again in a moment.' : 'QuickBooks: ' + String(r.error || 'something went wrong').slice(0, 90), 4200);
+}
+function toggleQboBeta() {
+  let on = false; try { on = localStorage.getItem('sd_qbo_beta') === '1'; localStorage.setItem('sd_qbo_beta', on ? '0' : '1'); } catch (e) {}
+  showToast(on ? 'QuickBooks testing off' : 'QuickBooks testing on', 2200); tapHaptic(); qboRefresh();
 }
 function qboOpenUrl(url) {
   const B = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Browser;
@@ -3812,7 +3818,7 @@ function logoTap() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   _logoTaps++; clearTimeout(_logoTimer);
   _logoTimer = setTimeout(() => { _logoTaps = 0; }, 1500);
-  if (_logoTaps >= 5) { _logoTaps = 0; openAgent(); }
+  if (_logoTaps >= 5) { _logoTaps = 0; toggleQboBeta(); }
 }
 
 function openAgent() {
