@@ -655,6 +655,12 @@ body.sheet-open { overflow: hidden; }
 }
 
 /* ════════ Redesign Phase 4: polish ════════ */
+.hdr-brand { min-width: 0; }
+.hdr-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; margin-top: 1px; }
+.hdr-sub a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.hdr-sub a:hover { color: var(--text); }
+.hdr-dot { color: var(--border); margin: 0 2px; }
+.hdr-logo { display: flex; align-items: center; }
 .ico { display: block; flex-shrink: 0; }
 .logo-emoji { display: inline-flex; color: var(--gold); margin-right: 6px; }
 .empty-state .icon { display: flex; justify-content: center; color: var(--muted); margin-bottom: 8px; }
@@ -689,6 +695,40 @@ body.sheet-open { overflow: hidden; }
   .q-line { border-bottom-color: rgba(0,0,0,0.05); }
   .potato-strip { background: rgba(200,52,52,0.04); }
 }
+
+/* ════════ Quote assistant ════════ */
+.agent-entry { display: none !important; }
+body.agent-on .agent-entry { display: inline-flex !important; }
+.btn-agent { background: rgba(47,111,224,0.14); color: #7aa9fa; border: 1px solid rgba(47,111,224,0.35); }
+.tb-agent { width: 50px; height: 50px; border-radius: 25px; border: none; background: rgba(47,111,224,0.16); color: #8db6fb; align-items: center; justify-content: center; padding: 0; cursor: pointer; touch-action: manipulation; }
+.agent-panel { height: 80vh; max-height: 80vh; }
+.agent-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.agent-log { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch; }
+.agent-msg { max-width: 86%; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.45; white-space: pre-line; word-wrap: break-word; animation: sd-line-in 0.25s var(--ease-ios, ease) both; }
+.agent-msg.me { align-self: flex-end; background: var(--accent-strong); color: #fff; border-bottom-right-radius: 6px; }
+.agent-msg.bot { align-self: flex-start; background: var(--surface3); color: var(--text); border-bottom-left-radius: 6px; }
+.agent-msg .agent-total { display: block; margin-top: 6px; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+.agent-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 18px 10px; scrollbar-width: none; }
+.agent-chips::-webkit-scrollbar { display: none; }
+.agent-chip { flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-family: var(--font); font-size: 14px; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+.agent-chip.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; font-weight: 600; }
+.agent-input { display: flex; align-items: center; gap: 8px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--surface2); }
+.agent-input input { flex: 1; min-width: 0; height: 46px; border-radius: 23px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: var(--font); font-size: 17px; padding: 0 16px; outline: none; }
+.agent-input input:focus { border-color: var(--accent); }
+.agent-mic, .agent-send { width: 46px; height: 46px; border-radius: 23px; border: none; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; flex-shrink: 0; touch-action: manipulation; }
+.agent-mic { background: var(--surface3); color: var(--text); }
+.agent-mic.listening { background: #d93a3a; color: #fff; animation: sd-pulse 1.2s ease-in-out infinite; }
+.agent-send { background: var(--accent-strong); color: #fff; }
+@keyframes sd-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,58,58,0.5); } 50% { box-shadow: 0 0 0 10px rgba(217,58,58,0); } }
+.agent-lock { padding: 24px 20px; display: flex; flex-direction: column; gap: 12px; color: var(--text); font-size: 15px; }
+.agent-lock[hidden], .agent-body[hidden], .agent-lock-err[hidden] { display: none; }
+.agent-lock-form { display: flex; gap: 8px; }
+.agent-lock-form input { flex: 1; height: 46px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 17px; padding: 0 14px; }
+.agent-lock-err { color: var(--red); font-size: 14px; }
+@media (max-width: 599px) { .agent-panel { height: 88svh !important; max-height: 88svh !important; }
+  header .btn-agent { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 22px; justify-content: center; }
+  header .btn-agent span { display: none; } header .btn-agent .ico { width: 20px; height: 20px; } }
+@media (prefers-color-scheme: light) { .tb-agent { background: rgba(10,95,216,0.1); color: #0a5fd8; } .btn-agent { color: #0a5fd8; } }
 </style>
 </head>
 <body>
@@ -697,13 +737,14 @@ body.sheet-open { overflow: hidden; }
 <!-- ── Header ── -->
 <header>
   <div class="hdr-brand">
-    <div class="hdr-logo" onclick="location.href=location.pathname" style="cursor:pointer" title="Refresh">
+    <div class="hdr-logo" onclick="logoTap()" style="cursor:pointer">
       <span class="logo-emoji"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></span>
       <span class="logo-name">Location <br>Audio<span class="hdr-counter" id="hdrCounter"></span></span>
     </div>
-    <div class="hdr-sub">Quote &amp; Gear Calculator. Know your worth. Hold the line. <span style="color:var(--border)">·</span> <span style="color:var(--muted)">Built by <a href="https://sounddepo.github.io" target="_blank" style="color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border)">SoundDepo</a></span></div>
+    <div class="hdr-sub">Know your worth. Hold the line. <span class="hdr-dot">·</span> by <a href="https://sounddepo.github.io" target="_blank" rel="noopener">SoundDepo</a></div>
   </div>
   <div class="hdr-right">
+    <button class="btn btn-agent agent-entry" onclick="openAgent()" aria-label="Talk to the quote assistant"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg> <span>Assistant</span></button>
     <button class="btn btn-market" onclick="openMarket()" aria-label="Market rates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg> <span>Market Rates</span></button>
     <button class="btn btn-potato" onclick="openHP()" aria-label="Report a no-callback"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg> <span>Report</span></button>
     <button class="btn btn-ghost btn-reset" onclick="resetForm()" aria-label="Reset form"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg> <kbd>⌘⌫</kbd></button>
@@ -1297,12 +1338,43 @@ body.sheet-open { overflow: hidden; }
 <div class="toast" id="toast"></div>
 
 
+<!-- Quote assistant -->
+<div class="compose-overlay agent-overlay" id="agentOverlay" onclick="if(event.target===this)closeAgent()">
+  <div class="compose-modal agent-panel" role="dialog" aria-label="Quote assistant">
+    <div class="compose-topbar">
+      <div>
+        <div class="compose-topbar-title">Quote Assistant</div>
+        <div class="compose-topbar-sub" id="agentSub">Say or type the job. I'll build the quote.</div>
+      </div>
+      <button class="compose-close" onclick="closeAgent()" aria-label="Close">✕</button>
+    </div>
+    <div class="agent-lock" id="agentLock" hidden>
+      <p>Enter the passcode to turn on the assistant for this device.</p>
+      <form onsubmit="agentUnlock(event)" class="agent-lock-form">
+        <input id="agentPass" type="password" autocomplete="off" placeholder="Passcode" aria-label="Passcode">
+        <button type="submit" class="compose-send">Unlock</button>
+      </form>
+      <div class="agent-lock-err" id="agentLockErr" hidden>That's not it. Try again.</div>
+    </div>
+    <div class="agent-body" id="agentBody">
+      <div class="agent-log" id="agentLog" aria-live="polite"></div>
+      <div class="agent-chips" id="agentChips"></div>
+      <form class="agent-input" onsubmit="agentSubmit(event)">
+        <button type="button" class="agent-mic" id="agentMic" aria-label="Tap to talk" onclick="agentToggleMic()"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></button>
+        <input id="agentText" type="text" placeholder="e.g. 2 days in Chicago, boom op, 4 IFBs" enterkeyhint="send" autocomplete="off" autocapitalize="sentences">
+        <button type="submit" class="agent-send" aria-label="Send message"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+      </form>
+    </div>
+  </div>
+</div>
+
 <!-- Total bar (phones) -->
 <div class="total-bar" id="totalBar">
   <div class="tb-info">
     <div class="tb-total" id="tbTotal">$0</div>
     <div class="tb-sub" id="tbSub">1 day</div>
   </div>
+  <button class="tb-agent agent-entry" aria-label="Talk to the quote assistant" onclick="openAgent()"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></button>
   <button class="tb-preview" aria-label="Preview full quote" onclick="scrollToQuote()">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg>
   </button>
@@ -1312,6 +1384,7 @@ body.sheet-open { overflow: hidden; }
   </button>
 </div>
 <script src="quote-engine.js"></script>
+<script src="quote-agent.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -1757,7 +1830,7 @@ function syncSteppers() {
 
 // ── Sheets + motion (Phase 3) ──
 const REDUCED_MOTION = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SHEETS = { composeOverlay: '.compose-modal', marketOverlay: '.market-panel', alertsOverlay: '.alerts-panel', hpOverlay: '.hp-modal' };
+const SHEETS = { agentOverlay: '.agent-panel', composeOverlay: '.compose-modal', marketOverlay: '.market-panel', alertsOverlay: '.alerts-panel', hpOverlay: '.hp-modal' };
 function animateClose(id) {
   const o = $(id);
   if (!o || !o.classList.contains('visible') || o.classList.contains('sd-closing')) return;
@@ -1813,7 +1886,7 @@ function setupSheet(id) {
     dragging = armed = false;
     sh.classList.remove('sheet-dragging');
     if (dy > Math.min(160, sh.offsetHeight * 0.25) || vel > 0.6) {
-      ({ composeOverlay: closeCompose, marketOverlay: closeMarket, alertsOverlay: closeAlerts, hpOverlay: closeHP })[id]();
+      ({ agentOverlay: closeAgent, composeOverlay: closeCompose, marketOverlay: closeMarket, alertsOverlay: closeAlerts, hpOverlay: closeHP })[id]();
     } else {
       sh.classList.add('sheet-snap'); sh.style.transform = ''; sh.style.removeProperty('--drag-y');
       setTimeout(() => sh.classList.remove('sheet-snap'), 320);
@@ -2498,6 +2571,9 @@ function toggleSection(bodyId, labelId) {
 
 function resetForm() {
   if (!confirm('Reset the form?')) return;
+  doResetForm();
+}
+function doResetForm() {
   ['clientName','clientEmail','projectName','shootLocation'].forEach(id => $(id).value = '');
   $('shootDate').value = new Date().toISOString().split('T')[0];
   const _re = new Date(); _re.setDate(_re.getDate() + 30);
@@ -2525,7 +2601,7 @@ const MOD = /Mac|iPhone|iPod|iPad/.test(navigator.platform) ? 'metaKey' : 'ctrlK
 document.addEventListener('keydown', e => {
   const typing = ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName);
   if (e.key==='?' && !typing)         { e.preventDefault(); toggleShortcuts(); return; }
-  if (e.key==='Escape')               { $('shortcutsOverlay').classList.remove('visible'); closeMarket(); closeCompose(); closeAlerts(); return; }
+  if (e.key==='Escape')               { $('shortcutsOverlay').classList.remove('visible'); closeMarket(); closeCompose(); closeAlerts(); closeAgent(); return; }
   if (!e[MOD]) return;
   if (e.key==='Enter')                { e.preventDefault(); if ($('hpOverlay').classList.contains('visible')) { submitHP(); } else { recalcFocus(); } return; }
   if (e.key==='C' && e.shiftKey)      { e.preventDefault(); copyQuote(); return; }
@@ -3136,6 +3212,249 @@ document.querySelectorAll('.rate-input').forEach(el => {
     if (z > 1.02) document.documentElement.style.zoom = z.toFixed(2);
   }
 })();
+
+
+// ════════ Quote assistant (free, on-device) ════════
+const AGENT_PASSCODE = 'sounddepo';            // change here to change the passcode
+const AGENT_FIELDS = ['shootDays','yourCity','yourCityCustom','shootLocation','clientName','clientEmail','projectName','shootDate',
+  'rateLabor','rateKit','rateRecorder','rateWireless','rateHop','rateIFB','rateTCBox','rateSlate','ratePlant','rateBoomOp','rateUtility','rateExpendables',
+  'qtyRecorder','qtyWireless','qtyHop','qtyIFB','qtyTCBox','qtySlate','qtyPlant','qtyBoomOp','qtyUtility','qtyExpendables',
+  'transMiles','rateParking','rateRideshare','quoteNotes'];
+const agent = { undo: [], pending: null, sendAfter: false, usedVoice: false, greeted: false };
+
+function agentUnlocked() { try { return localStorage.getItem('sd_agent') === '1'; } catch (e) { return false; } }
+function agentRefreshEntry() { document.body.classList.toggle('agent-on', agentUnlocked()); }
+agentRefreshEntry();
+
+let _logoTaps = 0, _logoTimer = null;
+function logoTap() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  _logoTaps++; clearTimeout(_logoTimer);
+  _logoTimer = setTimeout(() => { _logoTaps = 0; }, 1500);
+  if (_logoTaps >= 5) { _logoTaps = 0; openAgent(); }
+}
+
+function openAgent() {
+  const locked = !agentUnlocked();
+  $('agentLock').hidden = !locked; $('agentBody').hidden = locked;
+  $('agentOverlay').classList.add('visible');
+  if (locked) { setTimeout(() => $('agentPass').focus(), 350); return; }
+  if (!agent.greeted) {
+    agent.greeted = true;
+    agentSay(`Tell me about the job and I'll build the quote. Talk or type, like:\n“3 days in Atlanta for Northlight Films, boom op, 4 IFBs, 40 miles.”`);
+  }
+  agentChips();
+}
+function closeAgent() { agentStopMic(true); animateClose('agentOverlay'); }
+function agentUnlock(e) {
+  e.preventDefault();
+  if ($('agentPass').value.trim().toLowerCase() === AGENT_PASSCODE) {
+    try { localStorage.setItem('sd_agent', '1'); } catch (err) {}
+    $('agentPass').value = ''; $('agentLockErr').hidden = true;
+    agentRefreshEntry(); successHaptic(); openAgent();
+  } else { $('agentLockErr').hidden = false; }
+}
+
+function agentSay(text, opts = {}) {
+  const el = document.createElement('div');
+  el.className = 'agent-msg ' + (opts.me ? 'me' : 'bot');
+  el.textContent = text;
+  if (opts.total !== undefined) { const t = document.createElement('span'); t.className = 'agent-total'; t.textContent = opts.total; el.appendChild(t); }
+  $('agentLog').appendChild(el);
+  $('agentLog').scrollTop = $('agentLog').scrollHeight;
+  if (!opts.me && agent.usedVoice && opts.speak && 'speechSynthesis' in window) {
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(opts.speak); u.rate = 1.05; speechSynthesis.speak(u); } catch (err) {}
+  }
+}
+function agentChips() {
+  const v = getVals(), c = calcLines(v), chips = [];
+  if (c.grandTotal > 0 && v.clientEmail) chips.push(['Send it', true]);
+  if (agent.undo.length) chips.push(['Undo', false]);
+  if (!v.clientName) chips.push(['Client is ', false, true]);
+  if (!(v.qtyBoomOp > 0)) chips.push(['Add a boom op', false]);
+  chips.push(['Add an IFB', false]);
+  if (v.days === 1) chips.push(['2 days', false]);
+  chips.push(["What's the total?", false]);
+  if (!(c.grandTotal > 0 && v.clientEmail)) chips.push(['Send it', false]);
+  chips.push(['Start over', false]);
+  $('agentChips').innerHTML = '';
+  chips.forEach(([label, primary, fill]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'agent-chip' + (primary ? ' primary' : ''); b.textContent = label.trim();
+    b.onclick = () => { if (fill) { $('agentText').value = label; $('agentText').focus(); } else agentHandle(label); };
+    $('agentChips').appendChild(b);
+  });
+}
+
+function agentSnapshot() { const snap = {}; AGENT_FIELDS.forEach(id => { if ($(id)) snap[id] = $(id).value; }); return snap; }
+function agentRestore(snap) {
+  Object.entries(snap).forEach(([id, val]) => { if ($(id)) $(id).value = val; });
+  $('yourCityCustom').style.display = $('yourCity').value === 'other' ? 'block' : 'none';
+  saveRates(); saveProfile(); recalcNow();
+}
+function agentSetField(id, val) {
+  const el = $(id); if (!el) return;
+  if (el.tagName === 'SELECT' && el.classList.contains('qty-input')) {
+    const max = el.options.length - 1; el.value = String(Math.max(0, Math.min(max, parseInt(val, 10) || 0)));
+  } else el.value = val;
+}
+function agentApply(r) {
+  const before = agentSnapshot();
+  let touchedRates = false, touchedProfile = false;
+  for (const [id, val] of Object.entries(r.set)) {
+    agentSetField(id, val);
+    if (/^rate/.test(id)) touchedRates = true;
+    if (id === 'yourCity') { $('yourCityCustom').style.display = 'none'; touchedProfile = true; }
+  }
+  for (const [id, d] of Object.entries(r.inc)) agentSetField(id, (parseInt($(id).value, 10) || 0) + d);
+  for (const id of Object.keys(r.ensure || {})) if (!(parseInt($(id).value, 10) > 0)) agentSetField(id, 1);
+  if (r.dayRate) {
+    const kit = parseFloat($('rateKit').value) || 0;
+    if (r.dayRate > kit) { $('rateLabor').value = r.dayRate - kit; touchedRates = true; r.said.push(`day rate $${r.dayRate} (labor $${r.dayRate - kit} + kit $${kit})`); }
+  }
+  if (touchedRates) saveRates();
+  if (touchedProfile) saveProfile();
+  const changed = JSON.stringify(before) !== JSON.stringify(agentSnapshot());
+  if (changed) { agent.undo.push(before); if (agent.undo.length > 30) agent.undo.shift(); }
+  recalcNow();
+  return changed;
+}
+function agentTotalLine() {
+  const v = getVals(), c = calcLines(v);
+  const cmp = QuoteEngine.compareToMarket(c.dayRate, v.yourCity);
+  const band = cmp ? ({ 'below-floor': ' · below market floor', 'floor-to-standard': ' · under market standard', 'standard-to-top': ' · at market standard', 'above-top': ' · above market top' })[cmp.band] : '';
+  return { text: `Total ${fmt0(c.grandTotal)} · ${v.days} day${v.days > 1 ? 's' : ''}${band}`, spoken: `Total ${Math.round(c.grandTotal)} dollars.`, total: c.grandTotal };
+}
+function agentNextMissing() {
+  const v = getVals();
+  if (!v.clientName) return ['clientName', "Who's the client?"];
+  if (!v.clientEmail) return ['clientEmail', "What's their email?"];
+  if (!v.projectName) return ['projectName', "What's the project called?"];
+  return null;
+}
+function agentSend() {
+  const v = getVals();
+  if (!v.clientEmail) { agent.pending = 'clientEmail'; agent.sendAfter = true; agentSay("Sure. What email should it go to?", { speak: 'What email should it go to?' }); return; }
+  agent.sendAfter = false;
+  closeAgent();
+  setTimeout(() => {
+    emailQuote();
+    if (canAttachMail()) { sendCompose(); showToast('Mail is open with your PDF. Tap Send.'); }
+  }, 280);
+}
+
+function agentHandle(text) {
+  text = (text || '').trim(); if (!text) return;
+  agentSay(text, { me: true });
+  $('agentText').value = '';
+  let r = QuoteAgent.parse(text, { now: new Date() });
+
+  // A plain answer to the question we just asked ("Northlight Films")
+  if (agent.pending && !QuoteAgent.understood(r)) {
+    const f = agent.pending;
+    if (f === 'clientEmail') {
+      agentSay("That doesn't look like an email. Try it like name@company.com, or say “name at company dot com.”"); agentChips(); return;
+    }
+    r = { set: { [f]: text.replace(/[.!?]+$/, '') }, inc: {}, actions: [], said: [`${f === 'clientName' ? 'client' : 'project'} ${text.replace(/[.!?]+$/, '')}`], notes: [] };
+  }
+  agent.pending = null;
+
+  if (r.actions.includes('help')) {
+    agentSay("Things I understand:\n• Days, city and date: “3 days in Atlanta next Friday”\n• Gear: “boom op, 2 A2s, 6 lavs, 4 IFBs, timecode”\n• Changes: “add another IFB”, “no boom op”, “boom op at 800”\n• Rates: “labor 1000, kit 650”\n• Client: “client is Northlight, email john@northlight.com”\n• Travel: “40 miles, $25 parking”\n• Commands: “send it”, “PDF”, “undo”, “start over”");
+    agentChips(); return;
+  }
+  if (r.actions.includes('undo')) {
+    const snap = agent.undo.pop();
+    if (snap) { agentRestore(snap); const t = agentTotalLine(); agentSay('Undone.', { total: t.text, speak: 'Undone. ' + t.spoken }); }
+    else agentSay('Nothing to undo yet.');
+    agentChips(); return;
+  }
+  if (r.actions.includes('reset')) {
+    agent.undo.push(agentSnapshot());
+    doResetForm(); recalcNow();
+    agentSay('Fresh quote. Your rates and profile are kept. What’s the job?', { speak: 'Fresh quote. What is the job?' });
+    agentChips(); return;
+  }
+
+  const changed = agentApply(r);
+  const t = agentTotalLine();
+  let msg = '';
+  if (r.said.length) msg = 'Got it: ' + r.said.join(' · ') + '.';
+  if (r.notes.length) msg += (msg ? '\n' : '') + r.notes.join('\n');
+
+  if (r.actions.includes('send') || (agent.sendAfter && r.set.clientEmail)) {
+    if (msg) agentSay(msg, { total: t.text });
+    agentSend(); agentChips(); return;
+  }
+  if (r.actions.includes('pdf')) {
+    if (msg) agentSay(msg, { total: t.text });
+    closeAgent(); setTimeout(openPDF, 280); return;
+  }
+  if (!QuoteAgent.understood(r)) {
+    agentSay("I didn't catch any quote details in that. Try something like “2 days in Chicago, boom op, 4 IFBs”, or say “help”.", { speak: "Sorry, I didn't catch that." });
+    agentChips(); return;
+  }
+  if (r.actions.includes('total') && !changed) { agentSay('Here’s where it stands.', { total: t.text, speak: t.spoken }); agentChips(); return; }
+
+  const next = agentNextMissing();
+  if (next && changed) { agent.pending = next[0]; msg += (msg ? '\n' : '') + next[1]; }
+  else if (!next) msg += (msg ? '\n' : '') + 'Ready to send. Say “send it” when you are.';
+  agentSay(msg || 'Okay.', { total: t.text, speak: (r.said.length ? 'Got it. ' : '') + t.spoken + (next && changed ? ' ' + next[1] : '') });
+  agentChips();
+}
+function agentSubmit(e) { e.preventDefault(); agent.usedVoice = false; agentHandle($('agentText').value); }
+
+// ── Voice: Apple speech recognition in the app, browser speech where available ──
+let _rec = null, _listening = false, _silenceT = null, _speechText = '';
+function agentSpeechPlugin() { return window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.SpeechRecognition; }
+async function agentToggleMic() { _listening ? agentStopMic(false) : agentStartMic(); }
+function agentMicUI(on) {
+  _listening = on;
+  $('agentMic').classList.toggle('listening', on);
+  $('agentMic').setAttribute('aria-label', on ? 'Stop listening' : 'Tap to talk');
+  $('agentSub').textContent = on ? 'Listening… pause when you’re done.' : "Say or type the job. I'll build the quote.";
+}
+function agentArmSilence() {
+  clearTimeout(_silenceT);
+  _silenceT = setTimeout(() => { if (_listening && _speechText.trim()) agentStopMic(false); }, 1800);
+}
+async function agentStartMic() {
+  _speechText = ''; $('agentText').value = '';
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+  const SR = agentSpeechPlugin();
+  if (SR) {
+    try {
+      const perm = await SR.checkPermissions();
+      if (perm.speechRecognition !== 'granted') {
+        const asked = await SR.requestPermissions();
+        if (asked.speechRecognition !== 'granted') { agentSay('Microphone access is off. Turn it on in Settings → SoundDepo, or just type.'); return; }
+      }
+      await SR.removeAllListeners();
+      SR.addListener('partialResults', d => { if (d.matches && d.matches[0]) { _speechText = d.matches[0]; $('agentText').value = _speechText; agentArmSilence(); } });
+      agentMicUI(true); tapHaptic();
+      SR.start({ language: 'en-US', partialResults: true, popup: false }).catch(() => {});
+      clearTimeout(_silenceT); _silenceT = setTimeout(() => { if (_listening && !_speechText) agentStopMic(true); }, 8000);
+    } catch (e) { agentMicUI(false); agentSay('Voice isn’t available right now. Type instead, or use the mic on your keyboard.'); }
+    return;
+  }
+  const WSR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!WSR) { agentSay('Voice works in the SoundDepo app. Here, tap the mic on your keyboard to dictate, or type.'); return; }
+  _rec = new WSR(); _rec.lang = 'en-US'; _rec.interimResults = true; _rec.continuous = true;
+  _rec.onresult = ev => { _speechText = Array.from(ev.results).map(x => x[0].transcript).join(' '); $('agentText').value = _speechText; agentArmSilence(); };
+  _rec.onerror = () => agentStopMic(true);
+  _rec.onend = () => { if (_listening) agentStopMic(false); };
+  agentMicUI(true); _rec.start();
+}
+async function agentStopMic(cancel) {
+  clearTimeout(_silenceT);
+  if (!_listening) return;
+  agentMicUI(false);
+  const SR = agentSpeechPlugin();
+  try { if (SR) await SR.stop(); else if (_rec) _rec.stop(); } catch (e) {}
+  _rec = null;
+  const said = (_speechText || $('agentText').value).trim();
+  if (!cancel && said) { agent.usedVoice = true; agentHandle(said); }
+}
 
 buildSteppers();
 populateCitySelects();
