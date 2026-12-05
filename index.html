@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b10">
+<meta name="theme-color" content="#0b0b10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f9f9fb" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <title>Location Audio Quote Calculator</title>
 <meta name="description" content="Free quote calculator for location audio freelancers. Know your market rate. Hold the line.">
 <style>
@@ -651,6 +653,42 @@ body.sheet-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ════════ Redesign Phase 4: polish ════════ */
+.ico { display: block; flex-shrink: 0; }
+.logo-emoji { display: inline-flex; color: var(--gold); margin-right: 6px; }
+.empty-state .icon { display: flex; justify-content: center; color: var(--muted); margin-bottom: 8px; }
+.btn .ico { width: 15px; height: 15px; }
+@media (max-width: 599px) {
+  header .btn-market, header .btn-potato { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 22px; justify-content: center; }
+  header .btn-market .ico, header .btn-potato .ico { width: 20px; height: 20px; }
+  .hdr-logo { font-size: 17px; letter-spacing: -0.2px; }
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f2f2f7; --surface: #ffffff; --surface2: #ffffff; --surface3: #e8e8ed; --border: #dcdce2;
+    --text: #111114; --muted: #6c6c72; --accent: #0a5fd8; --accent-strong: #0a5fd8;
+    --gold: #9a6700; --green: #1b7f4b; --red: #c83434;
+  }
+  body { background: var(--bg); }
+  header, .ticker-bar { background: rgba(249,249,251,0.96) !important; }
+  .form-panel, .quote-panel { background: var(--bg); }
+  .field input, .field select, .field textarea, .rate-input, .qty-input, .stepper,
+  #quoteNotes, .custom-name, .custom-amount, #transMiles { background: #f4f4f7 !important; }
+  .field .stepper-days input, .field input.locked { background: transparent !important; }
+  .field select option { background: #ffffff; }
+  .st-btn[data-step="1"], .toggle-link { color: var(--accent); }
+  .st-btn:disabled { color: #c4c4ca; }
+  .stepper.has-value { border-color: rgba(10,95,216,0.4); }
+  .receipt { box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 6px 20px rgba(0,0,0,0.06); background: #fffdf8; }
+  .total-bar { background: rgba(249,249,251,0.94) !important; }
+  .tb-preview { background: #ffffff; border-color: var(--border); }
+  .sheet-grabber { background: #c4c4ca; }
+  .compose-overlay, .market-overlay, .alerts-overlay, .hp-overlay, .shortcuts-overlay { background: rgba(0,0,0,0.35) !important; }
+  .btn kbd { background: rgba(0,0,0,0.06); }
+  .q-line { border-bottom-color: rgba(0,0,0,0.05); }
+  .potato-strip { background: rgba(200,52,52,0.04); }
+}
 </style>
 </head>
 <body>
@@ -660,15 +698,15 @@ body.sheet-open { overflow: hidden; }
 <header>
   <div class="hdr-brand">
     <div class="hdr-logo" onclick="location.href=location.pathname" style="cursor:pointer" title="Refresh">
-      <span class="logo-emoji">🎙</span>
+      <span class="logo-emoji"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></span>
       <span class="logo-name">Location <br>Audio<span class="hdr-counter" id="hdrCounter"></span></span>
     </div>
     <div class="hdr-sub">Quote &amp; Gear Calculator. Know your worth. Hold the line. <span style="color:var(--border)">·</span> <span style="color:var(--muted)">Built by <a href="https://sounddepo.github.io" target="_blank" style="color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border)">SoundDepo</a></span></div>
   </div>
   <div class="hdr-right">
-    <button class="btn btn-market" onclick="openMarket()">📊 <span>Market Rates</span></button>
-    <button class="btn btn-potato" onclick="openHP()">🚩 <span>Report</span></button>
-    <button class="btn btn-ghost btn-reset" onclick="resetForm()">↺ <kbd>⌘⌫</kbd></button>
+    <button class="btn btn-market" onclick="openMarket()" aria-label="Market rates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg> <span>Market Rates</span></button>
+    <button class="btn btn-potato" onclick="openHP()" aria-label="Report a no-callback"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg> <span>Report</span></button>
+    <button class="btn btn-ghost btn-reset" onclick="resetForm()" aria-label="Reset form"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg> <kbd>⌘⌫</kbd></button>
     <button class="btn btn-ghost btn-shortcuts" onclick="toggleShortcuts()">⌨ <kbd>?</kbd></button>
   </div>
 </header>
@@ -959,7 +997,7 @@ body.sheet-open { overflow: hidden; }
   </div>
 
   <button class="btn btn-primary btn-generate" onclick="recalcFocus()" style="width:100%;justify-content:center;padding:10px">
-    ⚡ Generate Quote &nbsp;<kbd style="background:rgba(0,0,0,0.2)">⌘↵</kbd>
+    Generate Quote &nbsp;<kbd style="background:rgba(0,0,0,0.2)">⌘↵</kbd>
   </button>
 
 </div>
@@ -970,21 +1008,21 @@ body.sheet-open { overflow: hidden; }
     <div class="quote-card-hdr">
       <div class="quote-card-title">Quote Preview</div>
       <div class="quote-actions">
-        <button class="btn btn-primary btn-send" onclick="emailQuote()">✉ Send Quote <kbd>⌘E</kbd></button>
-        <button class="btn btn-ghost" onclick="copyQuote()">📋 Copy <kbd>⌘⇧C</kbd></button>
-        <button class="btn btn-ghost" onclick="openPDF()">🖨 Print / PDF <kbd>⌘P</kbd></button>
+        <button class="btn btn-primary btn-send" onclick="emailQuote()"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg> Send Quote <kbd>⌘E</kbd></button>
+        <button class="btn btn-ghost" onclick="copyQuote()"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg> Copy <kbd>⌘⇧C</kbd></button>
+        <button class="btn btn-ghost" onclick="openPDF()"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M6 14h12v7H6z"></path></svg> Print / PDF <kbd>⌘P</kbd></button>
       </div>
     </div>
     <div class="quote-body" id="quoteLive">
       <div class="empty-state">
-        <div class="icon">🎙</div>
+        <div class="icon"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></div>
         <p>Fill in the form above.<br>Your quote builds live as you type.<br><br>
-        <span style="font-size:12px">Tap <button onclick="openMarket()" style="background:none;border:none;padding:0;cursor:pointer;font-size:12px;font-weight:700;color:var(--green);font-family:var(--font)">📊 Market Rates</button> to see<br>what's fair in your city.</span></p>
+        <span style="font-size:12px">Tap <button onclick="openMarket()" style="background:none;border:none;padding:0;cursor:pointer;font-size:12px;font-weight:700;color:var(--green);font-family:var(--font)">Market Rates</button> to see<br>what's fair in your city.</span></p>
       </div>
     </div>
     <div class="potato-strip" id="potatoBtn" style="display:none">
       <span class="potato-strip-text">Sent this quote and the production went quiet?</span>
-      <button class="btn btn-potato" onclick="openHP()">🚩 No Callback?</button>
+      <button class="btn btn-potato" onclick="openHP()"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg> No Callback?</button>
     </div>
   </div>
 </div>
@@ -1791,9 +1829,10 @@ function animateMoney(el, to) {
   el._val = to;
   cancelAnimationFrame(el._raf);
   if (REDUCED_MOTION || from === to || document.hidden) { el.textContent = fmt0(to); return; }
-  const t0 = performance.now(), dur = 380;
+  let t0 = null; const dur = 380;
   const tick = now => {
-    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    if (t0 === null) t0 = now;
+    const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
     el.textContent = fmt0(from + (to - from) * e);
     if (k < 1) el._raf = requestAnimationFrame(tick);
   };
@@ -2116,6 +2155,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-siz
   setTimeout(() => w.print(), 350);
 }
 
+// Same job details → same quote number on every copy, PDF and email
+function quoteNumber(v) {
+  const day = (v.shootDate || new Date().toISOString().split('T')[0]).replace(/-/g, '');
+  const key = [v.shootDate, v.clientName, v.projectName, v.yourName, v.yourCompany].join('|').toLowerCase();
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return 'Q-' + day + '-' + (h >>> 0).toString(36).toUpperCase().padStart(4, '0').slice(-4);
+}
 function generatePDFBlob() {
   if (!window.jspdf) { showToast('PDF library still loading. try again'); return null; }
   const { jsPDF } = window.jspdf;
@@ -2130,7 +2177,7 @@ function generatePDFBlob() {
   const W = 612, margin = 48, right = W - margin, col = right - margin;
   let y = 52;
 
-  const quoteNum = 'Q-' + (v.shootDate || new Date().toISOString().split('T')[0]).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+  const quoteNum = quoteNumber(v);
 
   const ss = (size, bold, hex) => {
     doc.setFontSize(size);
@@ -2462,7 +2509,7 @@ function resetForm() {
   $('qtyPlant').value='0'; $('qtyBoomOp').value='0'; $('qtyUtility').value='0'; $('qtyExpendables').value='0'; $('rateParking').value=''; $('rateRideshare').value=''; document.getElementById('customItemsList').innerHTML=''; $('transMiles').value=''; if($('transTotal')) $('transTotal').textContent='$0'; $('yourEIN').value=''; $('quoteNotes').value='';
   _lastQuoteHTML = '';
   { const _v = getVals(); renderReceipt(_v, calcLines(_v)); }
-  $('quoteLive').innerHTML = `<div class="empty-state"><div class="icon">🎙</div><p>Fill in the form above.<br>Your quote builds live as you type.</p></div>`;
+  $('quoteLive').innerHTML = `<div class="empty-state"><div class="icon"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></div><p>Fill in the form above.<br>Your quote builds live as you type.</p></div>`;
   showToast('Form reset');
 }
 
@@ -3067,6 +3114,29 @@ $('qtyIFB').innerHTML = qtyOptsIFB;
 document.querySelectorAll('.rate-input').forEach(el => {
   el.addEventListener('focus', function() { const len = this.value.length; this.setSelectionRange(len, len); });
 });
+
+// ── Phase 4: status bar follows light/dark; iOS Larger Text scales the app ──
+(function () {
+  const mq = window.matchMedia && matchMedia('(prefers-color-scheme: light)');
+  const applyBar = () => {
+    try {
+      const SB = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.StatusBar;
+      if (SB) SB.setStyle({ style: mq && mq.matches ? 'LIGHT' : 'DARK' });
+    } catch (e) {}
+  };
+  applyBar();
+  if (mq && mq.addEventListener) mq.addEventListener('change', applyBar);
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;font:-apple-system-body';
+    document.body.appendChild(probe);
+    const px = parseFloat(getComputedStyle(probe).fontSize) || 17;
+    probe.remove();
+    const z = Math.min(1.3, Math.max(1, px / 17));
+    if (z > 1.02) document.documentElement.style.zoom = z.toFixed(2);
+  }
+})();
+
 buildSteppers();
 populateCitySelects();
 loadRates();
