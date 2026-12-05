@@ -842,6 +842,28 @@ header .hdr-right .btn-agent:hover { background: rgba(47,111,224,0.26); color: #
 header .hdr-right .btn-shortcuts { display: none !important; }
 @media (max-width: 599px) { header .hdr-right .btn { width: 42px; height: 42px; } body.agent-on header .hdr-right .btn-agent { display: none !important; } }
 @media (prefers-color-scheme: light) { header .hdr-right .btn-agent { background: rgba(10,95,216,0.1); color: #0a5fd8; } }
+
+/* ════════ Receipt card: quieter, matches the other cards ════════ */
+@media (max-width: 599px) {
+  .receipt { background: var(--surface2) !important; color: var(--text) !important; border: 1px solid var(--border); box-shadow: none !important; padding: 18px 18px 14px; gap: 12px; border-radius: 18px; }
+  .receipt-label { color: var(--muted); font-size: 12px; letter-spacing: 0.6px; }
+  .receipt-total { font-size: 40px; letter-spacing: -1.2px; }
+  .receipt-lines { border-top: 1px solid var(--border); padding-top: 12px; gap: 8px; font-size: 15px; }
+  .rc-line em { color: var(--muted); }
+  .rc-line span:last-child { color: var(--muted); }
+  .receipt-foot { color: var(--muted); font-size: 12px; text-align: left; }
+  .receipt-foot button { color: #7aa9fa; text-decoration: none; }
+  .receipt-badge { background: none !important; height: auto; padding: 0; margin-top: 6px; font-size: 13px; font-weight: 500; color: var(--muted) !important; gap: 6px; }
+  .receipt-badge::before { content: ''; width: 8px; height: 8px; border-radius: 4px; background: currentColor; flex-shrink: 0; }
+  .receipt-badge.band-ok::before   { background: #3dba7a; }
+  .receipt-badge.band-low::before  { background: #e0a84f; }
+  .receipt-badge.band-bad::before  { background: #e05c5c; }
+  .receipt-badge.band-high::before { background: #6fa3ff; }
+}
+@media (max-width: 599px) and (prefers-color-scheme: light) {
+  .receipt { background: #ffffff !important; }
+  .receipt-foot button { color: var(--accent); }
+}
 </style>
 </head>
 <body>
@@ -2103,7 +2125,7 @@ function renderReceipt(v, calc) {
     const key = l.key === 'custom' ? 'custom:' + l.name : (l.key || l.kind);
     keys.add(key);
     const isNew = _rcPrevKeys && !_rcPrevKeys.has(key);
-    const name = l.kind === 'labor' ? 'Mixer labor' : l.kind === 'kit' ? 'Sound package' : l.name;
+    const name = l.kind === 'labor' ? 'Mixer labor' : l.kind === 'kit' ? 'Sound package' : l.name.replace('. Video Village', '').replace(' / Scratch Track', '');
     const detail = (l.kind === 'labor' || l.kind === 'kit') ? `${l.qty} × ${fmt0(l.unitRate)}`
                  : (l.days > 1 ? `${l.days} days` : '');
     h += `<div class="rc-line${isNew ? ' rc-in' : ''}"><span>${esc(name)}${detail ? ` <em>${detail}</em>` : ''}</span><span>${fmt0(l.total)}</span></div>`;
