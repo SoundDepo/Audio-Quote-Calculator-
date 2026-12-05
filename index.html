@@ -1051,7 +1051,7 @@ body.agent-on .agent-entry { display: inline-flex !important; }
       <div class="quote-actions">
         <button class="btn btn-primary btn-send" onclick="emailQuote()"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg> Send Quote <kbd>⌘E</kbd></button>
         <button class="btn btn-ghost" onclick="copyQuote()"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg> Copy <kbd>⌘⇧C</kbd></button>
-        <button class="btn btn-ghost" onclick="openPDF()"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M6 14h12v7H6z"></path></svg> Print / PDF <kbd>⌘P</kbd></button>
+        <button class="btn btn-ghost" onclick="openPDF()" title="Preview the PDF"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M6 14h12v7H6z"></path></svg> Print / PDF <kbd>⌘P</kbd></button>
       </div>
     </div>
     <div class="quote-body" id="quoteLive">
@@ -1375,7 +1375,7 @@ body.agent-on .agent-entry { display: inline-flex !important; }
     <div class="tb-sub" id="tbSub">1 day</div>
   </div>
   <button class="tb-agent agent-entry" aria-label="Talk to the quote assistant" onclick="openAgent()"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></button>
-  <button class="tb-preview" aria-label="Preview full quote" onclick="scrollToQuote()">
+  <button class="tb-preview" aria-label="Preview the PDF" onclick="openPDF()">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg>
   </button>
   <button class="tb-send" onclick="emailQuote()">
@@ -2421,13 +2421,27 @@ async function nativeSharePDF(blob, title) {
   }
 }
 
+// Full-screen PDF preview (Apple Quick Look) with its own share button for Print, Mail, Files, AirDrop.
+// Falls back to the share sheet if the preview can't open.
+async function nativePreviewPDF(blob, title) {
+  const { Filesystem, FileOpener } = Capacitor.Plugins;
+  if (!FileOpener) return nativeSharePDF(blob, title);
+  try {
+    const data = await blobToBase64(blob);
+    const { uri } = await Filesystem.writeFile({ path: pdfFilename(), data, directory: 'CACHE' });
+    await FileOpener.openFile({ path: uri, mimeType: 'application/pdf' });
+  } catch (e) {
+    nativeSharePDF(blob, title);
+  }
+}
+
 function openPDF() {
   let blob;
   try { blob = generatePDFBlob(); } catch(e) { showToast('PDF error. Try again'); return; }
   if (!blob) return;
   if (isNativeApp()) {
     const v = getVals();
-    nativeSharePDF(blob, `Location Audio Quote. ${v.projectName || 'Quote'}`);
+    nativePreviewPDF(blob, `Location Audio Quote. ${v.projectName || 'Quote'}`);
     trackQuoteAction();
     return;
   }
