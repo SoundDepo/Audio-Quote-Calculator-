@@ -3,23 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0d0d12">
+<meta name="theme-color" content="#0b0b10">
 <title>Location Audio Quote Calculator</title>
 <meta name="description" content="Free quote calculator for location audio freelancers. Know your market rate. Hold the line.">
 <style>
 :root {
-  --bg: #0d0d12;
-  --surface: #16161f;
-  --surface2: #1e1e2a;
-  --surface3: #252535;
-  --border: #2a2a38;
-  --text: #e8e8f0;
-  --muted: #6b6b85;
+  --bg: #0b0b10;
+  --surface: #101016;
+  --surface2: #16161d;
+  --surface3: #1f1f28;
+  --border: #24242e;
+  --text: #f2f2f5;
+  --muted: #8e8e9a;
+  --accent-strong: #2f6fe0;
+  --paper: #f7f5f0;
+  --ink: #1a1a1d;
+  --ink-muted: #6b6760;
   --accent: #4f8ef7;
   --gold: #f5c842;
   --green: #3dba7a;
   --red: #e05c5c;
-  --radius: 8px;
+  --radius: 14px;
   --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
 }
@@ -99,7 +103,7 @@ header { grid-area: hdr; position: sticky; top: 0; z-index: 100; background: var
 
 /* ── Buttons ── */
 .btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 6px; border: none; font-family: var(--font); font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; outline: none; white-space: nowrap; touch-action: manipulation; }
-.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary { background: var(--accent-strong); color: #fff; }
 .btn-primary:hover { background: #6fa3ff; }
 .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
 .btn-ghost:hover { background: var(--surface2); color: var(--text); }
@@ -508,6 +512,68 @@ footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(s
   .q-terms strong { color: #000 !important; }
   .union-note, .badge { display: none; }
 }
+
+/* ════════ Redesign Phase 1: dark console look + live receipt + total bar ════════ */
+/* Sections: header sits above a rounded card (iOS grouped style) */
+.section { background: transparent; border: none; border-radius: 0; overflow: visible; }
+.section-hdr { background: none; border-bottom: none; padding: 0 4px 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.8px; color: var(--muted); }
+.section-body { background: var(--surface2); border-radius: var(--radius); }
+.form-panel { background: var(--bg); gap: 22px; }
+.field input, .field select, .field textarea, .rate-input, .qty-input { border-radius: 10px; }
+.toggle-link { font-size: 12px; color: #7aa9fa; }
+.rates-subhead, .gear-subhead { font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); padding-top: 6px; }
+.gear-row { display: grid; grid-template-columns: 1fr 72px; gap: 10px; align-items: center; min-height: 48px; border-top: 1px solid var(--border); padding-top: 8px; }
+.gear-subhead + .gear-row { border-top: none; padding-top: 0; }
+.gear-row-label { display: flex; flex-direction: column; font-size: 14px; }
+.gear-rate { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.settings-divider { display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px; padding: 14px 4px 0; border-top: 1px solid var(--border); font-size: 15px; font-weight: 700; color: var(--text); }
+.settings-divider span { font-size: 12px; font-weight: 400; color: var(--muted); }
+.quote-card { border-radius: 18px; }
+/* Included base gear: compact read-only rows instead of disabled input boxes */
+.field:has(> input.locked) { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.field:has(> input.locked) > label { flex: 1; }
+.field:has(> input.locked) > .field-hint { flex-basis: 100%; }
+.field > input.locked { width: 56px; min-height: 0 !important; padding: 6px 8px !important; text-align: center; font-size: 15px !important; border: none; background: transparent; opacity: 0.8; }
+
+/* Live receipt card (phones only; desktop shows the full quote beside the form) */
+.receipt { display: none; }
+@media (max-width: 599px) {
+  .receipt { display: flex; flex-direction: column; gap: 14px; background: var(--paper); color: var(--ink); border-radius: 22px; padding: 20px 20px 16px; }
+  .receipt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .receipt-label { font-size: 12px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: var(--ink-muted); }
+  .receipt-total { font-size: 46px; font-weight: 700; letter-spacing: -1.4px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .receipt-badge { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 14px; font-size: 13px; font-weight: 600; white-space: nowrap; margin-top: 4px; }
+  .receipt-badge[hidden] { display: none; }
+  .receipt-badge.band-ok   { background: #ddf1e4; color: #155c33; }
+  .receipt-badge.band-low  { background: #fbe9cf; color: #7a4a0c; }
+  .receipt-badge.band-bad  { background: #f9dcdc; color: #8f1f1f; }
+  .receipt-badge.band-high { background: #dde8fb; color: #1d4a99; }
+  .receipt-lines { display: flex; flex-direction: column; gap: 9px; border-top: 1px dashed #cfcac0; padding-top: 12px; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .rc-line { display: flex; justify-content: space-between; gap: 12px; }
+  .rc-line em { font-style: normal; color: var(--ink-muted); }
+  .receipt-foot { font-size: 13px; color: var(--ink-muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .receipt-foot:empty { display: none; }
+  .receipt-foot button { background: none; border: none; padding: 0; font: inherit; color: #1d4a99; text-decoration: underline; cursor: pointer; }
+
+  /* Total bar */
+  .total-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 150; display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(16,16,22,0.94); border-top: 1px solid var(--border);
+    -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); }
+  .tb-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .tb-total { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .tb-sub { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tb-preview { width: 50px; height: 50px; border-radius: 25px; border: 1px solid #2e2e3a; background: var(--surface2); color: var(--text); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; touch-action: manipulation; }
+  .tb-send { height: 50px; padding: 0 22px; border-radius: 25px; border: none; background: var(--accent-strong); color: #fff; font-family: var(--font); font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; touch-action: manipulation; }
+  .tb-preview:active, .tb-send:active { transform: scale(0.96); }
+  body.typing .total-bar { display: none; }
+  .app { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .btn-generate { display: none !important; }
+  .gear-row { grid-template-columns: 1fr 80px; }
+  .gear-row-label { font-size: 16px; }
+  .gear-rate { font-size: 13px; }
+}
+.total-bar { display: none; }
+@media (max-width: 599px) { .total-bar { display: flex; } }
 </style>
 </head>
 <body>
@@ -549,10 +615,157 @@ footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(s
 <!-- ── Left: Form Panel ── -->
 <div class="form-panel">
 
+  <!-- Live receipt (phones): the quote builds here as you go -->
+  <section class="receipt" id="receiptCard" aria-live="polite" aria-label="Live quote total">
+    <div class="receipt-top">
+      <div>
+        <div class="receipt-label" id="rcLabel">Total · 1 day</div>
+        <div class="receipt-total" id="rcTotal">$0</div>
+      </div>
+      <span class="receipt-badge" id="rcBadge" hidden></span>
+    </div>
+    <div class="receipt-lines" id="rcLines"></div>
+    <div class="receipt-foot" id="rcFoot"></div>
+  </section>
+
+
+  <!-- Client Info -->
+  <div class="section">
+    <div class="section-hdr">Job</div>
+    <div class="section-body">
+      <form autocomplete="off" onsubmit="return false">
+      <div class="field">
+        <label>Client Name</label>
+        <input type="text" id="clientName" placeholder="e.g. Horizon Films" autocomplete="off" oninput="recalc()" onchange="recalc()">
+      </div>
+      <div class="field">
+        <label>Client Email</label>
+        <input type="email" id="clientEmail" placeholder="producer@studio.com" autocomplete="off" oninput="recalc()" onchange="recalc()">
+      </div>
+      <div class="field">
+        <label>Project / Production Name</label>
+        <input type="text" id="projectName" placeholder="e.g. Nike Spring Campaign" autocomplete="off" oninput="recalc()" onchange="recalc()">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Shoot Date</label>
+          <input type="date" id="shootDate" oninput="recalc()" onchange="recalc()">
+        </div>
+        <div class="field">
+          <label>Days <span style="font-size:10px;color:var(--muted)">(rates multiply per day)</span></label>
+          <input type="text" inputmode="numeric" id="shootDays" value="1" autocomplete="off" oninput="recalc()" onchange="recalc()">
+        </div>
+      </div>
+      <div class="field">
+        <label>Shoot Location</label>
+        <input type="text" id="shootLocation" placeholder="e.g. Brooklyn, NY · Studio 7" autocomplete="off" oninput="recalc()" onchange="recalc()">
+      </div>
+      <div class="field">
+        <label>Quote Valid Until</label>
+        <input type="date" id="quoteExpiry" oninput="recalc()" onchange="recalc()">
+      </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gear Needs -->
+  <div class="section">
+    <div class="section-hdr">Crew &amp; Gear</div>
+    <div class="section-body">
+      <div class="pkg-banner">
+        <div class="pkg-banner-title">✓ Base Package. Included (Industry Standard)</div>
+        <div class="pkg-banner-hint">Includes standard coverage, redundancy, and core sync tools for production sound.</div>
+      </div>
+      <div class="field">
+        <label>Recorders / Mixers <span class="badge badge-in">1 included</span></label>
+        <input type="number" id="recorders" value="1" min="1" class="locked" disabled>
+      </div>
+      <div class="field">
+        <label>Wireless Boom Mics <span class="badge badge-in">1 included</span></label>
+        <input type="number" id="booms" value="1" min="0" class="locked" disabled>
+      </div>
+      <div class="field">
+        <label>Talent to Wire. max in scene <span class="badge badge-in">2 lavs included</span></label>
+        <input type="number" id="lavCount" value="2" min="0" class="locked" disabled>
+        <span class="field-hint">Base = 3 wireless channels (1 boom + 2 lavs). Each extra channel billed separately.</span>
+      </div>
+      <div class="gear-subhead">Add crew &amp; gear</div>
+      <div class="gear-row">
+        <div class="gear-row-label">Boom Operator<span class="gear-rate" data-rate="rateBoomOp"></span></div>
+        <select class="qty-input" id="qtyBoomOp" onchange="recalc()" aria-label="Boom Operator quantity"></select>
+      </div>
+      <div class="gear-row">
+        <div class="gear-row-label">Utility / A2<span class="gear-rate" data-rate="rateUtility"></span></div>
+        <select class="qty-input" id="qtyUtility" onchange="recalc()" aria-label="Utility / A2 quantity"></select>
+      </div>
+      <div class="gear-row">
+        <div class="gear-row-label">Extra Wireless Channel<span class="gear-rate" data-rate="rateWireless"></span></div>
+        <select class="qty-input" id="qtyWireless" onchange="recalc()" aria-label="Extra Wireless Channel quantity"></select>
+      </div>
+      <div class="gear-row">
+        <div class="gear-row-label">IFB Headset<span class="gear-rate" data-rate="rateIFB"></span></div>
+        <select class="qty-input" id="qtyIFB" onchange="recalc()" aria-label="IFB Headset quantity"></select>
+      </div>
+      <div class="gear-row">
+        <div class="gear-row-label">Audio Hop (per camera)<span class="gear-rate" data-rate="rateHop"></span></div>
+        <select class="qty-input" id="qtyHop" onchange="recalc()" aria-label="Audio Hop (per camera) quantity"></select>
+      </div>
+      <div class="gear-row">
+        <div class="gear-row-label">Timecode Box<span class="gear-rate" data-rate="rateTCBox"></span></div>
+        <select class="qty-input" id="qtyTCBox" onchange="recalc()" aria-label="Timecode Box quantity"></select>
+      </div>
+      <div class="gear-row">
+        <div class="gear-row-label">TC Slate<span class="gear-rate" data-rate="rateSlate"></span></div>
+        <select class="qty-input" id="qtySlate" onchange="recalc()" aria-label="TC Slate quantity"></select>
+      </div>
+      <div class="gear-row">
+        <div class="gear-row-label">Extra Recorder/Mixer<span class="gear-rate" data-rate="rateRecorder"></span></div>
+        <select class="qty-input" id="qtyRecorder" onchange="recalc()" aria-label="Extra Recorder/Mixer quantity"></select>
+      </div>
+      <div class="gear-row">
+        <div class="gear-row-label">Plant Mic (Stand)<span class="gear-rate" data-rate="ratePlant"></span></div>
+        <select class="qty-input" id="qtyPlant" onchange="recalc()" aria-label="Plant Mic (Stand) quantity"></select>
+      </div>
+      <div class="gear-row">
+        <div class="gear-row-label">Expendables<span class="gear-rate" data-rate="rateExpendables"></span></div>
+        <select class="qty-input" id="qtyExpendables" onchange="recalc()" aria-label="Expendables quantity"></select>
+      </div>
+      <div class="gear-subhead">Travel &amp; extras</div>
+      <div class="rate-row rate-row-extra">
+        <div class="rate-label">Transportation<span>$0.725/mi · IRS rate</span></div>
+        <input type="text" inputmode="numeric" id="transMiles" placeholder="mi" oninput="recalc()" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--blue);font-family:var(--mono);font-size:13px;padding:5px 4px;text-align:center;outline:none;width:100%">
+        <div id="transTotal" class="rate-input" style="color:var(--muted);pointer-events:none">$0</div>
+      </div>
+      <div class="rate-row rate-row-extra">
+        <div class="rate-label">Parking<span>trip total</span></div>
+        <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);text-align:center;align-self:center">Total</span>
+        <input class="rate-input" type="text" inputmode="decimal" id="rateParking" value="" placeholder="0" oninput="saveRates();recalc()">
+      </div>
+      <div class="rate-row rate-row-extra">
+        <div class="rate-label">Rideshare<span>trip total</span></div>
+        <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);text-align:center;align-self:center">Total</span>
+        <input class="rate-input" type="text" inputmode="decimal" id="rateRideshare" value="" placeholder="0" oninput="saveRates();recalc()">
+      </div>
+      <div id="customItemsList"></div>
+      <button type="button" onclick="addCustomItem()" style="width:100%;margin-top:6px;padding:7px;background:transparent;border:1px dashed var(--border);border-radius:6px;color:var(--muted);font-size:12px;cursor:pointer;letter-spacing:0.3px">+ Add Item</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-hdr" onclick="toggleSection('notesBody',this)">
+      <span>Notes</span><span class="section-arrow">▾</span>
+    </div>
+    <div class="section-body" id="notesBody">
+      <textarea id="quoteNotes" placeholder="Hiring a Boom Op and A2 is strongly recommended for cast-heavy shoots. The mixer focuses on wireless, the Boom Op covers the scene, and the A2 keeps you ahead of the crew." rows="3" oninput="recalc()" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;padding:8px 10px;outline:none;resize:vertical;font-family:inherit;line-height:1.5"></textarea>
+    </div>
+  </div>
+
+  <div class="settings-divider">Your settings <span>saved on this device</span></div>
+
   <!-- Your Profile -->
   <div class="section">
     <div class="section-hdr">
-      👤 Your Profile
+      Your Profile
       <div style="display:flex;align-items:center;gap:8px">
         <span class="saved-dot" id="profileDot"></span>
         <button class="toggle-link" onclick="toggleSection('profileBody','profileToggle')"><span id="profileToggle">show</span></button>
@@ -612,73 +825,10 @@ footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(s
     </div>
   </div>
 
-  <!-- Client Info -->
-  <div class="section">
-    <div class="section-hdr">📋 Client Info</div>
-    <div class="section-body">
-      <form autocomplete="off" onsubmit="return false">
-      <div class="field">
-        <label>Client Name</label>
-        <input type="text" id="clientName" placeholder="e.g. Horizon Films" autocomplete="off" oninput="recalc()" onchange="recalc()">
-      </div>
-      <div class="field">
-        <label>Client Email</label>
-        <input type="email" id="clientEmail" placeholder="producer@studio.com" autocomplete="off" oninput="recalc()" onchange="recalc()">
-      </div>
-      <div class="field">
-        <label>Project / Production Name</label>
-        <input type="text" id="projectName" placeholder="e.g. Nike Spring Campaign" autocomplete="off" oninput="recalc()" onchange="recalc()">
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label>Shoot Date</label>
-          <input type="date" id="shootDate" oninput="recalc()" onchange="recalc()">
-        </div>
-        <div class="field">
-          <label>Days <span style="font-size:10px;color:var(--muted)">(rates multiply per day)</span></label>
-          <input type="text" inputmode="numeric" id="shootDays" value="1" autocomplete="off" oninput="recalc()" onchange="recalc()">
-        </div>
-      </div>
-      <div class="field">
-        <label>Shoot Location</label>
-        <input type="text" id="shootLocation" placeholder="e.g. Brooklyn, NY · Studio 7" autocomplete="off" oninput="recalc()" onchange="recalc()">
-      </div>
-      <div class="field">
-        <label>Quote Valid Until</label>
-        <input type="date" id="quoteExpiry" oninput="recalc()" onchange="recalc()">
-      </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Gear Needs -->
-  <div class="section">
-    <div class="section-hdr">🎛 Gear Needs</div>
-    <div class="section-body">
-      <div class="pkg-banner">
-        <div class="pkg-banner-title">✓ Base Package. Included (Industry Standard)</div>
-        <div class="pkg-banner-hint">Includes standard coverage, redundancy, and core sync tools for production sound.</div>
-      </div>
-      <div class="field">
-        <label>Recorders / Mixers <span class="badge badge-in">1 included</span></label>
-        <input type="number" id="recorders" value="1" min="1" class="locked" disabled>
-      </div>
-      <div class="field">
-        <label>Wireless Boom Mics <span class="badge badge-in">1 included</span></label>
-        <input type="number" id="booms" value="1" min="0" class="locked" disabled>
-      </div>
-      <div class="field">
-        <label>Talent to Wire. max in scene <span class="badge badge-in">2 lavs included</span></label>
-        <input type="number" id="lavCount" value="2" min="0" class="locked" disabled>
-        <span class="field-hint">Base = 3 wireless channels (1 boom + 2 lavs). Each extra channel billed separately.</span>
-      </div>
-    </div>
-  </div>
-
   <!-- Rates -->
   <div class="section">
     <div class="section-hdr">
-      💰 My Rates
+      Your Rates
       <div style="display:flex;align-items:center;gap:8px">
         <span class="saved-dot" id="ratesDot"></span>
         <button class="toggle-link" onclick="toggleSection('ratesBody','ratesToggle')"><span id="ratesToggle">show</span></button>
@@ -697,87 +847,51 @@ footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(s
       <div style="background:rgba(79,142,247,0.06);border:1px solid rgba(79,142,247,0.15);border-radius:5px;padding:7px 10px;font-size:11px;color:var(--muted)">
         Combined day rate: <span id="dayRateTotal" style="color:var(--gold);font-family:var(--mono);font-weight:700">$950</span>
       </div>
-      <div class="rates-col-heads"><span>Add-on</span><span>Qty</span><span>$/unit</span></div>
-      <div class="rate-row rate-row-extra">
+      <div class="rates-subhead">Add-on rates (per unit, per day)</div>
+      <div class="rate-row">
         <div class="rate-label">Recorder/Mixer</div>
-        <select class="qty-input" id="qtyRecorder" onchange="recalc()"></select>
         <input class="rate-input" type="text" inputmode="numeric" id="rateRecorder" value="250" oninput="saveRates();recalc()">
       </div>
-      <div class="rate-row rate-row-extra">
+      <div class="rate-row">
         <div class="rate-label">Wireless Channel</div>
-        <select class="qty-input" id="qtyWireless" onchange="recalc()"></select>
         <input class="rate-input" type="text" inputmode="numeric" id="rateWireless" value="85" oninput="saveRates();recalc()">
       </div>
-      <div class="rate-row rate-row-extra">
+      <div class="rate-row">
         <div class="rate-label">TC Box</div>
-        <select class="qty-input" id="qtyTCBox" onchange="recalc()"></select>
         <input class="rate-input" type="text" inputmode="numeric" id="rateTCBox" value="50" oninput="saveRates();recalc()">
       </div>
-      <div class="rate-row rate-row-extra">
+      <div class="rate-row">
         <div class="rate-label">Audio Hop (per camera)</div>
-        <select class="qty-input" id="qtyHop" onchange="recalc()"></select>
         <input class="rate-input" type="text" inputmode="numeric" id="rateHop" value="100" oninput="saveRates();recalc()">
       </div>
-      <div class="rate-row rate-row-extra">
+      <div class="rate-row">
         <div class="rate-label">IFB Headset</div>
-        <select class="qty-input" id="qtyIFB" onchange="recalc()"></select>
         <input class="rate-input" type="text" inputmode="numeric" id="rateIFB" value="35" oninput="saveRates();recalc()">
       </div>
-      <div class="rate-row rate-row-extra">
+      <div class="rate-row">
         <div class="rate-label">TC Slate</div>
-        <select class="qty-input" id="qtySlate" onchange="recalc()"></select>
         <input class="rate-input" type="text" inputmode="numeric" id="rateSlate" value="75" oninput="saveRates();recalc()">
       </div>
-      <div class="rate-row rate-row-extra">
+      <div class="rate-row">
         <div class="rate-label">Plant Mic (Stand)</div>
-        <select class="qty-input" id="qtyPlant" onchange="recalc()"></select>
         <input class="rate-input" type="text" inputmode="numeric" id="ratePlant" value="75" oninput="saveRates();recalc()">
       </div>
-      <div class="rate-row rate-row-extra">
+      <div class="rate-row">
         <div class="rate-label">Expendables</div>
-        <select class="qty-input" id="qtyExpendables" onchange="recalc()"></select>
         <input class="rate-input" type="text" inputmode="numeric" id="rateExpendables" value="50" oninput="saveRates();recalc()">
       </div>
-      <div class="rate-row rate-row-extra">
+      <div class="rate-row">
         <div class="rate-label">Boom Operator</div>
-        <select class="qty-input" id="qtyBoomOp" onchange="recalc()"></select>
         <input class="rate-input" type="text" inputmode="numeric" id="rateBoomOp" value="750" oninput="saveRates();recalc()">
       </div>
-      <div class="rate-row rate-row-extra">
+      <div class="rate-row">
         <div class="rate-label">Utility / A2</div>
-        <select class="qty-input" id="qtyUtility" onchange="recalc()"></select>
         <input class="rate-input" type="text" inputmode="numeric" id="rateUtility" value="700" oninput="saveRates();recalc()">
       </div>
-      <div class="rate-row rate-row-extra">
-        <div class="rate-label">Transportation<span>$0.725/mi · IRS rate</span></div>
-        <input type="text" inputmode="numeric" id="transMiles" placeholder="mi" oninput="recalc()" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--blue);font-family:var(--mono);font-size:13px;padding:5px 4px;text-align:center;outline:none;width:100%">
-        <div id="transTotal" class="rate-input" style="color:var(--muted);pointer-events:none">$0</div>
-      </div>
-      <div class="rate-row rate-row-extra">
-        <div class="rate-label">Parking<span>trip total</span></div>
-        <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);text-align:center;align-self:center">Total</span>
-        <input class="rate-input" type="text" inputmode="decimal" id="rateParking" value="" placeholder="0" oninput="saveRates();recalc()">
-      </div>
-      <div class="rate-row rate-row-extra">
-        <div class="rate-label">Rideshare<span>trip total</span></div>
-        <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);text-align:center;align-self:center">Total</span>
-        <input class="rate-input" type="text" inputmode="decimal" id="rateRideshare" value="" placeholder="0" oninput="saveRates();recalc()">
-      </div>
-      <div id="customItemsList"></div>
-      <button type="button" onclick="addCustomItem()" style="width:100%;margin-top:6px;padding:7px;background:transparent;border:1px dashed var(--border);border-radius:6px;color:var(--muted);font-size:12px;cursor:pointer;letter-spacing:0.3px">+ Add Item</button>
     </div>
   </div>
 
-  <div class="section">
-    <div class="section-hdr" onclick="toggleSection('notesBody',this)">
-      <span>📝 Notes</span><span class="section-arrow">▾</span>
-    </div>
-    <div class="section-body" id="notesBody">
-      <textarea id="quoteNotes" placeholder="Hiring a Boom Op and A2 is strongly recommended for cast-heavy shoots. The mixer focuses on wireless, the Boom Op covers the scene, and the A2 keeps you ahead of the crew." rows="3" oninput="recalc()" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;padding:8px 10px;outline:none;resize:vertical;font-family:inherit;line-height:1.5"></textarea>
-    </div>
-  </div>
-
-  <button class="btn btn-primary" onclick="recalcFocus()" style="width:100%;justify-content:center;padding:10px">
+  <button class="btn btn-primary btn-generate" onclick="recalcFocus()" style="width:100%;justify-content:center;padding:10px">
     ⚡ Generate Quote &nbsp;<kbd style="background:rgba(0,0,0,0.2)">⌘↵</kbd>
   </button>
 
@@ -1077,6 +1191,21 @@ footer { height: calc(44px + env(safe-area-inset-bottom)); padding-bottom: env(s
 
 <div class="toast" id="toast"></div>
 
+
+<!-- Total bar (phones) -->
+<div class="total-bar" id="totalBar">
+  <div class="tb-info">
+    <div class="tb-total" id="tbTotal">$0</div>
+    <div class="tb-sub" id="tbSub">1 day</div>
+  </div>
+  <button class="tb-preview" aria-label="Preview full quote" onclick="scrollToQuote()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg>
+  </button>
+  <button class="tb-send" onclick="emailQuote()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg>
+    Send
+  </button>
+</div>
 <script src="quote-engine.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -1346,6 +1475,7 @@ function buildGear(v, c) { return QuoteEngine.buildGear(v, c); }
 let _lastQuoteHTML = '';
 function renderQuote(v, calc) {
   const { lines, grandTotal, dayRate } = calc;
+  renderReceipt(v, calc);
   const dateStr   = v.shootDate    ? new Date(v.shootDate    + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '—';
   const expiryStr = v.quoteExpiry  ? new Date(v.quoteExpiry  + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : null;
   const market = MARKETS.find(m => m.id === v.yourCity);
@@ -1457,6 +1587,60 @@ function recalcNow() {
   const v = getVals();
   renderQuote(v, calcLines(v));
 }
+// ── Live receipt + total bar (phones) ──
+const BAND = {
+  'below-floor':       ['band-bad',  m => `Below ${m} floor`],
+  'floor-to-standard': ['band-low',  m => `Under ${m} std`],
+  'standard-to-top':   ['band-ok',   m => `${m} std`],
+  'above-top':         ['band-high', m => `Above ${m} top`],
+};
+const fmt0 = n => '$' + Math.round(n).toLocaleString('en-US');
+function renderReceipt(v, calc) {
+  const days = v.days, dayWord = days === 1 ? 'day' : 'days';
+  $('rcLabel').textContent = `Total · ${days} ${dayWord}`;
+  $('rcTotal').textContent = fmt0(calc.grandTotal);
+  $('tbTotal').textContent = fmt0(calc.grandTotal);
+  $('tbSub').textContent = days > 1 ? `${days} days · ${fmt0(calc.grandTotal / days)} / day` : '1 day';
+
+  let h = '';
+  for (const l of calc.lines) {
+    const name = l.kind === 'labor' ? 'Mixer labor' : l.kind === 'kit' ? 'Sound package' : l.name;
+    const detail = (l.kind === 'labor' || l.kind === 'kit') ? `${l.qty} × ${fmt0(l.unitRate)}`
+                 : (l.days > 1 ? `${l.days} days` : '');
+    h += `<div class="rc-line"><span>${esc(name)}${detail ? ` <em>${detail}</em>` : ''}</span><span>${fmt0(l.total)}</span></div>`;
+  }
+  $('rcLines').innerHTML = h;
+
+  const badge = $('rcBadge'), foot = $('rcFoot');
+  const cmp = QuoteEngine.compareToMarket(calc.dayRate, v.yourCity);
+  if (cmp) {
+    const short = cmp.market.split(',')[0];
+    const [cls, label] = BAND[cmp.band];
+    badge.className = 'receipt-badge ' + cls; badge.textContent = label(short); badge.hidden = false;
+    foot.textContent = `Day rate ${fmt0(calc.dayRate)} · community standard ${fmt0(cmp.standard)}`;
+  } else {
+    badge.hidden = true;
+    foot.innerHTML = `Day rate ${fmt0(calc.dayRate)} · <button type="button" onclick="openProfileSettings()">set your market</button> to compare`;
+  }
+  // Show each add-on's current rate next to it in Crew & Gear
+  document.querySelectorAll('.gear-rate[data-rate]').forEach(el => {
+    const r = v[el.dataset.rate];
+    el.textContent = r ? `${fmt0(r)} / day` : '';
+  });
+}
+function scrollToQuote() {
+  document.querySelector('.quote-panel').scrollIntoView({ behavior: 'smooth' });
+}
+function openProfileSettings() {
+  if ($('profileBody').style.display === 'none') toggleSection('profileBody', 'profileToggle');
+  $('profileBody').closest('.section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+// Hide the total bar while the keyboard is up
+document.addEventListener('focusin', e => { if (e.target.matches('input, textarea, select')) document.body.classList.add('typing'); });
+document.addEventListener('focusout', () => setTimeout(() => {
+  if (!document.activeElement || !document.activeElement.matches('input, textarea, select')) document.body.classList.remove('typing');
+}, 50));
+
 function recalcFocus() {
   recalcNow();
   document.querySelector('.quote-panel').scrollIntoView({ behavior: 'smooth' });
@@ -2052,6 +2236,7 @@ function resetForm() {
   $('qtyIFB').value='0'; $('qtyTCBox').value='0'; $('qtySlate').value='0';
   $('qtyPlant').value='0'; $('qtyBoomOp').value='0'; $('qtyUtility').value='0'; $('qtyExpendables').value='0'; $('rateParking').value=''; $('rateRideshare').value=''; document.getElementById('customItemsList').innerHTML=''; $('transMiles').value=''; if($('transTotal')) $('transTotal').textContent='$0'; $('yourEIN').value=''; $('quoteNotes').value='';
   _lastQuoteHTML = '';
+  { const _v = getVals(); renderReceipt(_v, calcLines(_v)); }
   $('quoteLive').innerHTML = `<div class="empty-state"><div class="icon">🎙</div><p>Fill in the form above.<br>Your quote builds live as you type.</p></div>`;
   showToast('Form reset');
 }
