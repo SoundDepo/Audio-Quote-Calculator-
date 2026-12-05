@@ -2149,7 +2149,7 @@ function generatePDFBlob() {
   const mid = W / 2 + 4;
   ss(7.5, true, '#888888');
   doc.text('FROM', margin, y); doc.text('BILL TO', mid, y);
-  y += 11;
+  y += 16;
 
   let lY = y, rY = y;
   if (v.yourCompany) { ss(13, true,  '#111111'); doc.text(v.yourCompany, margin, lY); lY += 15; }
@@ -2165,6 +2165,7 @@ function generatePDFBlob() {
   if (v.clientName)    { ss(13, true,  '#111111'); doc.text(v.clientName,    mid, rY); rY += 15; }
   ss(10, false, '#444444');
   if (v.clientEmail)   { doc.text(v.clientEmail, mid, rY); rY += 13; }
+  if (!v.clientName && !v.clientEmail) { ss(11, false, '#999999'); doc.text('—', mid, rY); rY += 13; }
 
   y = Math.max(lY, rY) + 14;
   doc.setDrawColor('#dddddd'); doc.setLineWidth(0.5);
@@ -2172,14 +2173,14 @@ function generatePDFBlob() {
 
   ss(7.5, true, '#888888');
   doc.text('PROJECT', margin, y); doc.text('DATE', margin + 190, y); doc.text('DAYS', margin + 360, y);
-  y += 11;
+  y += 14;
   ss(11, false, '#111111');
   doc.text(v.projectName || '—', margin, y);
   doc.text(dateStr, margin + 190, y);
   doc.text(String(v.days), margin + 360, y);
   y += 13;
   if (v.shootLocation) {
-    ss(7.5, true, '#888888'); doc.text('LOCATION', margin, y); y += 11;
+    y += 4; ss(7.5, true, '#888888'); doc.text('LOCATION', margin, y); y += 14;
     ss(11, false, '#111111'); doc.text(v.shootLocation, margin, y); y += 13;
   }
   doc.setDrawColor('#dddddd'); doc.line(margin, y, right, y); y += 16;
