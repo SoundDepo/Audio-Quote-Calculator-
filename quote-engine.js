@@ -131,12 +131,21 @@
       notes: 'Productions shooting in Hawaii typically carry strong budgets. Local knowledge of locations, permits, vendors, and logistics is a distinct advantage. Community surveys reflect this in Hawaii\'s reported rates.',
       tips: ['A location premium is commonly reported by experienced mixers working in Hawaii', 'Gear transport costs from the mainland are a real factor. Experienced mixers report this is reflected in rates', 'Local permits access, vendor relationships, and climate knowledge are reported differentiators in this market', 'Community surveys for Hawaii reflect budgets consistent with a premium location market']
     },
+    {
+      id: 'bangkok', name: 'Bangkok, Thailand', tier: 4, tierLabel: 'International Market',
+      floor: 260, std: 320, top: 400,
+      laborFloor: 160, laborStd: 200, kitFloor: 100, kitStd: 120,
+      union: 'No IATSE. Local crew hired through Thai production service companies',
+      notes: 'Early data from a single source: a Bangkok production services company reports about $1,600 per week for a sound mixer, versus about $8,500 per week in the USA (Dec 2026). That works out to roughly $320 per day over a 5 day week. Rates shown in USD. More reports from this market are needed.',
+      tips: ['Reported local rate is about $1,600 per week, roughly $320 per day', 'Foreign productions usually book local crew through a Thai production service company', 'US mixers flown in typically keep their home market rate plus travel', 'Heat, humidity, and monsoon season are real operational factors for gear']
+    },
   ];
 
   const MARKET_TIERS = [
     { label: 'Tier 1. Major Markets', ids: ['los-angeles','new-york'] },
     { label: 'Tier 2. Growth & Specialty Markets', ids: ['atlanta','san-francisco','new-orleans','austin','hawaii'] },
     { label: 'Tier 3. Regional Markets', ids: ['chicago','seattle','miami','boston','dallas','philadelphia','nashville','denver'] },
+    { label: 'International', ids: ['bangkok'] },
   ];
 
   // ── Default rates (user's saved rates override these) ──

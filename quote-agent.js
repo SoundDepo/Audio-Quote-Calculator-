@@ -29,6 +29,7 @@
     ['philadelphia',  /\b(philadelphia|philly)\b/],
     ['denver',        /\bdenver\b/],
     ['hawaii',        /\b(hawaii|honolulu|maui|oahu)\b/],
+    ['bangkok',       /\b(bangkok|thailand|bkk)\b/],
   ];
 
   // Gear: [qty field id, rate field id, singular label, plural label, pattern]
