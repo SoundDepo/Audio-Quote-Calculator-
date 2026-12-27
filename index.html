@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b10">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="brand/glyph.svg">
@@ -923,6 +923,108 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 .qbo-row-status { color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 599px) { .compose-footer .compose-link { align-self: center; } }
 @media (prefers-color-scheme: light) and (max-width: 0px) { .qbo-link { color: #1f7a12; } }
+
+/* ════════ Interface pass: spacing, readable sizes, focus, touch targets ════════ */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root { --focus: #7aa9fa; --danger-strong: #c43d3d; --success-strong: #1f7f4e; }
+
+/* Focus you can see (keyboard, switch control) */
+:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px; }
+.ticker-bar :focus-visible, .section-body :focus-visible, .hp-stepper :focus-visible { outline-offset: -2px; }
+[role="dialog"]:focus { outline: none !important; }
+
+/* Form rhythm: a label sits with its own field, not the one above */
+.form-panel form { display: flex; flex-direction: column; gap: 14px; }
+.field { gap: 5px; }
+@media (max-width: 860px) { .form-panel form { gap: 18px; } .field { gap: 6px; } .field-row { gap: 18px; } }
+
+/* Nothing smaller than 11px */
+.badge, .rate-row-extra .rate-label span, .rates-col-heads span, .field-hint, .rate-range-label, .gear-tag, .pkg-banner-title,
+.q-block-title, .rcpt-head-label, .rcpt-proj-lbl, .rcpt-section-hdr, .rcpt-row-sub, .rcpt-dayrate, .rcpt-chip, .rcpt-terms, .rcpt-total-perday,
+.alert-badge, .alert-chip, .tp-chip, .compose-intro-label, .hp-field label, .hdr-counter, .hp-badge { font-size: 11px; }
+.ticker-label { font-size: 10px; letter-spacing: 0.8px; }
+.field-hint { opacity: 1; }
+.unit-label { font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; align-self: center; }
+.group-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-bottom: 8px; }
+.pkg-banner-title { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.q-notes { font-size: 13px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+::placeholder { color: #85858f; opacity: 1; }
+
+/* Touch targets */
+.compose-close, .market-close, .alerts-close { width: 44px; height: 44px; margin: -10px -12px -10px 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 22px; }
+.hp-close { position: absolute; top: 14px; right: 14px; margin: 0; z-index: 2; }
+.hp-modal { position: relative; }
+.toggle-link { padding: 8px; margin: -8px; }
+.section-hdr .toggle-link { min-width: 44px; text-align: right; }
+.link-btn { padding: 8px 4px; margin: -8px -4px; }
+.custom-del { width: 32px; height: 40px; margin: 0 -8px 0 -4px; background: none; border: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; align-self: center; }
+.hp-stepper { height: 44px; border-radius: 10px; }
+.hp-toggle-btn { min-height: 44px; font-family: var(--font); font-size: 14px; border-radius: 10px; }
+.hp-toggle-btn.active { border-color: var(--red); background: rgba(224,92,92,0.14); font-weight: 600; }
+.hdr-logo { background: none; border: none; padding: 0; font-family: inherit; text-align: left; cursor: pointer; }
+
+/* Report form: one type style for every field */
+.hp-field input, .hp-field select, .hp-field textarea { font-family: var(--font) !important; color: var(--text) !important; border-radius: 10px !important; }
+.hp-field input, .hp-field select { height: 46px !important; padding: 0 12px !important; font-size: 16px !important; }
+.hp-field textarea { font-size: 16px; }
+.hp-field input[type="number"], .hp-field input[inputmode="decimal"] { font-variant-numeric: tabular-nums; }
+.hp-err { color: #f08a8a; font-size: 13px; margin-top: 6px; }
+[aria-invalid="true"] { border-color: var(--red) !important; }
+[aria-invalid="true"]:focus-visible { outline-color: var(--red) !important; }
+
+.hp-field input:focus, .hp-field select:focus, .hp-field textarea:focus { border-color: var(--focus); }
+.badge-t1 { color: #7aa9fa; }
+
+/* White text needs a darker fill */
+.compose-send { background: var(--accent-strong); }
+.btn-primary:hover, .compose-send:hover { background: #255fc7; }
+.hp-submit { background: var(--danger-strong); min-height: 48px; }
+.hp-submit:hover { background: #a93232; }
+.hp-submit:disabled { opacity: 0.6; cursor: default; }
+.hp-badge { background: var(--danger-strong); }
+.toast { background: var(--success-strong); }
+.alerts-panel-sub a { color: #8f98ff !important; text-decoration: underline !important; text-underline-offset: 2px; }
+.toast.has-action { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding-right: 6px; }
+.toast-btn { background: rgba(255,255,255,0.18); color: #fff; border: none; border-radius: 16px; min-height: 32px; padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* Rate guide: three across on phones too */
+.rate-range-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rate-range-cell { padding: 10px 4px; }
+.rate-range-label { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.rate-range-val { font-family: var(--font); font-variant-numeric: tabular-nums; }
+
+/* Total bar: wraps instead of cutting off */
+.tb-sub { flex-direction: column; align-items: flex-start; gap: 1px; white-space: normal; overflow: visible; line-height: 1.3; }
+.tb-band { display: inline-flex; align-items: center; gap: 6px; }
+.tb-band .tb-dot { display: block; }
+
+/* Ticker at rest */
+.ticker-note { font-size: 12px; color: var(--muted); padding: 0 14px; }
+.ticker-bar.still .ticker-track { overflow-x: auto; scrollbar-width: none; }
+.ticker-empty { opacity: 1; }
+@media (max-width: 599px) { .ticker-more { display: none; } }
+
+/* Sheets keep their own scroll */
+.compose-body-wrap, .market-panel, .alerts-panel, .hp-modal, .agent-log, .recent-list { overscroll-behavior: contain; }
+
+@media (max-width: 860px) {
+  /* Under 16px, iPhones zoom the page when you tap a field */
+  #transMiles, #alertsMarketFilter, #marketCitySelect, .gear-row-sub .rate-input { font-size: 16px !important; }
+  #transMiles { min-height: 48px; border-radius: 10px !important; }
+  .rate-label span, .rate-sub { font-size: 12px !important; }
+}
+@media (max-width: 599px) {
+  .app { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(104px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 32px); }
+  .hdr-counter { margin-left: 0; }
+  .hp-close { top: 18px; }
+}
+@media (max-width: 360px) {
+  .total-bar { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .tb-send { padding: 0 16px; }
+  .tb-agent { width: 44px; height: 44px; }
+  .tb-total { font-size: 22px; }
+}
 </style>
 </head>
 <body>
@@ -931,10 +1033,10 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 <!-- ── Header ── -->
 <header>
   <div class="hdr-brand">
-    <div class="hdr-logo" onclick="logoTap()" style="cursor:pointer">
+    <button type="button" class="hdr-logo" onclick="logoTap()">
       <span class="logo-emoji"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></span>
       <span class="logo-name">Location <br>Audio<span class="hdr-counter" id="hdrCounter"></span></span>
-    </div>
+    </button>
     <div class="hdr-sub">Know your worth. Hold the line. <span class="hdr-dot">·</span> by <a href="https://sounddepo.github.io" target="_blank" rel="noopener">SoundDepo</a></div>
   </div>
   <div class="hdr-right">
@@ -952,10 +1054,10 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
   <div class="ticker-label">🚩 Alerts</div>
   <div class="ticker-track">
     <div class="ticker-inner" id="tickerInner">
-      <span class="ticker-empty">Loading market activity...</span>
+      <span class="ticker-empty">Loading market activity…</span>
     </div>
   </div>
-  <button class="ticker-view-all" onclick="document.getElementById('alertsOverlay').classList.contains('visible')?closeAlerts():openAlerts()"><span class="ticker-view-label">View All</span> → <span class="hp-badge" id="hpBadge" style="display:none"></span></button>
+  <button class="ticker-view-all" aria-label="View all alerts" onclick="document.getElementById('alertsOverlay').classList.contains('visible')?closeAlerts():openAlerts()"><span class="ticker-view-label">View All</span> → <span class="hp-badge" id="hpBadge" style="display:none"></span></button>
 </div>
 
 <div class="tick-popover" id="tickPopover"></div>
@@ -986,33 +1088,33 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
     <div class="section-body">
       <form autocomplete="off" onsubmit="return false">
       <div class="field">
-        <label>Client Name</label>
+        <label for="clientName">Client Name</label>
         <input type="text" id="clientName" enterkeyhint="next" placeholder="e.g. Horizon Films" autocomplete="off" oninput="recalc()" onchange="recalc()">
       </div>
       <div class="field">
-        <label>Client Email</label>
+        <label for="clientEmail">Client Email</label>
         <input type="email" id="clientEmail" enterkeyhint="next" placeholder="producer@studio.com" autocomplete="off" oninput="recalc()" onchange="recalc()">
       </div>
       <div class="field">
-        <label>Project / Production Name</label>
+        <label for="projectName">Project / Production Name</label>
         <input type="text" id="projectName" enterkeyhint="next" placeholder="e.g. Nike Spring Campaign" autocomplete="off" oninput="recalc()" onchange="recalc()">
       </div>
       <div class="field-row">
         <div class="field">
-          <label>Shoot Date</label>
+          <label for="shootDate">Shoot Date</label>
           <input type="date" id="shootDate" oninput="recalc()" onchange="recalc()">
         </div>
         <div class="field">
-          <label>Days</label>
+          <label for="shootDays">Days</label>
           <div class="stepper stepper-days" data-for="shootDays"><button type="button" class="st-btn" data-step="-1" aria-label="Fewer days">−</button><input type="text" inputmode="numeric" id="shootDays" value="1" autocomplete="off" oninput="recalc()" onchange="recalc()" aria-label="Shoot days"><button type="button" class="st-btn" data-step="1" aria-label="More days">+</button></div>
         </div>
       </div>
       <div class="field">
-        <label>Shoot Location</label>
+        <label for="shootLocation">Shoot Location</label>
         <input type="text" id="shootLocation" enterkeyhint="next" placeholder="e.g. Brooklyn, NY · Studio 7" autocomplete="off" oninput="recalc()" onchange="recalc()">
       </div>
       <div class="field">
-        <label>Quote Valid Until</label>
+        <label for="quoteExpiry">Quote Valid Until</label>
         <input type="date" id="quoteExpiry" oninput="recalc()" onchange="recalc()">
       </div>
       </form>
@@ -1024,19 +1126,19 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
     <div class="section-hdr">Crew &amp; Gear</div>
     <div class="section-body">
       <div class="pkg-banner">
-        <div class="pkg-banner-title">✓ Base Package. Included (Industry Standard)</div>
+        <div class="pkg-banner-title">✓ Base package included (industry standard)</div>
         <div class="pkg-banner-hint">Includes standard coverage, redundancy, and core sync tools for production sound.</div>
       </div>
       <div class="field">
-        <label>Recorders / Mixers <span class="badge badge-in">1 included</span></label>
+        <label for="recorders">Recorders / Mixers <span class="badge badge-in">1 included</span></label>
         <input type="number" id="recorders" value="1" min="1" class="locked" disabled>
       </div>
       <div class="field">
-        <label>Wireless Boom Mics <span class="badge badge-in">1 included</span></label>
+        <label for="booms">Wireless Boom Mics <span class="badge badge-in">1 included</span></label>
         <input type="number" id="booms" value="1" min="0" class="locked" disabled>
       </div>
       <div class="field">
-        <label>Talent to Wire. max in scene <span class="badge badge-in">2 lavs included</span></label>
+        <label for="lavCount">Talent to Wire (max in scene) <span class="badge badge-in">2 lavs included</span></label>
         <input type="number" id="lavCount" value="2" min="0" class="locked" disabled>
         <span class="field-hint">Base = 3 wireless channels (1 boom + 2 lavs). Each extra channel billed separately.</span>
       </div>
@@ -1114,18 +1216,18 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
       <div class="gear-subhead">Travel &amp; extras</div>
       <div class="rate-row rate-row-extra">
         <div class="rate-label">Transportation<span>$0.725/mi · IRS rate</span></div>
-        <input type="text" inputmode="numeric" id="transMiles" placeholder="mi" oninput="recalc()" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--blue);font-family:var(--mono);font-size:13px;padding:5px 4px;text-align:center;outline:none;width:100%">
+        <input type="text" inputmode="numeric" id="transMiles" aria-label="Transportation miles" placeholder="mi" oninput="recalc()" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--blue);font-family:var(--mono);font-size:13px;padding:5px 4px;text-align:center;outline:none;width:100%">
         <div id="transTotal" class="rate-input" style="color:var(--muted);pointer-events:none">$0</div>
       </div>
       <div class="rate-row rate-row-extra">
         <div class="rate-label">Parking<span>trip total</span></div>
-        <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);text-align:center;align-self:center">Total</span>
-        <input class="rate-input" type="text" inputmode="decimal" id="rateParking" value="" placeholder="0" oninput="saveRates();recalc()">
+        <span class="unit-label">Total</span>
+        <input class="rate-input" type="text" inputmode="decimal" id="rateParking" aria-label="Parking total" value="" placeholder="0" oninput="saveRates();recalc()">
       </div>
       <div class="rate-row rate-row-extra">
         <div class="rate-label">Rideshare<span>trip total</span></div>
-        <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);text-align:center;align-self:center">Total</span>
-        <input class="rate-input" type="text" inputmode="decimal" id="rateRideshare" value="" placeholder="0" oninput="saveRates();recalc()">
+        <span class="unit-label">Total</span>
+        <input class="rate-input" type="text" inputmode="decimal" id="rateRideshare" aria-label="Rideshare total" value="" placeholder="0" oninput="saveRates();recalc()">
       </div>
       <div id="customItemsList"></div>
       <button type="button" onclick="addCustomItem()" style="width:100%;margin-top:6px;padding:7px;background:transparent;border:1px dashed var(--border);border-radius:6px;color:var(--muted);font-size:12px;cursor:pointer;letter-spacing:0.3px">+ Add Item</button>
@@ -1133,11 +1235,12 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
   </div>
 
   <div class="section">
-    <div class="section-hdr" onclick="toggleSection('notesBody',this)">
-      <span>Notes</span><span class="section-arrow">▾</span>
+    <div class="section-hdr">
+      Notes
+      <button type="button" class="toggle-link" aria-expanded="true" aria-controls="notesBody" onclick="toggleSection('notesBody','notesToggle')"><span id="notesToggle">hide</span><span class="sr-only"> notes</span></button>
     </div>
     <div class="section-body" id="notesBody">
-      <textarea id="quoteNotes" placeholder="Hiring a Boom Op and A2 is strongly recommended for cast-heavy shoots. The mixer focuses on wireless, the Boom Op covers the scene, and the A2 keeps you ahead of the crew." rows="3" oninput="recalc()" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;padding:8px 10px;outline:none;resize:vertical;font-family:inherit;line-height:1.5"></textarea>
+      <textarea id="quoteNotes" aria-label="Notes" placeholder="Hiring a Boom Op and A2 is strongly recommended for cast-heavy shoots. The mixer focuses on wireless, the Boom Op covers the scene, and the A2 keeps you ahead of the crew." rows="3" oninput="recalc()" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;padding:8px 10px;outline:none;resize:vertical;font-family:inherit;line-height:1.5"></textarea>
     </div>
   </div>
 
@@ -1150,57 +1253,57 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
       Your Profile
       <div style="display:flex;align-items:center;gap:8px">
         <span class="saved-dot" id="profileDot"></span>
-        <button class="toggle-link" onclick="toggleSection('profileBody','profileToggle')"><span id="profileToggle">show</span></button>
+        <button type="button" class="toggle-link" aria-expanded="false" aria-controls="profileBody" onclick="toggleSection('profileBody','profileToggle')"><span id="profileToggle">show</span><span class="sr-only"> your profile</span></button>
       </div>
     </div>
     <div class="section-body" id="profileBody" style="display:none">
       <form autocomplete="on" onsubmit="return false">
       <div style="font-size:10px;color:var(--muted)">Saved to your browser. Shows on every quote you generate.</div>
       <div class="field">
-        <label>Company Name <span style="font-size:10px;color:var(--muted)">(optional)</span></label>
+        <label for="yourCompany">Company Name <span style="font-size:12px;color:var(--muted)">(optional)</span></label>
         <input type="text" id="yourCompany" placeholder="e.g. Ellis Sound Co." autocomplete="organization" oninput="saveProfile();recalc()">
       </div>
       <div class="field">
-        <label>Your Name</label>
+        <label for="yourName">Your Name</label>
         <input type="text" id="yourName" placeholder="e.g. Jordan Ellis" autocomplete="name" oninput="saveProfile();recalc()">
       </div>
       <div class="field-row">
         <div class="field">
-          <label>Phone</label>
+          <label for="yourPhone">Phone</label>
           <input type="tel" id="yourPhone" placeholder="555-000-0000" autocomplete="tel" oninput="fmtPhone(this);saveProfile();recalc()">
         </div>
         <div class="field">
-          <label>Email</label>
+          <label for="yourEmail">Email</label>
           <input type="email" id="yourEmail" placeholder="you@email.com" autocomplete="email" oninput="saveProfile();recalc()">
         </div>
       </div>
       <div class="field">
-        <label>Website <span style="font-size:10px;color:var(--muted)">(optional, shows on PDF)</span></label>
+        <label for="yourWebsite">Website <span style="font-size:12px;color:var(--muted)">(optional, shows on PDF)</span></label>
         <input type="text" id="yourWebsite" placeholder="e.g. www.ellissound.com" autocomplete="url" oninput="saveProfile();recalc()">
       </div>
       <div class="field">
-        <label>Your Market / City</label>
+        <label for="yourCity">Your Market / City</label>
         <select id="yourCity" onchange="onCityChange()">
           <option value="">— Select your market —</option>
         </select>
-        <input type="text" id="yourCityCustom" placeholder="Type your city, e.g. Portland, OR" style="display:none;margin-top:6px" oninput="saveProfile();recalc()">
+        <input type="text" id="yourCityCustom" aria-label="Your city" placeholder="Type your city, e.g. Portland, OR" style="display:none;margin-top:6px" oninput="saveProfile();recalc()">
       </div>
       <div class="field">
-        <label>Street Address <span style="font-size:10px;color:var(--muted)">(shows on PDF)</span></label>
+        <label for="yourStreet">Street Address <span style="font-size:12px;color:var(--muted)">(shows on PDF)</span></label>
         <input type="text" id="yourStreet" placeholder="e.g. 4821 W Sunset Blvd" autocomplete="street-address" oninput="saveProfile();recalc()">
       </div>
       <div class="field-row">
         <div class="field">
-          <label>Unit / Apt <span style="font-size:10px;color:var(--muted)">(optional)</span></label>
+          <label for="yourUnit">Unit / Apt <span style="font-size:12px;color:var(--muted)">(optional)</span></label>
           <input type="text" id="yourUnit" placeholder="e.g. Apt 4B" autocomplete="address-line2" oninput="saveProfile();recalc()">
         </div>
         <div class="field">
-          <label>ZIP Code</label>
+          <label for="yourZip">ZIP Code</label>
           <input type="text" id="yourZip" placeholder="e.g. 90210" autocomplete="postal-code" inputmode="numeric" oninput="saveProfile();recalc()">
         </div>
       </div>
       <div class="field">
-        <label>EIN <span style="font-size:10px;color:var(--muted)">(never saved)</span></label>
+        <label for="yourEIN">EIN <span style="font-size:12px;color:var(--muted)">(never saved)</span></label>
         <input type="text" id="yourEIN" placeholder="e.g. 12-3456789" inputmode="numeric" autocomplete="off" oninput="recalc()">
       </div>
       </form>
@@ -1213,18 +1316,18 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
       Your Rates
       <div style="display:flex;align-items:center;gap:8px">
         <span class="saved-dot" id="ratesDot"></span>
-        <button class="toggle-link" onclick="toggleSection('ratesBody','ratesToggle')"><span id="ratesToggle">show</span></button>
+        <button type="button" class="toggle-link" aria-expanded="false" aria-controls="ratesBody" onclick="toggleSection('ratesBody','ratesToggle')"><span id="ratesToggle">show</span><span class="sr-only"> your rates</span></button>
       </div>
     </div>
     <div class="section-body" id="ratesBody" style="display:none">
       <div style="font-size:10px;color:var(--muted)">Saved to your browser.</div>
       <div class="rate-row">
         <div><div class="rate-label">Labor Rate (10hr day)</div><div class="rate-sub">Your time &amp; expertise</div></div>
-        <input class="rate-input" type="text" inputmode="numeric" id="rateLabor" value="900" oninput="saveRates();recalc()">
+        <input class="rate-input" type="text" inputmode="numeric" id="rateLabor" aria-label="Labor rate per 10-hour day" value="900" oninput="saveRates();recalc()">
       </div>
       <div class="rate-row">
-        <div><div class="rate-label">Kit / Sound Package Rental</div><div class="rate-sub">Your gear. always billable</div></div>
-        <input class="rate-input" type="text" inputmode="numeric" id="rateKit" value="650" oninput="saveRates();recalc()">
+        <div><div class="rate-label">Kit / Sound Package Rental</div><div class="rate-sub">Your gear, always billable</div></div>
+        <input class="rate-input" type="text" inputmode="numeric" id="rateKit" aria-label="Kit rental per day" value="650" oninput="saveRates();recalc()">
       </div>
       <div style="background:rgba(79,142,247,0.06);border:1px solid rgba(79,142,247,0.15);border-radius:5px;padding:7px 10px;font-size:11px;color:var(--muted)">
         Combined day rate: <span id="dayRateTotal" style="color:var(--gold);font-family:var(--mono);font-weight:700">$950</span>
@@ -1253,7 +1356,7 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
     <div class="quote-body" id="quoteLive">
       <div class="empty-state">
         <div class="icon"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></div>
-        <p>Fill in the form above.<br>Your quote builds live as you type.<br><br>
+        <p>Fill in the form.<br>Your quote builds live as you type.<br><br>
         <span style="font-size:12px">Tap <button onclick="openMarket()" style="background:none;border:none;padding:0;cursor:pointer;font-size:12px;font-weight:700;color:var(--green);font-family:var(--font)">Market Rates</button> to see<br>what's fair in your city.</span></p>
       </div>
     </div>
@@ -1278,45 +1381,46 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 
 <!-- ── Alerts Panel ── -->
 <div class="alerts-overlay" id="alertsOverlay" onclick="if(event.target===this)closeAlerts()">
-  <div class="alerts-panel">
+  <div class="alerts-panel" role="dialog" aria-modal="true" aria-label="Production alerts">
     <div class="alerts-panel-hdr">
       <div style="flex:1">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
           <div class="alerts-panel-title">🚩 Production Alerts</div>
-          <button class="alerts-close" onclick="closeAlerts()">✕</button>
+          <button type="button" class="alerts-close" onclick="closeAlerts()" aria-label="Close">✕</button>
         </div>
         <div class="alerts-panel-sub">Anonymous community flags · last 7 days · reporter stays anonymous. &nbsp;<a href="https://discord.gg/PB9yQzvn" target="_blank" rel="noopener" style="color:#5865F2;font-weight:600;text-decoration:none;">Join Discord →</a></div>
-        <select id="alertsMarketFilter" onchange="renderAlerts()" style="margin-top:8px;width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:13px;padding:7px 10px;outline:none;cursor:pointer">
+        <select id="alertsMarketFilter" aria-label="Filter alerts by market" onchange="renderAlerts()" style="margin-top:8px;width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:13px;padding:7px 10px;outline:none;cursor:pointer">
           <option value="">All Markets</option>
         </select>
       </div>
     </div>
     <div class="alerts-body" id="alertsBody">
-      <div class="alerts-empty">Loading...</div>
+      <div class="alerts-empty">Loading…</div>
     </div>
   </div>
 </div>
 
 <!-- ── Hot Potato Modal ── -->
 <div class="hp-overlay" id="hpOverlay" onclick="if(event.target===this)closeHP()">
-  <div class="hp-modal">
+  <div class="hp-modal" role="dialog" aria-modal="true" aria-label="Report a no-callback">
+    <button type="button" class="compose-close hp-close" onclick="closeHP()" aria-label="Close">✕</button>
     <div id="hpForm">
       <div class="hp-emoji">🚩</div>
       <div class="hp-title">Pass the Hot Potato</div>
       <div class="hp-sub">Quoted them and went quiet? If you haven't heard back within the hour, odds are they're still shopping. Flag it. Your name stays out of it, and the production's name only shows once another mixer reports it too.</div>
       <div class="hp-field" id="hpCityWrap">
-        <label>Your market / city</label>
+        <label for="hpCity">Your market / city</label>
         <select id="hpCity" onchange="hpCityChange()" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:14px;padding:8px 10px;outline:none;width:100%;transition:border-color 0.15s">
           <option value="">— Select your city —</option>
         </select>
-        <input type="text" id="hpCityCustom" placeholder="Type your city, e.g. Portland, OR" style="display:none;margin-top:6px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:14px;padding:8px 10px;outline:none;width:100%;box-sizing:border-box" oninput="hpCityCustomChange()">
+        <input type="text" id="hpCityCustom" aria-label="Your city" placeholder="Type your city, e.g. Portland, OR" style="display:none;margin-top:6px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:14px;padding:8px 10px;outline:none;width:100%;box-sizing:border-box" oninput="hpCityCustomChange()">
       </div>
       <div class="hp-field">
-        <label>Production name</label>
+        <label for="hpProductionName">Production name</label>
         <input type="text" id="hpProductionName" placeholder="e.g. Netflix Docuseries, Acme Films...">
       </div>
       <div class="hp-field">
-        <label>Project type <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:10px">(optional)</span></label>
+        <label for="hpProjectType">Project type <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px">(optional)</span></label>
         <select id="hpProjectType">
           <option value="">— Select type —</option>
           <option value="Commercial">Commercial</option>
@@ -1332,37 +1436,37 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
         </select>
       </div>
       <div class="hp-field">
-        <label>Shoot location <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:10px">(optional)</span></label>
+        <label for="hpLocation">Shoot location <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px">(optional)</span></label>
         <input type="text" id="hpLocation" placeholder="e.g. McCormick Place, Downtown LA...">
       </div>
       <div class="hp-field">
-        <label>Shoot date <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:10px">(optional)</span></label>
+        <label for="hpShootDate">Shoot date <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px">(optional)</span></label>
         <input type="date" id="hpShootDate">
       </div>
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted);margin-bottom:8px">Day Type</div>
+      <div class="group-label">Day Type</div>
       <div style="display:flex;gap:8px;margin-bottom:16px">
-        <div id="dayType10Btn" class="hp-toggle-btn" onclick="setDayType('10')">⏱ 10hr Day</div>
-        <div id="dayType12Btn" class="hp-toggle-btn" onclick="setDayType('12')">⏱ 12hr Day</div>
+        <button type="button" id="dayType10Btn" class="hp-toggle-btn" aria-pressed="false" onclick="setDayType('10')">⏱ 10hr Day</button>
+        <button type="button" id="dayType12Btn" class="hp-toggle-btn" aria-pressed="false" onclick="setDayType('12')">⏱ 12hr Day</button>
       </div>
       <input type="hidden" id="hpDayType" value="">
 
       <div class="hp-field">
-        <label>What did they offer?</label>
+        <label for="hpProdOffer">What did they offer?</label>
         <input type="number" id="hpProdOffer" placeholder="e.g. 800" inputmode="decimal">
       </div>
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted);margin-bottom:8px">What did you quote?</div>
+      <div class="group-label">What did you quote?</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
         <div class="hp-field" style="margin:0">
-          <label>Labor <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px">(per day)</span></label>
+          <label for="hpQuotedLabor">Labor <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:12px">(per day)</span></label>
           <input type="number" id="hpQuotedLabor" placeholder="e.g. 950" inputmode="decimal" oninput="updateHPTotal()">
         </div>
         <div class="hp-field" style="margin:0">
-          <label>Kit <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px">(per day)</span></label>
+          <label for="hpQuotedKit">Kit <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:12px">(per day)</span></label>
           <input type="number" id="hpQuotedKit" placeholder="e.g. 600" inputmode="decimal" oninput="updateHPTotal()">
         </div>
       </div>
       <div class="hp-field">
-        <label>Add-ons <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:10px">(optional — overtime, expendables, etc.)</span></label>
+        <label for="hpQuotedAddons">Add-ons <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px">(optional — overtime, expendables, etc.)</span></label>
         <input type="number" id="hpQuotedAddons" placeholder="e.g. 150" inputmode="decimal" oninput="updateHPTotal()">
       </div>
       <div id="hpTotalWrap" style="display:none;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
@@ -1370,7 +1474,7 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
         <span id="hpTotalVal" style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--gold)">—</span>
       </div>
       <div class="hp-field">
-        <label>Deal type <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:10px">(optional)</span></label>
+        <label for="hpDealType">Deal type <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px">(optional)</span></label>
         <select id="hpDealType">
           <option value="">— Select deal type —</option>
           <option value="Paid">Paid</option>
@@ -1386,64 +1490,64 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
         <span id="hpRecRate">—</span>
       </div>
 
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted);margin-bottom:8px">What were they asking for?</div>
+      <div class="group-label">What were they asking for?</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">
         <div class="hp-field" style="margin:0">
           <label>Cameras</label>
           <div class="hp-stepper">
-            <button type="button" class="step-btn" onclick="stepPicker('hpCameras',-1)">−</button>
-            <span class="step-val" id="hpCamerasVal">0</span>
-            <button type="button" class="step-btn" onclick="stepPicker('hpCameras',1)">+</button>
+            <button type="button" class="step-btn" aria-label="Fewer cameras" onclick="stepPicker('hpCameras',-1)">−</button>
+            <span class="step-val" id="hpCamerasVal" aria-live="polite">0</span>
+            <button type="button" class="step-btn" aria-label="More cameras" onclick="stepPicker('hpCameras',1)">+</button>
             <input type="hidden" id="hpCameras" value="0">
           </div>
         </div>
         <div class="hp-field" style="margin:0">
           <label>Lavs</label>
           <div class="hp-stepper">
-            <button type="button" class="step-btn" onclick="stepPicker('hpLavs',-1)">−</button>
-            <span class="step-val" id="hpLavsVal">0</span>
-            <button type="button" class="step-btn" onclick="stepPicker('hpLavs',1)">+</button>
+            <button type="button" class="step-btn" aria-label="Fewer lavs" onclick="stepPicker('hpLavs',-1)">−</button>
+            <span class="step-val" id="hpLavsVal" aria-live="polite">0</span>
+            <button type="button" class="step-btn" aria-label="More lavs" onclick="stepPicker('hpLavs',1)">+</button>
             <input type="hidden" id="hpLavs" value="0">
           </div>
         </div>
         <div class="hp-field" style="margin:0">
           <label>IFBs</label>
           <div class="hp-stepper">
-            <button type="button" class="step-btn" onclick="stepPicker('hpIFBs',-1)">−</button>
-            <span class="step-val" id="hpIFBsVal">0</span>
-            <button type="button" class="step-btn" onclick="stepPicker('hpIFBs',1)">+</button>
+            <button type="button" class="step-btn" aria-label="Fewer IFBs" onclick="stepPicker('hpIFBs',-1)">−</button>
+            <span class="step-val" id="hpIFBsVal" aria-live="polite">0</span>
+            <button type="button" class="step-btn" aria-label="More IFBs" onclick="stepPicker('hpIFBs',1)">+</button>
             <input type="hidden" id="hpIFBs" value="0">
           </div>
         </div>
       </div>
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted);margin-bottom:8px">Crew needed</div>
+      <div class="group-label">Crew needed</div>
       <div style="display:flex;gap:8px;margin-bottom:12px">
-        <div id="hpBoomOpBtn" class="hp-toggle-btn" onclick="toggleHP('hpBoomOp','hpBoomOpBtn')">🎤 Boom Op</div>
-        <div id="hpA2Btn" class="hp-toggle-btn" onclick="toggleHP('hpA2','hpA2Btn')">🔧 A2 / Utility</div>
+        <button type="button" id="hpBoomOpBtn" class="hp-toggle-btn" aria-pressed="false" onclick="toggleHP('hpBoomOp','hpBoomOpBtn')">🎤 Boom Op</button>
+        <button type="button" id="hpA2Btn" class="hp-toggle-btn" aria-pressed="false" onclick="toggleHP('hpA2','hpA2Btn')">🔧 A2 / Utility</button>
         <input type="hidden" id="hpBoomOp" value="0">
         <input type="hidden" id="hpA2" value="0">
       </div>
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted);margin-bottom:8px">Crew situation</div>
+      <div class="group-label">Crew situation</div>
       <div style="display:flex;gap:8px;margin-bottom:18px">
-        <div id="crewLocalBtn" class="hp-toggle-btn" onclick="setCrewType('local')">🏠 Local</div>
-        <div id="crewOOTBtn" class="hp-toggle-btn" onclick="setCrewType('oot')">✈️ Out of Town</div>
+        <button type="button" id="crewLocalBtn" class="hp-toggle-btn" aria-pressed="false" onclick="setCrewType('local')">🏠 Local</button>
+        <button type="button" id="crewOOTBtn" class="hp-toggle-btn" aria-pressed="false" onclick="setCrewType('oot')">✈️ Out of Town</button>
         <input type="hidden" name="hpCrewType" id="hpCrewLocal" value="">
       </div>
 
       <div class="hp-field">
-        <label>Notes <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:10px">(optional — no names, keep it professional)</span></label>
+        <label for="hpNotes">Notes <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px">(optional — no names, keep it professional)</span></label>
         <textarea id="hpNotes" placeholder="e.g. Asked to volunteer for a paid production, ghosted after rate was given..."></textarea>
       </div>
 
       <div class="hp-actions">
-        <button class="hp-submit" onclick="submitHP()">🚩 Pass It</button>
+        <button type="button" class="hp-submit" id="hpSubmitBtn" onclick="submitHP()">🚩 Pass It</button>
       </div>
     </div>
     <div id="hpConfirm" style="display:none">
       <div class="hp-confirm">
         <div class="hp-confirm-emoji">🚩</div>
         <div class="hp-confirm-msg">Potato passed.</div>
-        <div class="hp-confirm-sub">Your flag was passed to the community instantly. You stay anonymous — the production doesn't.</div>
+        <div class="hp-confirm-sub">Your flag was passed to the community instantly. You stay anonymous, and the production's name stays hidden until another mixer reports it too.</div>
         <div id="hpReportNum" style="font-size:12px;color:var(--muted);margin-top:10px"></div>
         <br>
         <button class="hp-submit" onclick="closeHP();openAlerts()" style="width:100%;margin-bottom:8px">View Community Alerts →</button>
@@ -1455,28 +1559,28 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 
 <!-- ── Email Compose Modal ── -->
 <div class="compose-overlay" id="composeOverlay" onclick="if(event.target===this)closeCompose()">
-  <div class="compose-modal">
+  <div class="compose-modal" role="dialog" aria-modal="true" aria-label="Send quote">
     <div class="compose-topbar">
       <div>
         <div class="compose-topbar-title">✉ Send Quote</div>
-        <div class="compose-topbar-sub" id="composeSub">Opens in your mail app. ready to send</div>
+        <div class="compose-topbar-sub" id="composeSub">Opens in your mail app, ready to send</div>
       </div>
-      <button class="compose-close" onclick="closeCompose()">✕</button>
+      <button type="button" class="compose-close" onclick="closeCompose()" aria-label="Close">✕</button>
     </div>
 
     <div class="compose-fields">
       <div class="compose-row">
-        <span class="compose-label">To</span>
+        <label class="compose-label" for="composeTo">To</label>
         <input class="compose-input" id="composeTo" type="email" placeholder="coordinator@production.com">
       </div>
       <div class="compose-row">
-        <span class="compose-label">Subject</span>
+        <label class="compose-label" for="composeSubject">Subject</label>
         <input class="compose-input" id="composeSubject" type="text">
       </div>
     </div>
 
     <div class="compose-body-wrap">
-      <div class="compose-intro-label">Your intro message. edit freely</div>
+      <label class="compose-intro-label" for="composeIntro">Your intro message (edit freely)</label>
       <textarea class="compose-intro" id="composeIntro" rows="5"></textarea>
       <div class="compose-notice" id="composeNotice">A clean receipt-style quote is included below. You can edit your intro message before opening your email app.</div>
       <div id="composeQuotePreview"></div>
@@ -1492,18 +1596,18 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 
 <!-- ── Market Rate Guide Panel ── -->
 <div class="market-overlay" id="marketOverlay" onclick="if(event.target===this)closeMarket()">
-  <div class="market-panel">
+  <div class="market-panel" role="dialog" aria-modal="true" aria-label="Market rate guide">
     <div class="market-panel-hdr">
       <div>
         <div class="market-panel-title">📊 Market Rate Guide</div>
         <div class="market-panel-sub">Community reported rate data by market.<br>Know your value. Price accordingly.</div>
       </div>
-      <button class="market-close" onclick="closeMarket()">✕</button>
+      <button type="button" class="market-close" onclick="closeMarket()" aria-label="Close">✕</button>
     </div>
     <div class="market-body">
       <div class="market-select-wrap">
         <div class="field">
-          <label style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.6px">Select a Market</label>
+          <label for="marketCitySelect" style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.6px">Select a Market</label>
           <select id="marketCitySelect" onchange="renderMarketCard()" style="font-size:14px">
             <option value="">— Choose a city —</option>
           </select>
@@ -1518,7 +1622,7 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 
 <!-- ── Shortcuts Overlay ── -->
 <div class="shortcuts-overlay" id="shortcutsOverlay" onclick="if(event.target===this)toggleShortcuts()">
-  <div class="shortcuts-box">
+  <div class="shortcuts-box" role="dialog" aria-label="Keyboard shortcuts">
     <h3>⌨ Keyboard Shortcuts</h3>
     <div class="sk-row"><span>Generate / refresh quote</span><kbd>⌘ ↵</kbd></div>
     <div class="sk-row"><span>Copy quote as plain text</span><kbd>⌘ ⇧ C</kbd></div>
@@ -1532,12 +1636,12 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 
 <!-- Quote assistant -->
 <div class="compose-overlay agent-overlay" id="agentOverlay" onclick="if(event.target===this)closeAgent()">
-  <div class="compose-modal agent-panel" role="dialog" aria-label="Quote assistant">
+  <div class="compose-modal agent-panel" role="dialog" aria-modal="true" aria-label="Quote assistant">
     <div class="compose-topbar">
       <div>
         <div class="compose-topbar-title">Quote Assistant</div>
@@ -1566,7 +1670,7 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
       <div class="agent-chips" id="agentChips"></div>
       <form class="agent-input" onsubmit="agentSubmit(event)">
         <button type="button" class="agent-mic" id="agentMic" aria-label="Tap to talk" onclick="agentToggleMic()"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></button>
-        <input id="agentText" type="text" placeholder="e.g. 2 days in Chicago, boom op, 4 IFBs" enterkeyhint="send" autocomplete="off" autocapitalize="sentences">
+        <input id="agentText" aria-label="Describe the job" type="text" placeholder="e.g. 2 days in Chicago, boom op, 4 IFBs" enterkeyhint="send" autocomplete="off" autocapitalize="sentences">
         <button type="submit" class="agent-send" aria-label="Send message"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
       </form>
     </div>
@@ -1575,7 +1679,7 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 
 <!-- Recent quotes -->
 <div class="compose-overlay recent-overlay" id="recentOverlay" onclick="if(event.target===this)closeRecent()">
-  <div class="compose-modal recent-panel" role="dialog" aria-label="Recent quotes">
+  <div class="compose-modal recent-panel" role="dialog" aria-modal="true" aria-label="Recent quotes">
     <div class="compose-topbar">
       <div>
         <div class="compose-topbar-title">Recent Quotes</div>
@@ -1588,7 +1692,7 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 </div>
 
 <!-- First-launch intro -->
-<div class="onboard" id="onboard" hidden role="dialog" aria-label="Welcome">
+<div class="onboard" id="onboard" hidden role="dialog" aria-modal="true" aria-label="Welcome">
   <div class="onboard-card">
     <div class="onboard-step" data-step="0">
       <img src="brand/glyph.svg" alt="" class="onboard-glyph">
@@ -1639,8 +1743,8 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 <script src="quote-agent.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+const isoDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // local day
 const fmt = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-const fmtK = n => n >= 1000 ? '$' + (n/1000).toFixed(n%1000===0?0:1) + 'k' : '$' + n;
 
 // ── Market Data (lives in quote-engine.js) ──
 const MARKETS = QuoteEngine.MARKETS;
@@ -1700,19 +1804,19 @@ function renderMarketCard() {
       <div class="market-card-body">
 
         <div>
-          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted);margin-bottom:8px">Package Day Rate (Labor + Kit)</div>
+          <div class="group-label">Package Day Rate (Labor + Kit)</div>
           <div class="rate-range-grid">
             <div class="rate-range-cell">
               <div class="rate-range-label">Reported Low</div>
-              <div class="rate-range-val rate-floor">${fmtK(m.floor)}</div>
+              <div class="rate-range-val rate-floor">${fmt0(m.floor)}</div>
             </div>
             <div class="rate-range-cell">
               <div class="rate-range-label">Standard Rate</div>
-              <div class="rate-range-val rate-std">${fmtK(m.std)}</div>
+              <div class="rate-range-val rate-std">${fmt0(m.std)}</div>
             </div>
             <div class="rate-range-cell">
               <div class="rate-range-label">Top of Market</div>
-              <div class="rate-range-val rate-top">${fmtK(m.top)}</div>
+              <div class="rate-range-val rate-top">${fmt0(m.top)}</div>
             </div>
           </div>
         </div>
@@ -1720,15 +1824,15 @@ function renderMarketCard() {
         <div class="rate-range-grid">
           <div class="rate-range-cell" style="grid-column:span 1">
             <div class="rate-range-label">Labor Floor</div>
-            <div class="rate-range-val" style="color:var(--text);font-size:13px">${fmtK(m.laborFloor)}</div>
+            <div class="rate-range-val" style="color:var(--text);font-size:13px">${fmt0(m.laborFloor)}</div>
           </div>
           <div class="rate-range-cell" style="grid-column:span 1">
             <div class="rate-range-label">Labor Standard</div>
-            <div class="rate-range-val" style="color:var(--text);font-size:13px">${fmtK(m.laborStd)}</div>
+            <div class="rate-range-val" style="color:var(--text);font-size:13px">${fmt0(m.laborStd)}</div>
           </div>
           <div class="rate-range-cell" style="grid-column:span 1">
             <div class="rate-range-label">Kit Floor</div>
-            <div class="rate-range-val" style="color:var(--text);font-size:13px">${fmtK(m.kitFloor)}–${fmtK(m.kitStd)}</div>
+            <div class="rate-range-val" style="color:var(--text);font-size:13px">${fmt0(m.kitFloor)}–${fmt0(m.kitStd)}</div>
           </div>
         </div>
 
@@ -1736,7 +1840,7 @@ function renderMarketCard() {
         <div class="market-notes">${m.notes}</div>
 
         <div>
-          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted);margin-bottom:8px">What Mixers Report 📋</div>
+          <div class="group-label">What Mixers Report 📋</div>
           <div class="tips-list">
             ${m.tips.map(t => `<div class="tip-item">${t}</div>`).join('')}
           </div>
@@ -1962,12 +2066,14 @@ function renderQuote(v, calc) {
   for (const g of gear) h += `<div class="gear-item ${g.extra ? 'gear-extra' : ''}">${esc(g.label)} ${g.extra ? '<span class="gear-tag">add\'l</span>' : ''}</div>`;
   h += `</div>`;
 
+  if (v.quoteNotes) h += `<div class="q-block"><div class="q-block-title">Notes</div><div class="q-notes">${esc(v.quoteNotes)}</div></div>`;
+
   if (expiryStr) h += `<div style="font-size:11px;color:var(--muted);text-align:right;margin-top:8px;margin-bottom:-4px">Quote valid until ${expiryStr}</div>`;
 
   h += `<div class="q-terms">
     <strong>Terms</strong><br>
     A fully executed Deal Memo/Service agreement must be in effect prior to the first day of filming.<br>
-    Jobs lasting less than 1 week will be billed Net 30. payment must be <strong>received</strong> 30 days after the invoice date. Jobs lasting more than 1 week will be billed on a weekly basis. Outstanding balances after 30 days are subject to a 5% late fee automatically added to the invoice.<br>
+    Jobs lasting less than 1 week will be billed Net 30. Payment must be <strong>received</strong> 30 days after the invoice date. Jobs lasting more than 1 week will be billed on a weekly basis. Outstanding balances after 30 days are subject to a 5% late fee automatically added to the invoice.<br>
     <strong>Cancellation Policy:</strong> If cancelled within 1 calendar day of the expected start date, 100% of labor and equipment is due. If cancelled within 2 calendar days, 50% of labor and equipment is due.<br>
     <strong>Overtime:</strong> Hours 11–12 at 1.5×. Hours 12+ at 2×.<br>
     All rates are per 10-hour day. Kit rental is non-negotiable. Production/Client is responsible for any lost or damaged equipment rented during the terms of the shoot. Production agrees to pay 100% of the replacement or repair cost of any lost or damaged equipment.
@@ -1984,18 +2090,19 @@ function renderQuote(v, calc) {
   }
 }
 
-function addCustomItem() {
+function addCustomItem(item) {
   const list = document.getElementById('customItemsList');
   const row = document.createElement('div');
   row.className = 'rate-row rate-row-extra custom-item-row';
   row.innerHTML = `
-    <input type="text" class="custom-name" placeholder="Item name..." oninput="recalc()" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;padding:5px 8px;outline:none;width:100%">
-    <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);text-align:center;align-self:center">Total</span>
-    <input type="text" class="rate-input custom-amount" inputmode="decimal" placeholder="0" oninput="recalc()">
-    <button type="button" onclick="this.closest('.custom-item-row').remove();recalc()" style="background:transparent;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:0;line-height:1;align-self:center">×</button>
+    <input type="text" class="custom-name" aria-label="Item name" placeholder="Item name…" oninput="recalc()" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;padding:5px 8px;outline:none;width:100%">
+    <span class="unit-label">Total</span>
+    <input type="text" class="rate-input custom-amount" aria-label="Item total" inputmode="decimal" placeholder="0" oninput="recalc()">
+    <button type="button" class="custom-del" aria-label="Remove item" onclick="this.closest('.custom-item-row').remove();recalc()">×</button>
   `;
   list.appendChild(row);
-  row.querySelector('.custom-name').focus();
+  if (item) { row.querySelector('.custom-name').value = item.name; row.querySelector('.custom-amount').value = item.amount; }
+  else row.querySelector('.custom-name').focus();
 }
 
 function getCustomItems() {
@@ -2099,8 +2206,20 @@ function successHaptic() {
   try { if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics) Capacitor.Plugins.Haptics.notification({ type: 'SUCCESS' }); } catch (e) {}
 }
 // Lock page scroll while any sheet is open
+let _sheetReturn = null;
 function syncSheetOpen() {
-  document.body.classList.toggle('sheet-open', Object.keys(SHEETS).some(id => $(id) && $(id).classList.contains('visible')));
+  const open = Object.keys(SHEETS).filter(id => $(id) && $(id).classList.contains('visible'));
+  const was = document.body.classList.contains('sheet-open'), any = open.length > 0, intro = !$('onboard').hidden;
+  if (any && !was) _sheetReturn = document.activeElement;
+  document.body.classList.toggle('sheet-open', any);
+  document.querySelectorAll('.app, .total-bar').forEach(el => { el.inert = any || intro; });
+  if (any) {
+    const id = open.find(x => !$(x).classList.contains('sd-closing')), sh = id && $(id).querySelector(SHEETS[id]);
+    if (sh && !sh.contains(document.activeElement)) sh.focus({ preventScroll: true });
+  } else if (was) {
+    if (!intro && _sheetReturn && _sheetReturn.isConnected && _sheetReturn !== document.body) _sheetReturn.focus({ preventScroll: true });
+    _sheetReturn = null;
+  }
 }
 // Grabber + swipe-down-to-dismiss on phones
 function setupSheet(id) {
@@ -2108,7 +2227,7 @@ function setupSheet(id) {
   if (!sh) return;
   new MutationObserver(syncSheetOpen).observe(o, { attributes: true, attributeFilter: ['class'] });
   const g = document.createElement('div'); g.className = 'sheet-grabber'; g.setAttribute('aria-hidden', 'true');
-  sh.prepend(g);
+  sh.prepend(g); sh.tabIndex = -1;
   let startY = 0, dy = 0, lastY = 0, lastT = 0, vel = 0, dragging = false, armed = false;
   const scrolledAncestor = el => { for (; el && el !== o; el = el.parentElement) if (el.scrollTop > 0) return true; return false; };
   sh.addEventListener('touchstart', e => {
@@ -2183,8 +2302,7 @@ function renderReceipt(v, calc) {
     const bandCls = cmpTb ? BAND[cmpTb.band][0] : '';
     const bandTxt = cmpTb ? BAND[cmpTb.band][1](cmpTb.market.split(',')[0]) : '';
     const sub = days > 1 ? `${days} days · ${fmt0(calc.grandTotal / days)} / day` : `1 day · ${fmt0(calc.dayRate)} day rate`;
-    $('tbSub').innerHTML = (cmpTb ? `<span class="tb-dot ${bandCls}" title="${esc(bandTxt)}"></span>` : '') + esc(sub);
-    $('tbSub').setAttribute('aria-label', sub + (bandTxt ? ', ' + bandTxt : ''));
+    $('tbSub').innerHTML = `<span>${esc(sub)}</span>` + (cmpTb ? `<span class="tb-band"><i class="tb-dot ${bandCls}"></i>${esc(bandTxt)}</span>` : '');
   }
 
   let h = '';
@@ -2274,6 +2392,7 @@ function buildPlainText() {
   if (v.days > 1) t += `${'Per day'.padEnd(40)}${fmt(grandTotal / v.days)}\n`;
   t += `${D}\n\nGEAR MANIFEST\n`;
   for (const g of gear) t += `  • ${g.label}${g.extra ? '  [additional]' : ''}\n`;
+  if (v.quoteNotes) t += `\n${D}\nNOTES\n${v.quoteNotes}\n`;
   t += `\n${D}\nTERMS\nDeal Memo/Service agreement required before first day of filming.\nNet 30 for jobs under 1 week. Weekly billing for jobs over 1 week.\n5% late fee on balances outstanding after 30 days.\nCancellation: 100% of labor & equipment due within 1 calendar day of start. 50% within 2 calendar days.\nOT: Hours 11-12 at 1.5x. Hours 12+ at 2x.\nKit rental is non-negotiable professional equipment.\n`;
   return t;
 }
@@ -2329,6 +2448,8 @@ function buildReceiptHTML(v, calc) {
   for (const g of gear) h += `<span class="rcpt-chip${g.extra ? ' extra' : ''}">${esc(g.label)}</span>`;
   h += '</div></div>';
 
+  if (v.quoteNotes) h += `<div class="rcpt-section"><div class="rcpt-section-hdr">Notes</div><div class="q-notes">${esc(v.quoteNotes)}</div></div>`;
+
   // Terms
   h += '<div class="rcpt-terms">Deal Memo required before filming · Net 30 (&lt;1 week) or weekly billing · 5% late fee after 30 days · Cancellation: 100% within 1 day, 50% within 2 days · OT: hrs 11–12 at 1.5×, hrs 12+ at 2×</div>';
 
@@ -2373,6 +2494,7 @@ function buildReceiptText() {
   if (v.days > 1) t += 'Per day'.padEnd(34) + '  ' + fmt(grandTotal / v.days) + '\n';
   t += '\nGEAR\n';
   for (const g of gear) t += `  • ${g.label}${g.extra ? '  [add\'l]' : ''}\n`;
+  if (v.quoteNotes) t += '\n' + D + '\nNOTES\n' + v.quoteNotes + '\n';
   t += '\n' + D + '\nTERMS\nDeal Memo/Service agreement required before first day of filming.\nNet 30 for jobs under 1 week. Weekly billing for jobs over 1 week.\n5% late fee on balances outstanding after 30 days.\nCancellation: 100% of labor & equipment due within 1 calendar day of start. 50% within 2 calendar days.\nOT: Hours 11-12 at 1.5x. Hours 12+ at 2x.\nKit rental is non-negotiable professional equipment.\n';
   return t;
 }
@@ -2390,7 +2512,7 @@ function downloadReceiptPDF() {
   const f = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
   const slug    = (v.projectName || 'Quote').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'Quote';
-  const datePart = v.shootDate || new Date().toISOString().split('T')[0];
+  const datePart = v.shootDate || isoDay();
   const filename = `Location-Audio-Quote-${slug}-${datePart}`;
 
   const labor  = lines.find(l => l.kind === 'labor');
@@ -2489,14 +2611,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-siz
 
 // Same job details → same quote number on every copy, PDF and email
 function quoteNumber(v) {
-  const day = (v.shootDate || new Date().toISOString().split('T')[0]).replace(/-/g, '');
+  const day = (v.shootDate || isoDay()).replace(/-/g, '');
   const key = [v.shootDate, v.clientName, v.projectName, v.yourName, v.yourCompany].join('|').toLowerCase();
   let h = 2166136261;
   for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
   return 'Q-' + day + '-' + (h >>> 0).toString(36).toUpperCase().padStart(4, '0').slice(-4);
 }
 function generatePDFBlob() {
-  if (!window.jspdf) { showToast('PDF library still loading. try again'); return null; }
+  if (!window.jspdf) { showToast('PDF tools are still loading. Try again in a moment.'); return null; }
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: 'pt', format: 'letter' });
   const v = getVals();
@@ -2657,7 +2779,7 @@ function isNativeApp() {
 function pdfFilename() {
   const v = getVals();
   const slug = (v.projectName || 'Quote').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'Quote';
-  const datePart = v.shootDate || new Date().toISOString().split('T')[0];
+  const datePart = v.shootDate || isoDay();
   return `Location-Audio-Quote-${slug}-${datePart}.pdf`;
 }
 function blobToBase64(blob) {
@@ -2714,10 +2836,10 @@ function openPDF() {
 async function sharePDF() {
   const v = getVals();
   const slug = (v.projectName || 'Quote').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'Quote';
-  const datePart = v.shootDate || new Date().toISOString().split('T')[0];
+  const datePart = v.shootDate || isoDay();
   const filename = `Location-Audio-Quote-${slug}-${datePart}.pdf`;
   let blob;
-  try { blob = generatePDFBlob(); } catch(e) { showToast('PDF error. try again'); return; }
+  try { blob = generatePDFBlob(); } catch(e) { showToast('Couldn’t make the PDF. Try again.'); return; }
   if (!blob) return;
   const file = new File([blob], filename, { type: 'application/pdf' });
   const subject = ($('composeSubject') && $('composeSubject').value.trim()) || `Location Audio Quote. ${v.projectName || 'Quote'}`;
@@ -2754,7 +2876,7 @@ function emailQuote() {
     : '';
 
   $('composeTo').value = v.clientEmail || '';
-  $('composeSubject').value = `Location Audio Quote. ${project}`;
+  $('composeSubject').value = `Location Audio Quote: ${project}`;
 
   const intro = buildIntro(v, city, date);
 
@@ -2766,10 +2888,10 @@ function emailQuote() {
   // In the iOS app with Mail set up, Send opens Mail with the PDF attached. Otherwise the quote goes in the email body.
   const attach = canAttachMail();
   $('composeSendBtn').textContent = attach ? '✉ Send with PDF' : '✉ Open in Mail';
-  $('composeSub').textContent = attach ? 'Opens Mail with your PDF quote attached' : 'Opens in your mail app. ready to send';
+  $('composeSub').textContent = attach ? 'Opens Mail with your PDF quote attached' : 'Opens in your mail app, ready to send';
   $('composeNotice').textContent = attach
     ? 'Your PDF quote is attached automatically. Edit your intro message, then tap Send with PDF.'
-    : 'A clean receipt-style quote is added below your message. Use Share PDF to send it as a PDF file instead.';
+    : 'A clean receipt-style quote is added below your message. To send a PDF file instead, tap Send another way.';
   $('composeOverlay').classList.add('visible');
 }
 
@@ -2819,7 +2941,7 @@ async function sendCompose() {
   const intro   = $('composeIntro').value.trim();
   if (canAttachMail()) {
     let blob;
-    try { blob = generatePDFBlob(); } catch(e) { showToast('PDF error. try again'); return; }
+    try { blob = generatePDFBlob(); } catch(e) { showToast('Couldn’t make the PDF. Try again.'); return; }
     if (!blob) return;
     try {
       const data = await blobToBase64(blob);
@@ -2830,7 +2952,7 @@ async function sendCompose() {
       });
       successHaptic();
       closeCompose();
-    } catch(e) { showToast('Could not open Mail. try Share PDF'); }
+    } catch(e) { showToast('Couldn’t open Mail. Tap Send another way.'); }
     return;
   }
   const receipt = buildReceiptText();
@@ -2845,6 +2967,7 @@ function toggleSection(bodyId, labelId) {
   const open = body.style.display !== 'none';
   body.style.display = open ? 'none' : 'flex';
   label.textContent  = open ? 'show' : 'hide';
+  const btn = label.closest('button'); if (btn) btn.setAttribute('aria-expanded', String(!open));
 }
 
 function resetForm() {
@@ -2853,9 +2976,9 @@ function resetForm() {
 }
 function doResetForm() {
   ['clientName','clientEmail','projectName','shootLocation'].forEach(id => $(id).value = '');
-  $('shootDate').value = new Date().toISOString().split('T')[0];
+  $('shootDate').value = isoDay();
   const _re = new Date(); _re.setDate(_re.getDate() + 30);
-  $('quoteExpiry').value = _re.toISOString().split('T')[0];
+  $('quoteExpiry').value = isoDay(_re);
   $('shootDays').value='1'; $('recorders').value='1'; $('booms').value='1';
   $('lavCount').value='2';
   $('qtyRecorder').value='0'; $('qtyWireless').value='0'; $('qtyHop').value='0';
@@ -2863,14 +2986,19 @@ function doResetForm() {
   $('qtyPlant').value='0'; $('qtyBoomOp').value='0'; $('qtyUtility').value='0'; $('qtyExpendables').value='0'; $('rateParking').value=''; $('rateRideshare').value=''; document.getElementById('customItemsList').innerHTML=''; $('transMiles').value=''; if($('transTotal')) $('transTotal').textContent='$0'; $('yourEIN').value=''; $('quoteNotes').value='';
   _lastQuoteHTML = '';
   { const _v = getVals(); renderReceipt(_v, calcLines(_v)); }
-  $('quoteLive').innerHTML = `<div class="empty-state"><div class="icon"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></div><p>Fill in the form above.<br>Your quote builds live as you type.</p></div>`;
+  $('quoteLive').innerHTML = `<div class="empty-state"><div class="icon"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></div><p>Fill in the form.<br>Your quote builds live as you type.</p></div>`;
   showToast('Form reset');
 }
 
 function toggleShortcuts() { $('shortcutsOverlay').classList.toggle('visible'); }
-function showToast(msg, dur=2200) {
-  const t=$('toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),dur);
+function showToast(msg, dur=2200, action) {
+  const t=$('toast'); t.textContent=msg; t.classList.add('show'); t.classList.toggle('has-action', !!action);
+  if (action) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'toast-btn'; b.textContent = action.label;
+    b.onclick = () => { clearTimeout(t._t); t.classList.remove('show', 'has-action'); action.run(); };
+    t.append(b);
+  }
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show','has-action'),dur);
 }
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -2879,7 +3007,7 @@ const MOD = /Mac|iPhone|iPod|iPad/.test(navigator.platform) ? 'metaKey' : 'ctrlK
 document.addEventListener('keydown', e => {
   const typing = ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName);
   if (e.key==='?' && !typing)         { e.preventDefault(); toggleShortcuts(); return; }
-  if (e.key==='Escape')               { $('shortcutsOverlay').classList.remove('visible'); closeMarket(); closeCompose(); closeAlerts(); closeAgent(); closeRecent(); return; }
+  if (e.key==='Escape')               { $('shortcutsOverlay').classList.remove('visible'); closeMarket(); closeCompose(); closeAlerts(); closeAgent(); closeRecent(); closeHP(); return; }
   if (!e[MOD]) return;
   if (e.key==='Enter')                { e.preventDefault(); if ($('hpOverlay').classList.contains('visible')) { submitHP(); } else { recalcFocus(); } return; }
   if (e.key==='C' && e.shiftKey)      { e.preventDefault(); copyQuote(); return; }
@@ -2921,6 +3049,10 @@ function closeAlerts() {
 
 function renderAlerts() {
   const body = document.getElementById('alertsBody');
+  if (!_tickerItems.length && _tickerFailed) {
+    body.innerHTML = '<div class="alerts-empty">Couldn’t load alerts. Check your connection.<br><button type="button" class="btn btn-ghost" style="margin-top:12px" onclick="loadTicker()">Try again</button></div>';
+    return;
+  }
   if (!_tickerItems.length) {
     body.innerHTML = renderMarketStats('') + '<div class="alerts-empty">No reports in the last 7 days.<br>The community is holding the line.</div>';
     return;
@@ -3109,7 +3241,8 @@ async function loadTicker() {
     const cutoff30 = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
     const cutoff7  = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     const res = await sbFetch(`hot_potato_public?select=market,production_offer,quoted_labor,quoted_kit,quoted_addons,offered_rate,day_type,recommended_rate,production_name,location,shoot_date,cameras,lavs,ifbs,boom_op,a2,crew_type,project_type,deal_type,notes,confirmations,created_at&created_at=gte.${cutoff30}&order=created_at.desc&limit=500`);
-    const all = res.ok ? await res.json() : [];
+    if (!res.ok) throw new Error('alerts ' + res.status);
+    const all = await res.json(); _tickerFailed = false;
     _hpStats = buildMarketStats(all);
     const data = all.filter(r => r.created_at >= cutoff7);
 
@@ -3170,7 +3303,7 @@ async function loadTicker() {
     } else {
       const inner = document.getElementById('tickerInner');
       if (inner) {
-        inner.innerHTML = `<span style="padding: 0 20px; color: var(--muted); font-size: 11px;">No reports in the last 7 days — be the first to flag a lowball offer in your market.</span>`;
+        tickerStill('No reports in the last 7 days.<span class="ticker-more"> Be the first to flag a lowball offer in your market.</span>');
       }
       _tickerItems = [];
       return;
@@ -3189,12 +3322,28 @@ async function loadTicker() {
     }).join('');
 
     const inner = document.getElementById('tickerInner');
-    if (inner && build) { inner.innerHTML = build + build + build; tickerReset(); }
+    if (inner && build) {
+      if (REDUCED_MOTION) tickerStill(build);
+      else { _ticker.still = false; $('tickerBar').classList.remove('still'); inner.innerHTML = build + build + build; tickerReset(); }
+    }
 
     if (document.getElementById('alertsOverlay').classList.contains('visible')) {
       renderAlerts();
     }
-  } catch(e) {}
+  } catch(e) {
+    _tickerFailed = true;
+    if (!_tickerItems.length) tickerStill('Couldn’t load alerts.');
+    if ($('alertsOverlay').classList.contains('visible')) renderAlerts();
+  }
+}
+// One copy of the text, not moving; swipe or scroll sideways to read the rest
+let _tickerFailed = false;
+function tickerStill(html) {
+  _ticker.still = true;
+  const inner = $('tickerInner');
+  inner.style.transform = 'none';
+  inner.innerHTML = html.startsWith('<span class="tick-item') ? html : `<span class="ticker-note">${html}</span>`;
+  $('tickerBar').classList.add('still');
 }
 
 
@@ -3289,8 +3438,9 @@ function openHP() {
   });
   document.getElementById('hpBoomOp').value = '0';
   document.getElementById('hpA2').value = '0';
-  document.getElementById('hpBoomOpBtn').classList.remove('active');
-  document.getElementById('hpA2Btn').classList.remove('active');
+  setPressed('hpBoomOpBtn', false);
+  setPressed('hpA2Btn', false);
+  hpClearErrors();
   document.getElementById('hpCrewLocal').value = '';
   document.getElementById('hpProjectType').value = '';
   document.getElementById('hpDealType').value = '';
@@ -3309,19 +3459,37 @@ function toggleHP(hiddenId, btnId) {
   const on = input.value === '1';
   input.value = on ? '0' : '1';
   btn.classList.toggle('active', !on);
+  btn.setAttribute('aria-pressed', String(!on));
+}
+
+function setPressed(id, on) { $(id).classList.toggle('active', on); $(id).setAttribute('aria-pressed', String(on)); }
+
+// Say what's missing right under the field, and jump to it
+function hpClearErrors() {
+  document.querySelectorAll('#hpForm .hp-err').forEach(e => e.remove());
+  document.querySelectorAll('#hpForm [aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
+}
+function hpError(id, msg) {
+  hpClearErrors();
+  const f = $(id), e = document.createElement('div');
+  e.className = 'hp-err'; e.id = id + 'Err'; e.textContent = msg;
+  f.after(e);
+  f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', e.id);
+  f.addEventListener('input', hpClearErrors, { once: true });
+  f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center' });
 }
 
 function setDayType(type) {
   document.getElementById('hpDayType').value = type || '';
-  document.getElementById('dayType10Btn').classList.toggle('active', type === '10');
-  document.getElementById('dayType12Btn').classList.toggle('active', type === '12');
+  setPressed('dayType10Btn', type === '10');
+  setPressed('dayType12Btn', type === '12');
 }
 
 let _crewType = null;
 function setCrewType(type) {
   _crewType = type;
-  document.getElementById('crewLocalBtn').classList.toggle('active', type === 'local');
-  document.getElementById('crewOOTBtn').classList.toggle('active', type === 'oot');
+  setPressed('crewLocalBtn', type === 'local');
+  setPressed('crewOOTBtn', type === 'oot');
   document.getElementById('hpCrewLocal').value = type || '';
 }
 
@@ -3348,7 +3516,7 @@ function hpCityChange() {
     document.getElementById('hpRecRate').textContent = '$' + rec.toLocaleString() + '/day';
     document.getElementById('hpRecWrap').style.display = '';
     const calcCity = document.getElementById('yourCity');
-    if (calcCity) { calcCity.value = market.id; recalc(); }
+    if (calcCity && !calcCity.value) { calcCity.value = market.id; recalc(); }
   }
 }
 
@@ -3377,12 +3545,12 @@ async function submitHP() {
   const production   = document.getElementById('hpProductionName').value.trim();
   const location     = document.getElementById('hpLocation').value.trim();
   const dayType      = document.getElementById('hpDayType').value || null;
-  if (!_hpMarket) { document.getElementById('hpCity').focus(); return; }
-  if (!offered || offered < 1) { document.getElementById('hpQuotedLabor').focus(); return; }
-  if (containsBadWord(production) || containsBadWord(location)) {
-    alert('Please keep production name and location professional. This is a community tool.');
-    return;
-  }
+  const btn = $('hpSubmitBtn');
+  if (btn.disabled) return; // already sending
+  if (!_hpMarket) { $('hpCity').value === 'other' ? hpError('hpCityCustom', 'Type your city.') : hpError('hpCity', 'Choose your city.'); return; }
+  if (!offered || offered < 1) { hpError('hpQuotedLabor', 'Enter what you quoted.'); return; }
+  if (containsBadWord(production)) { hpError('hpProductionName', 'Keep the production name professional.'); return; }
+  if (containsBadWord(location)) { hpError('hpLocation', 'Keep the location professional.'); return; }
   // One device can report the same production in the same market at most 3 times
   const hpKey = (_hpMarket + '|' + production.toLowerCase()).trim();
   let hpCounts = {}; try { hpCounts = JSON.parse(localStorage.getItem('sd_hp_counts') || '{}'); } catch (e) {}
@@ -3390,6 +3558,7 @@ async function submitHP() {
     showToast('You’ve already reported this production 3 times.', 3200); return;
   }
   let saved = false, limited = false;
+  const btnText = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…';
   try {
     const res = await sbFetch('hot_potato', {
       method: 'POST',
@@ -3421,6 +3590,7 @@ async function submitHP() {
     saved = res.ok;
     if (!saved) { const t = await res.text().catch(() => ''); limited = /report_limit/.test(t); }
   } catch(e) {}
+  btn.disabled = false; btn.textContent = btnText;
   if (!saved) {
     showToast(limited ? 'You’ve already reported this production 3 times.' : 'Couldn’t send your report. Check your connection and try again.', 3600);
     return;
@@ -3470,7 +3640,7 @@ function tickerReset() {
 
 (function tickerLoop() {
   const inner = document.getElementById('tickerInner');
-  if (inner && !_ticker.offscreen && !_ticker.dragging && !_ticker.hovering && !_ticker.paused) {
+  if (inner && !_ticker.still && !_ticker.offscreen && !_ticker.dragging && !_ticker.hovering && !_ticker.paused) {
     _ticker.pos = tickerWrap(_ticker.pos - _ticker.speed);
     inner.style.transform = `translate3d(${_ticker.pos}px,0,0)`;
   }
@@ -3490,7 +3660,7 @@ if ('IntersectionObserver' in window && document.getElementById('tickerBar')) {
   bar.addEventListener('mouseleave', () => { _ticker.hovering = false; });
 
   bar.addEventListener('touchstart', e => {
-    if (e.target.closest('.ticker-view-all')) return;
+    if (_ticker.still || e.target.closest('.ticker-view-all')) return;
     _ticker.dragging = true;
     _ticker.dragStartX = e.touches[0].clientX;
     _ticker.dragStartPos = _ticker.pos;
@@ -3579,7 +3749,7 @@ function renderRecent() {
       <div class="recent-actions">
         <button type="button" class="ra-open" onclick="recentOpen(${i}, false)">Open</button>
         <button type="button" onclick="recentOpen(${i}, true)">Duplicate</button>
-        <button type="button" class="ra-del" onclick="recentDelete(${i})" aria-label="Delete">Delete</button>
+        <button type="button" class="ra-del" onclick="recentDelete(${i})" aria-label="Delete ${esc(q.project || 'untitled quote')}">Delete</button>
       </div></div>`;
   }).join('');
 }
@@ -3590,8 +3760,8 @@ function recentOpen(i, duplicate) {
   if (typeof agent !== 'undefined') agent.undo.push(agentSnapshot());
   agentRestore(q.fields);
   if (duplicate) {
-    const today = new Date(); $('shootDate').value = today.toISOString().split('T')[0];
-    const exp = new Date(); exp.setDate(exp.getDate() + 30); $('quoteExpiry').value = exp.toISOString().split('T')[0];
+    const today = new Date(); $('shootDate').value = isoDay(today);
+    const exp = new Date(); exp.setDate(exp.getDate() + 30); $('quoteExpiry').value = isoDay(exp);
     recalcNow();
   }
   closeRecent(); successHaptic();
@@ -3599,9 +3769,10 @@ function recentOpen(i, duplicate) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function recentDelete(i) {
-  const list = loadRecent(); list.splice(i, 1);
-  try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (e) {}
-  renderRecent();
+  const list = loadRecent(), [gone] = list.splice(i, 1);
+  const save = l => { try { localStorage.setItem(RECENT_KEY, JSON.stringify(l)); } catch (e) {} renderRecent(); };
+  save(list);
+  if (gone) showToast('Quote deleted', 6000, { label: 'Undo', run: () => { const l = loadRecent(); l.splice(i, 0, gone); save(l); } });
 }
 
 // ── Listening orb: reacts to your words as they arrive ──
@@ -3666,13 +3837,13 @@ function openOnboard(force) {
   obMarketChange();
   if (!$('obMarket').value) { $('obLabor').value = $('rateLabor').value; $('obKit').value = $('rateKit').value; }
   _obStep = 0; obRender();
-  $('onboard').hidden = false;
+  $('onboard').hidden = false; syncSheetOpen(); $('obNext').focus({ preventScroll: true });
 }
 function closeOnboard() {
   try { localStorage.setItem('sd_onboarded', '1'); } catch (e) {}
   const o = $('onboard');
-  if (REDUCED_MOTION) { o.hidden = true; return; }
-  o.classList.add('sd-closing'); setTimeout(() => { o.hidden = true; o.classList.remove('sd-closing'); }, 250);
+  if (REDUCED_MOTION) { o.hidden = true; syncSheetOpen(); return; }
+  o.classList.add('sd-closing'); setTimeout(() => { o.hidden = true; o.classList.remove('sd-closing'); syncSheetOpen(); }, 250);
 }
 function obNav(d) {
   if (d < 0 && _obStep === 0) { closeOnboard(); return; }
@@ -3757,7 +3928,7 @@ function qboQuotePayload() {
     }
     return { item: base, description: l.name, qty: 1, rate: l.total };
   });
-  const today = new Date().toISOString().split('T')[0];
+  const today = isoDay();
   const notes = [v.shootDate ? `Shoot date: ${niceDate(v.shootDate)}${v.days > 1 ? ' (' + v.days + ' days)' : ''}` : '', v.quoteNotes || ''].filter(Boolean).join('\n');
   return { clientName: v.clientName, clientEmail: v.clientEmail, project: v.projectName, location: v.shootLocation,
     date: today, expiry: v.quoteExpiry || null, docNumber: quoteNumber(v), notes, lines };
@@ -3811,7 +3982,7 @@ qboRefresh();
 // ════════ Quote assistant (free, on-device) ════════
 const AGENT_OPEN = true;                       // false = require the passcode below again
 const AGENT_PASSCODE = 'sounddepo';
-const AGENT_FIELDS = ['shootDays','yourCity','yourCityCustom','shootLocation','clientName','clientEmail','projectName','shootDate',
+const AGENT_FIELDS = ['shootDays','yourCity','yourCityCustom','shootLocation','clientName','clientEmail','projectName','shootDate','quoteExpiry',
   'rateLabor','rateKit','rateRecorder','rateWireless','rateHop','rateIFB','rateTCBox','rateSlate','ratePlant','rateBoomOp','rateUtility','rateExpendables',
   'qtyRecorder','qtyWireless','qtyHop','qtyIFB','qtyTCBox','qtySlate','qtyPlant','qtyBoomOp','qtyUtility','qtyExpendables',
   'transMiles','rateParking','rateRideshare','quoteNotes'];
@@ -3957,9 +4128,10 @@ function agentChips() {
   });
 }
 
-function agentSnapshot() { const snap = {}; AGENT_FIELDS.forEach(id => { if ($(id)) snap[id] = $(id).value; }); return snap; }
+function agentSnapshot() { const snap = {}; AGENT_FIELDS.forEach(id => { if ($(id)) snap[id] = $(id).value; }); snap._custom = getCustomItems(); return snap; }
 function agentRestore(snap) {
   Object.entries(snap).forEach(([id, val]) => { if ($(id)) $(id).value = val; });
+  $('customItemsList').innerHTML = ''; (snap._custom || []).forEach(addCustomItem);
   $('yourCityCustom').style.display = $('yourCity').value === 'other' ? 'block' : 'none';
   saveRates(); saveProfile(); recalcNow();
 }
@@ -4135,9 +4307,9 @@ loadProfile();
 fetchCounter();
 fetchHPCount();
 loadTicker();
-$('shootDate').value = new Date().toISOString().split('T')[0];
+$('shootDate').value = isoDay();
 const _exp = new Date(); _exp.setDate(_exp.getDate() + 30);
-$('quoteExpiry').value = _exp.toISOString().split('T')[0];
+$('quoteExpiry').value = isoDay(_exp);
 recalcNow();
 maybeOnboard();
 </script>
