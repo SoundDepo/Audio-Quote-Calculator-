@@ -1002,7 +1002,6 @@ header .hdr-right .btn-potato:hover { background: rgba(224,92,92,0.14); color: #
 .ticker-note { font-size: 12px; color: var(--muted); padding: 0 14px; }
 .ticker-bar.still .ticker-track { overflow-x: auto; scrollbar-width: none; }
 .ticker-empty { opacity: 1; }
-@media (max-width: 599px) { .ticker-more { display: none; } }
 
 /* Sheets keep their own scroll */
 .compose-body-wrap, .market-panel, .alerts-panel, .hp-modal, .agent-log, .recent-list { overscroll-behavior: contain; }
@@ -3303,7 +3302,7 @@ async function loadTicker() {
     } else {
       const inner = document.getElementById('tickerInner');
       if (inner) {
-        tickerStill('No reports in the last 7 days.<span class="ticker-more"> Be the first to flag a lowball offer in your market.</span>');
+        tickerRun('<span class="tick-item">No reports in the last 7 days. Be the first to flag a lowball offer in your market.</span>');
       }
       _tickerItems = [];
       return;
@@ -3322,10 +3321,7 @@ async function loadTicker() {
     }).join('');
 
     const inner = document.getElementById('tickerInner');
-    if (inner && build) {
-      if (REDUCED_MOTION) tickerStill(build);
-      else { _ticker.still = false; $('tickerBar').classList.remove('still'); inner.innerHTML = build + build + build; tickerReset(); }
-    }
+    if (inner && build) tickerRun(build);
 
     if (document.getElementById('alertsOverlay').classList.contains('visible')) {
       renderAlerts();
@@ -3336,10 +3332,23 @@ async function loadTicker() {
     if ($('alertsOverlay').classList.contains('visible')) renderAlerts();
   }
 }
+// Scroll the text in a loop. Short text is repeated so a wide screen never shows a gap.
+let _tickerHTML = '';
+function tickerRun(html) {
+  _tickerHTML = html;
+  if (REDUCED_MOTION) { tickerStill(html); return; }
+  _ticker.still = false; $('tickerBar').classList.remove('still');
+  const inner = $('tickerInner');
+  inner.innerHTML = html;
+  const one = Array.from(inner.children).reduce((w, el) => w + el.offsetWidth, 0);
+  const unit = html.repeat(one ? Math.max(1, Math.ceil(inner.parentElement.clientWidth / one)) : 1);
+  inner.innerHTML = unit + unit + unit;
+  tickerReset();
+}
 // One copy of the text, not moving; swipe or scroll sideways to read the rest
 let _tickerFailed = false;
 function tickerStill(html) {
-  _ticker.still = true;
+  _ticker.still = true; if (!REDUCED_MOTION) _tickerHTML = '';
   const inner = $('tickerInner');
   inner.style.transform = 'none';
   inner.innerHTML = html.startsWith('<span class="tick-item') ? html : `<span class="ticker-note">${html}</span>`;
@@ -3623,7 +3632,7 @@ function tickerOneWidth() {
   }
   return _tickW;
 }
-window.addEventListener('resize', () => { _tickW = 0; });
+window.addEventListener('resize', () => { _tickW = 0; if (_tickerHTML) tickerRun(_tickerHTML); });
 
 function tickerWrap(p) {
   const w = tickerOneWidth();
